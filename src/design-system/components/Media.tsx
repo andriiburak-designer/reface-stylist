@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 
 /** Score ring — 72px black disc + 8px arc, sweep = value%. */
 export function ScoreRing({ value, size = 72 }: { value: number; size?: number }) {
-  const r = 32 - 4; // 64px circle, 8px stroke centered → radius 28 (in a 72 box, centre 36)
+  const r = 32; // Figma: arc on a 64px circle, 8px stroke centred → spans radius 28–36 in a 72 box
   const c = 2 * Math.PI * r;
   return (
     <div className="ds-score" style={{ width: size, height: size }}>

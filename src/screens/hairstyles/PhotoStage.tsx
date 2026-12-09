@@ -1,3 +1,4 @@
+import type { CSSProperties, ReactNode } from 'react';
 import { HeroCard } from '../../design-system/components';
 import type { MissingAngleCopy } from './data';
 
@@ -31,6 +32,9 @@ function UploadIcon() {
  *  - missing    → dashed empty card with upload CTA
  *  - generating → blurred photo + dim + title/body + animated progress bar;
  *                 calls onGenerated when the bar completes
+ *
+ * `accent` (more-styles frames): recolours the score ring + hero tint and pins the ring at a fixed
+ * spot (22px into the 175px overlay), as in Figma 398:5857 etc.
  */
 export function PhotoStage({
   status,
@@ -39,6 +43,8 @@ export function PhotoStage({
   eyebrow,
   title,
   score,
+  accent,
+  titleSize = 'xl',
   copy,
   onUpload,
   onGenerated,
@@ -48,8 +54,10 @@ export function PhotoStage({
   /** image blurred behind the generating state */
   placeholderSrc?: string;
   eyebrow: string;
-  title: string;
+  title: ReactNode;
   score: number;
+  accent?: string;
+  titleSize?: 'xl' | 'md';
   copy: MissingAngleCopy;
   onUpload: () => void;
   onGenerated: () => void;
@@ -94,7 +102,10 @@ export function PhotoStage({
   }
 
   return (
-    <div className="lob-stage lob-stage--ready">
+    <div
+      className={`lob-stage lob-stage--ready ${accent ? 'lob-stage--accent' : ''} ${titleSize === 'md' ? 'lob-stage--title-md' : ''}`}
+      style={accent ? ({ '--accent': accent } as CSSProperties) : undefined}
+    >
       <HeroCard key={src} src={src} eyebrow={eyebrow} title={title} score={score} />
     </div>
   );

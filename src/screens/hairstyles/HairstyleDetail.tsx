@@ -5,6 +5,7 @@ import {
   Button,
   CheckItem,
   Chip,
+  Em,
   Entry,
   EntryList,
   GlassButton,
@@ -41,7 +42,15 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
   const style = getHairstyle(styleId);
   const poll = { ...defaultCopy.poll, ...style.poll };
   const save = { ...defaultCopy.save, ...style.save };
-  const next = style.next ?? defaultCopy.next;
+  const next: NonNullable<typeof style.next> = style.next ?? defaultCopy.next;
+  const title = style.nameItalic && style.name.endsWith(style.nameItalic) ? (
+    <>
+      {style.name.slice(0, -style.nameItalic.length)}
+      <Em>{style.nameItalic}</Em>
+    </>
+  ) : (
+    style.name
+  );
 
   const [tab, setTab] = useState<Angle>(angle);
   // Per-angle photo status: an angle without a photo starts "missing"; the `state` prop overrides the initial angle.
@@ -82,10 +91,14 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
     <Screen
       className="lob"
       footer={
-        <>
-          <GlassButton onClick={back} />
-          <NextButton title={next.title} onClick={() => go(next.to)} />
-        </>
+        next.variant === 'button' ? (
+          <Button onClick={() => go(next.to)}>{next.title}</Button>
+        ) : (
+          <>
+            <GlassButton onClick={back} />
+            <NextButton title={next.title} onClick={() => go(next.to)} />
+          </>
+        )
       }
       overlay={
         <BottomSheet open={sheet} onClose={closeSheet}>
@@ -115,8 +128,10 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
           src={photo}
           placeholderSrc={style.photos.front ?? style.photos.hero}
           eyebrow={style.eyebrow ?? defaultCopy.eyebrow}
-          title={style.name}
+          title={title}
           score={style.score}
+          accent={style.accent}
+          titleSize={style.nameSize}
           copy={copy}
           onUpload={() => setAngleStatus(tab, 'generating')}
           onGenerated={() => setAngleStatus(tab, style.photos[tab] ? 'ready' : 'missing')}
@@ -130,15 +145,17 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
             <Text variant="lead">{style.why.intro}</Text>
           </section>
 
-          <div className="lob-reasons">
-            <EntryList divider="strong" topRule>
-              {style.why.reasons.map((r) => (
-                <Entry key={r.title} size="md" eyebrow={r.eyebrow} title={r.title}>
-                  {r.body}
-                </Entry>
-              ))}
-            </EntryList>
-          </div>
+          {style.why.reasons && style.why.reasons.length > 0 && (
+            <div className="lob-reasons">
+              <EntryList divider="strong" topRule>
+                {style.why.reasons.map((r) => (
+                  <Entry key={r.title} size="md" eyebrow={r.eyebrow} title={r.title}>
+                    {r.body}
+                  </Entry>
+                ))}
+              </EntryList>
+            </div>
+          )}
 
           {style.sections?.map((s, i) => <ExtraSection key={i} section={s} />)}
 
@@ -179,9 +196,23 @@ function ExtraSection({ section: s }: { section: HairstyleSection }) {
           <SpecSheet rows={s.rows} />
         </section>
       );
+    case 'rows':
+      return (
+        <section className="lob-extra lob-extra--rows">
+          {s.heading && <SectionHeader>{s.heading}</SectionHeader>}
+          <dl className="lob-rows">
+            {s.rows.map((r) => (
+              <div className="lob-rows__row" key={r.label}>
+                <dt className="lob-rows__label">{r.label}</dt>
+                <dd className="lob-rows__value">{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      );
     case 'checklist':
       return (
-        <section className="lob-extra">
+        <section className="lob-extra lob-extra--checklist">
           {s.heading && <SectionHeader>{s.heading}</SectionHeader>}
           <div>
             {s.items.map((it) => (
