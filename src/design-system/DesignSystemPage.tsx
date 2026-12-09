@@ -170,7 +170,7 @@ export function DesignSystemPage() {
           </Demo>
           <Demo name="HeroCard">
             <div style={{ width: 240 }}>
-              <HeroCard src="assets/figma/lob-front.png" eyebrow="Your best hairstyle" title="Textured lob" score={96} />
+              <HeroCard src={`${import.meta.env.BASE_URL}assets/figma/lob-front.jpg`} eyebrow="Your best hairstyle" title="Textured lob" score={96} />
             </div>
           </Demo>
           <Demo name="Kicker · display · lead">
