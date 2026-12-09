@@ -1,13 +1,42 @@
-import { Screen, Text, Button } from '../../design-system/components';
+import { useState, type FormEvent } from 'react';
+import { Screen, BigInput, Button } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
+import './onboarding.css';
 
-// TODO: implement from Figma
-export default function NameInput(props: Record<string, unknown>) {
-  const { next } = useFlow();
+export default function NameInput({ variant = 'empty' }: { variant?: 'empty' | 'filled' }) {
+  const { data, update, next } = useFlow();
+  const [name, setName] = useState(data.name || (variant === 'filled' ? 'Samantha' : ''));
+  const empty = name.trim().length === 0;
+
+  const submit = (e?: FormEvent) => {
+    e?.preventDefault();
+    if (empty) return;
+    update({ name: name.trim() });
+    next();
+  };
+
   return (
-    <Screen center footer={<Button onClick={next}>Continue</Button>}>
-      <Text variant="title-xl" align="center">NameInput</Text>
-      <Text variant="caption" tone="tertiary" align="center">{JSON.stringify(props)}</Text>
+    <Screen
+      className="onb-name"
+      footer={
+        <Button className="onb-btn" disabled={empty} onClick={() => submit()}>
+          Continue
+        </Button>
+      }
+    >
+      <h1 className="onb-title-36">How can we call you?</h1>
+      <form className="onb-name__field" onSubmit={submit}>
+        <BigInput
+          autoFocus
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="e.g. Lucia"
+          aria-label="Your name"
+          autoComplete="given-name"
+          autoCapitalize="words"
+          enterKeyHint="done"
+        />
+      </form>
     </Screen>
   );
 }
