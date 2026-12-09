@@ -1,13 +1,60 @@
-import { Screen, Text, Button } from '../../design-system/components';
+import { Em } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
+import { CountdownButton } from './CountdownButton';
+import './interstitials.css';
 
-// TODO: implement from Figma
-export default function Interstitial(props: Record<string, unknown>) {
-  const { next } = useFlow();
+type Variant = 'onboarding-cover' | 'more-styles' | 'what-to-skip';
+
+const asset = (name: string) => `${import.meta.env.BASE_URL}assets/figma/${name}`;
+
+/**
+ * Cover interstitials.
+ *  - onboarding-cover → 395:13217 "Nice to meet you, {name}!"
+ *  - more-styles      → 363:5774  blurred bob photo, "Here are more styles that suit you"
+ *  - what-to-skip     → 403:6103  blurred long-hair photo, "Here's what to skip."
+ */
+export default function Interstitial({ variant = 'onboarding-cover' }: { variant?: Variant }) {
+  const { next, data } = useFlow();
+  const name = data.name.trim() || 'Samantha';
+
+  const photo = variant === 'more-styles' ? 'int-more-styles-cover.jpg' : variant === 'what-to-skip' ? 'int-what-to-skip-cover.jpg' : null;
+
   return (
-    <Screen center footer={<Button onClick={next}>Continue</Button>}>
-      <Text variant="title-xl" align="center">Interstitial</Text>
-      <Text variant="caption" tone="tertiary" align="center">{JSON.stringify(props)}</Text>
-    </Screen>
+    <div className={`int int--${variant}`}>
+      {photo && (
+        <>
+          <img className="int__photo" src={asset(photo)} alt="" />
+          <div className="int__blur" />
+          <div className="int__fade" />
+        </>
+      )}
+
+      <div className="int__headline">
+        {variant === 'onboarding-cover' && (
+          <>
+            <p className="int__lead">Nice to meet you,</p>
+            <h1 className="int__title">{name}!</h1>
+          </>
+        )}
+        {variant === 'more-styles' && (
+          <>
+            <p className="int__lead">Your top match isn't the only one.</p>
+            <h1 className="int__title">
+              Here are more styles that <Em>suit you</Em>
+            </h1>
+          </>
+        )}
+        {variant === 'what-to-skip' && (
+          <>
+            <p className="int__lead">Some cuts break your facial balance or weigh down your hair.</p>
+            <h1 className="int__title">
+              Here's what to <Em>skip.</Em>
+            </h1>
+          </>
+        )}
+      </div>
+
+      <CountdownButton className="int__cta" onClick={next} track />
+    </div>
   );
 }

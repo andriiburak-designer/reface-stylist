@@ -104,7 +104,7 @@ export const screens: ScreenEntry[] = [
       { id: `${styleId}-side-generating`, title: `${nodes.name} · Side · generating`, group: G.more, figma: nodes.generating, component: HairstyleDetail, props: { styleId, angle: 'side', state: 'generating' }, variant: true },
     ];
   }),
-  { id: 'what-to-skip', title: 'What to skip — interstitial', group: G.more, figma: '403:6103', component: Interstitial, props: { variant: 'what-to-skip' } },
+  { id: 'what-to-skip', title: 'What to skip — interstitial', group: G.more, figma: '403:6103', component: Interstitial, props: { variant: 'what-to-skip' }, next: 'ai-profile-empty' },
 ];
 
 /** main-flow neighbours (variants skipped) */
