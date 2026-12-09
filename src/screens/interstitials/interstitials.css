@@ -1,34 +1,3 @@
-/* ── Countdown "next" button (shared by interstitials + analysis-ready) ── */
-.cd-btn {
-  position: relative;
-  width: 96px;
-  height: 96px;
-  flex: none;
-  padding: 0;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--color-text-primary);
-  display: grid;
-  place-items: center;
-  cursor: pointer;
-  transform-origin: 50% 50%;
-  -webkit-tap-highlight-color: transparent;
-}
-.cd-btn__ring {
-  position: absolute;
-  inset: 0;
-  transform: rotate(-90deg); /* path starts at 12 o'clock */
-}
-.cd-btn__track { stroke: var(--color-surface-subtle); stroke-width: 1; }
-.cd-btn__progress {
-  stroke: var(--color-border-card); /* rgba(255,255,255,.24) — px-sampled 61/255 on black */
-  stroke-width: 1;
-  stroke-dasharray: 1 1;
-}
-.cd-btn__arrow { position: relative; }
-.cd-btn:focus-visible { outline: 2px solid var(--color-text-primary); outline-offset: 2px; }
-
 /* ── Interstitial covers ─────────────────────────────────── */
 .int {
   position: absolute;
@@ -82,5 +51,5 @@
 .int--more-styles { padding-bottom: 152px; }
 .int--what-to-skip { padding-bottom: 160px; }
 
-.cd-btn.int__cta { position: absolute; bottom: 32px; right: 24px; }
-.int--onboarding-cover .cd-btn.int__cta { right: 32px; }
+.ds-countdown.int__cta { position: absolute; bottom: 32px; right: 24px; }
+.int--onboarding-cover .ds-countdown.int__cta { right: 32px; }

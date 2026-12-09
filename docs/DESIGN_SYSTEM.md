@@ -67,6 +67,7 @@ Rule: **screens never hard-code visual values** that exist as tokens, and compon
 | `Button` | Button/primary, secondary pill | `variant`, `icon`, 56px |
 | `NextButton` | Button/next | "Next" label + title + chevron |
 | `GlassButton` | back circle | 56 (CTA) / 44 (nav), glass blur |
+| `CountdownButton` | countdown ring + arrow | 96px, ring drains then pulses (Figma motion), loops |
 | `IconButton` | thumbs | outline circle, `selected` = white |
 | `NavBar` | nav bar | back + centered title |
 | `SegmentedProgress` | onboarding progress | `total`, `done` |

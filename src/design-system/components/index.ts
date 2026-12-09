@@ -6,3 +6,4 @@ export * from './Layout';
 export * from './Editorial';
 export * from './Media';
 export * from './Surfaces';
+export * from './CountdownButton';

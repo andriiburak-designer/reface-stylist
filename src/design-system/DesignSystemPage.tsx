@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ActionCard, BigInput, BottomSheet, Button, CheckItem, Chip, Em, Entry, EntryList, GlassButton, HeroCard, Icon,
-  IconButton, iconNames, Kicker, NavBar, NextButton, PullQuote, ScoreRing, SectionHeader, SegmentedProgress,
+  IconButton, iconNames, CountdownButton, Kicker, NavBar, NextButton, PullQuote, ScoreRing, SectionHeader, SegmentedProgress,
   SpecSheet, Tabs, Text, TextArea, textVariants, Card,
 } from './components';
 import { readDeclaredTokens, readOverrides, writeOverrides, type Overrides } from './tokenOverrides';
@@ -136,12 +136,16 @@ export function DesignSystemPage() {
             <Button>Continue</Button>
             <Button variant="secondary">No, use my location</Button>
             <Button icon="plus">Create Look-book</Button>
+            <Button disabled>Disabled</Button>
           </Demo>
           <Demo name="NextButton + GlassButton (Bottom CTA)">
             <div style={{ display: 'flex', gap: 8 }}>
               <GlassButton />
               <NextButton title="Other good matches" />
             </div>
+          </Demo>
+          <Demo name="CountdownButton (auto-advance)">
+            <CountdownButton onClick={() => {}} />
           </Demo>
           <Demo name="IconButton (rate)">
             <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>

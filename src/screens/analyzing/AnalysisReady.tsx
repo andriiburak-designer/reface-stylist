@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Icon } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
-import { CountdownButton } from '../interstitials/CountdownButton';
+import { CountdownButton } from '../../design-system/components';
 import '../interstitials/interstitials.css';
 import './analyzing.css';
 

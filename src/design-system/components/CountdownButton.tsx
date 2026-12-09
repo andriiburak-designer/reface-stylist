@@ -1,5 +1,5 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
-import { Icon } from '../../design-system/components';
+import { Icon } from './Icon';
 
 /**
  * 96px circular "next" button with a countdown ring (Figma: "Frame 2087329041" +
@@ -8,7 +8,6 @@ import { Icon } from '../../design-system/components';
  *  - button: scale 1 → 0.9 → 1 (easeOut) right after the ring has drained
  *  - the whole timeline loops every `cycleMs`
  * Implemented with the Web Animations API so the keyframe offsets match Figma exactly.
- * DS candidate.
  */
 export function CountdownButton({
   onClick,
@@ -65,12 +64,12 @@ export function CountdownButton({
   }, [drainMs, cycleMs]);
 
   return (
-    <button ref={btn} type="button" className={`cd-btn ${className}`} style={style} onClick={onClick} aria-label={label}>
-      <svg className="cd-btn__ring" width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden>
-        {track && <circle cx="48" cy="48" r="47.5" className="cd-btn__track" />}
-        <circle ref={ring} cx="48" cy="48" r="47.5" pathLength={1} className="cd-btn__progress" />
+    <button ref={btn} type="button" className={`ds-countdown ${className}`} style={style} onClick={onClick} aria-label={label}>
+      <svg className="ds-countdown__ring" width="96" height="96" viewBox="0 0 96 96" fill="none" aria-hidden>
+        {track && <circle cx="48" cy="48" r="47.5" className="ds-countdown__track" />}
+        <circle ref={ring} cx="48" cy="48" r="47.5" pathLength={1} className="ds-countdown__progress" />
       </svg>
-      <Icon name="arrow-right" size={28} strokeWidth={1.5} className="cd-btn__arrow" />
+      <Icon name="arrow-right" size={28} strokeWidth={1.5} className="ds-countdown__arrow" />
     </button>
   );
 }

@@ -158,7 +158,7 @@
   display: grid;
   place-items: center;
 }
-.cd-btn.ready__cta {
+.ds-countdown.ready__cta {
   position: absolute;
   left: 50%;
   bottom: 32px;

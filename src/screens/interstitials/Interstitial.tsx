@@ -1,6 +1,6 @@
 import { Em } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
-import { CountdownButton } from './CountdownButton';
+import { CountdownButton } from '../../design-system/components';
 import './interstitials.css';
 
 type Variant = 'onboarding-cover' | 'more-styles' | 'what-to-skip';
