@@ -1,0 +1,126 @@
+/* ==========================================================================
+   Reface Stylist — design tokens
+   Single source of truth. Every component and screen reads these variables.
+   Edit here (or live on /#/design-system and export) → commit → versioned.
+   Source: Figma "Web-App" file, Section 7 (dark editorial style).
+   ========================================================================== */
+:root {
+  /* ── Fonts ─────────────────────────────────────────────── */
+  --font-serif: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Roboto', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-system: -apple-system, 'SF Pro Text', system-ui, 'Segoe UI', Roboto, sans-serif;
+
+  /* ── Color · surfaces ──────────────────────────────────── */
+  --color-bg: #000000;
+  --color-sheet: #1c1c1f;
+  --color-surface-subtle: rgba(255, 255, 255, 0.06);
+  --color-surface: rgba(255, 255, 255, 0.08);
+  --color-surface-glass: rgba(255, 255, 255, 0.1);
+  --color-scrim: rgba(0, 0, 0, 0.6);
+  --color-inverse: #ffffff;
+
+  /* ── Color · text ──────────────────────────────────────── */
+  --color-text-primary: #ffffff;
+  --color-text-body: rgba(255, 255, 255, 0.85);
+  --color-text-secondary: rgba(255, 255, 255, 0.72);
+  --color-text-tertiary: rgba(255, 255, 255, 0.6);
+  --color-text-placeholder: rgba(255, 255, 255, 0.5);
+  --color-text-on-inverse: #1a1b1f;
+  --color-text-on-inverse-secondary: rgba(26, 27, 31, 0.6);
+
+  /* ── Color · lines & borders ───────────────────────────── */
+  --color-hairline-strong: rgba(255, 255, 255, 0.9);
+  --color-hairline-medium: rgba(255, 255, 255, 0.35);
+  --color-hairline-subtle: rgba(255, 255, 255, 0.18);
+  --color-rule-kicker: rgba(255, 255, 255, 0.4);
+  --color-border-icon-button: rgba(255, 255, 255, 0.5);
+  --color-border-card: rgba(255, 255, 255, 0.24);
+  --color-border-input: rgba(255, 255, 255, 0.2);
+  --color-border-card-soft: rgba(255, 255, 255, 0.12);
+  --color-border-glass: rgba(255, 255, 255, 0.1);
+  --color-border-outline-circle: rgba(255, 255, 255, 0.6);
+  --color-progress-track: rgba(255, 255, 255, 0.2);
+  --color-handle: rgba(255, 255, 255, 0.3);
+
+  /* ── Color · accents ───────────────────────────────────── */
+  --color-score: #8cf54a;
+  --color-success: #33c773;
+  --color-success-bg: rgba(51, 199, 115, 0.16);
+  --color-error: #ff7373;
+  --color-error-bg: rgba(255, 115, 115, 0.16);
+  --color-accent-blue: #0a83ff;
+
+  /* ── Gradients ─────────────────────────────────────────── */
+  --gradient-hero: linear-gradient(0deg, rgba(140, 245, 74, 0.2) 0%, rgba(12, 62, 37, 0) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 100%);
+  --gradient-cta-fade: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 50%, #000 100%);
+  --gradient-progress-text: linear-gradient(90deg, var(--color-accent-blue), #ffffff);
+
+  /* ── Typography scale (size / line-height / tracking) ─── */
+  --text-display-onboarding: 700 40px/normal var(--font-serif);
+  --text-display-serif: 500 42px/48px var(--font-serif);
+  --tracking-display-serif: -0.6px;
+  --text-title-xl: 500 32px/40px var(--font-serif);
+  --tracking-title-xl: -0.4px;
+  --text-title-lg: 500 28px/34px var(--font-serif);
+  --tracking-title-lg: -0.2px;
+  --text-title-md: 500 24px/32px var(--font-serif);
+  --tracking-title-md: -0.2px;
+  --text-name-serif: 700 28px/normal var(--font-serif);
+  --text-quote: 400 22px/32px var(--font-serif);
+  --text-heading-sans: 700 28px/normal var(--font-sans);
+  --text-value-lg: 700 24px/normal var(--font-sans);
+  --text-lead: 400 18px/28px var(--font-sans);
+  --text-lead-alt: 400 17px/26px var(--font-sans);
+  --text-subtitle: 400 18px/normal var(--font-sans);
+  --text-card-title: 600 18px/24px var(--font-sans);
+  --text-list-title: 600 17px/24px var(--font-sans);
+  --text-body: 400 16px/24px var(--font-sans);
+  --text-strong: 600 16px/24px var(--font-sans);
+  --text-button: 600 16px/24px var(--font-sans);
+  --text-tab: 500 16px/normal var(--font-sans);
+  --text-caption: 400 14px/20px var(--font-sans);
+  --text-meta: 500 13px/normal var(--font-sans);
+  --text-section-head: 600 13px/normal var(--font-sans);
+  --tracking-section-head: 2.4px;
+  --text-spec-label: 400 13px/normal var(--font-sans);
+  --tracking-spec-label: 1.4px;
+  --text-eyebrow: 500 12px/16px var(--font-sans);
+  --tracking-eyebrow: 2.2px;
+  --text-score: 500 18px/normal var(--font-sans);
+  --tracking-score: 1.44px;
+
+  /* ── Spacing ───────────────────────────────────────────── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --screen-padding-x: 24px;
+  --screen-padding-bottom: 136px; /* clears the floating bottom CTA */
+  --section-gap: 48px;
+
+  /* ── Radii ─────────────────────────────────────────────── */
+  --radius-pill: 999px;
+  --radius-xl: 24px;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 10px;
+  --radius-xs: 8px;
+
+  /* ── Sizes ─────────────────────────────────────────────── */
+  --size-button-h: 56px;
+  --size-icon-button: 56px;
+  --size-icon: 24px;
+  --hairline: 1px;
+
+  /* ── Effects ───────────────────────────────────────────── */
+  --blur-glass: blur(32px);
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}

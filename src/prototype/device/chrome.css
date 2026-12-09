@@ -1,0 +1,74 @@
+.chrome-top {
+  flex: none;
+  height: 108px;
+  background: #171c1f;
+  color: #fff;
+  font-family: var(--font-system);
+  user-select: none;
+}
+.chrome-status {
+  height: 54px;
+  padding-top: 21px;
+  display: flex;
+  align-items: center;
+}
+.chrome-time {
+  flex: 1;
+  text-align: center;
+  font-weight: 600;
+  font-size: 17px;
+  line-height: 22px;
+  padding-left: 16px;
+}
+.chrome-island { width: 124px; }
+.chrome-levels {
+  flex: 1;
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  justify-content: center;
+  padding-right: 16px;
+}
+.chrome-url {
+  height: 54px;
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+.chrome-close { position: absolute; left: 18px; top: 10px; }
+.chrome-more { position: absolute; right: 19px; top: 18px; }
+.chrome-url-center { text-align: center; padding-top: 6px; }
+.chrome-host {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  font-weight: 600;
+  font-size: 15px;
+}
+.chrome-app { color: #9ea9b6; font-size: 13px; margin-top: 2px; }
+
+.chrome-bottom {
+  flex: none;
+  height: 90px;
+  background: #191c1f;
+  position: relative;
+  user-select: none;
+}
+.chrome-toolbar {
+  height: 44px;
+  display: grid;
+  grid-template-columns: repeat(5, 88px);
+  justify-items: center;
+  align-items: center;
+}
+.chrome-home {
+  position: absolute;
+  left: 50%;
+  bottom: 8px;
+  width: 134px;
+  height: 5px;
+  margin-left: -67px;
+  border-radius: 100px;
+  background: #fff;
+}

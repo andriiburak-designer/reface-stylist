@@ -1,0 +1,108 @@
+/* Prototype viewer UI (not part of the product design system) */
+.proto {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  height: 100vh;
+  background: #2c2c2c;
+  color: #e6e6e6;
+  font-family: var(--font-system);
+  font-size: 13px;
+}
+.proto--collapsed { grid-template-columns: 0 1fr; }
+.proto--collapsed .proto-sidebar { visibility: hidden; }
+.proto-sidebar {
+  background: #1e1e1e;
+  border-right: 1px solid #383838;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+.proto-brand { padding: 16px; font-weight: 600; font-size: 14px; }
+.proto-brand span { color: #8c8c8c; font-weight: 400; }
+.proto-sidebar nav { flex: 1; }
+.proto-sidebar h4 {
+  margin: 12px 16px 4px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #8c8c8c;
+  font-weight: 600;
+}
+.proto-link {
+  display: block;
+  padding: 5px 16px;
+  color: #e6e6e6;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+}
+.proto-link.is-variant { padding-left: 28px; color: #a8a8a8; }
+.proto-link:hover { background: #2a2a2a; }
+.proto-link.is-active { background: #0c8ce91f; border-left-color: #0c8ce9; color: #fff; }
+.proto-ds-link {
+  margin: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #2f2f2f;
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+}
+.proto-main { display: flex; flex-direction: column; min-width: 0; }
+.proto-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 16px;
+  border-bottom: 1px solid #383838;
+  background: #252525;
+}
+.proto-toolbar button {
+  background: #383838;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font: inherit;
+}
+.proto-toolbar button:hover { background: #474747; }
+.proto-title { flex: 1; font-weight: 600; display: flex; gap: 10px; align-items: baseline; }
+.proto-title a { color: #8c8c8c; font-weight: 400; font-size: 12px; }
+.proto-toggle { display: flex; gap: 6px; align-items: center; color: #bdbdbd; cursor: pointer; }
+.proto-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 0;
+}
+.device {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+  overflow: hidden;
+  border-radius: 48px;
+  box-shadow: 0 0 0 10px #111, 0 0 0 11px #444, 0 30px 80px rgba(0, 0, 0, 0.5);
+  transform-origin: center center;
+}
+
+/* app viewport — the area the product owns. Screens fill it. */
+.app-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+.app-loading { position: absolute; inset: 0; background: var(--color-bg); }
+
+.phone-full {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
