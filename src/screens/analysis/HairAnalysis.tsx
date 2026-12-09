@@ -1,13 +1,6 @@
-import { Screen, Text, Button } from '../../design-system/components';
-import { useFlow } from '../../prototype/FlowContext';
+import { AnalysisReport, type ReportVariant } from './AnalysisReport';
+import { hairReport } from './content';
 
-// TODO: implement from Figma
-export default function HairAnalysis(props: Record<string, unknown>) {
-  const { next } = useFlow();
-  return (
-    <Screen center footer={<Button onClick={next}>Continue</Button>}>
-      <Text variant="title-xl" align="center">HairAnalysis</Text>
-      <Text variant="caption" tone="tertiary" align="center">{JSON.stringify(props)}</Text>
-    </Screen>
-  );
+export default function HairAnalysis({ variant = 'full' }: { variant?: ReportVariant }) {
+  return <AnalysisReport key={variant} copy={hairReport} variant={variant} />;
 }
