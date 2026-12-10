@@ -11,13 +11,14 @@
 .int__photo,
 .int__blur,
 .int__fade { position: absolute; left: 0; right: 0; pointer-events: none; }
-.int__photo { top: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; }
+/* The blur (Figma: background blur 64) is baked into the photo itself rather than a
+   backdrop-filter layer, so the photo is never shown sharp first. Scaled up so the
+   blurred edges don't fade to transparent. */
+.int__photo { top: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(64px); transform: scale(1.25); }
 .int__blur {
   top: 0;
   bottom: 0;
   background: var(--color-scrim);
-  -webkit-backdrop-filter: blur(64px);
-  backdrop-filter: blur(64px);
 }
 .int__fade {
   bottom: 0;

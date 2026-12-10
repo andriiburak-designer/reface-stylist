@@ -5,6 +5,10 @@ import './interstitials.css';
 
 type Variant = 'onboarding-cover' | 'more-styles' | 'what-to-skip';
 
+/** time on an interstitial before it moves on by itself: ring drains, then the button "press" */
+const STAY_MS = 10000;
+const PRESS_MS = 248;
+
 const asset = (name: string) => `${import.meta.env.BASE_URL}assets/figma/${name}`;
 
 /**
@@ -56,7 +60,7 @@ export default function Interstitial({ variant = 'onboarding-cover' }: { variant
         )}
       </div>
 
-      <CountdownButton className="int__cta" onClick={advance} onComplete={advance} track />
+      <CountdownButton className="int__cta" onClick={advance} onComplete={advance} drainMs={STAY_MS - PRESS_MS} cycleMs={STAY_MS + 1150} track />
     </div>
   );
 }
