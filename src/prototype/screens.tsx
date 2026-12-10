@@ -16,6 +16,8 @@ export interface ScreenEntry {
   next?: string;
   /** variant screens are listed in the sidebar but skipped by the default "next" flow */
   variant?: boolean;
+  /** entries with the same layerKey stay one mounted screen when moving between them (no remount, no entrance) */
+  layerKey?: string;
 }
 
 const Welcome = lazy(() => import('../screens/onboarding/Welcome'));
@@ -123,6 +125,7 @@ export const screens: ScreenEntry[] = [
     component: AvoidCarousel,
     props: { index: i },
     variant: true,
+    layerKey: 'avoid-carousel',
   })),
   // ── Colors & makeup
   { id: 'colors-intro', title: 'Colors — interstitial', group: G.colors, figma: '419:13921', component: Interstitial, props: { variant: 'colors-intro' } },

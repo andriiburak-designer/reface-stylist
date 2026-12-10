@@ -23,6 +23,9 @@ export default function AvoidCarousel({ index: start = 0 }: { index?: number }) 
     setIndex(Math.min(last, Math.max(0, i)));
   };
 
+  // the screen stays mounted across avoid-1…4 (shared layerKey): follow route changes from outside (sidebar, back)
+  useEffect(() => setIndex(start), [start]);
+
   // after the slide settles, move the route (no screen transition) so deep links / back work
   useEffect(() => {
     if (index === start) return;

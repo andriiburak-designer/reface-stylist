@@ -6,6 +6,8 @@ import type { ScreenEntry } from './screens';
 const DURATION = { none: 0, push: 480 } as const;
 /** how long the staggered content entrance can take (then the class is dropped so later inserts don't animate) */
 const ENTER_MS = 1400;
+/** screens that share a layerKey are one mounted screen (e.g. carousel cards): moving between them doesn't remount or re-run the entrance */
+const layerKey = (e: ScreenEntry) => e.layerKey ?? e.id;
 
 interface Layer {
   entry: ScreenEntry;
@@ -26,22 +28,23 @@ export function ScreenStack({ entry }: { entry: ScreenEntry }) {
   const dir = useNavigationType() === 'POP' ? 'back' : 'fwd';
   const [layers, setLayers] = useState<Layer[]>([{ entry, role: 'current' }]);
   const [anim, setAnim] = useState<Transition>('none');
-  const [entering, setEntering] = useState(entry.id);
+  const key = layerKey(entry);
+  const [entering, setEntering] = useState(key);
   const prev = useRef(entry);
 
   // staggered content entrance for the screen that just opened
   useEffect(() => {
-    setEntering(entry.id);
+    setEntering(key);
     const t = window.setTimeout(() => setEntering(''), ENTER_MS + DURATION.push);
     return () => window.clearTimeout(t);
-  }, [entry.id]);
+  }, [key]);
 
   useEffect(() => {
     if (prev.current.id === entry.id) return;
     const old = prev.current;
     prev.current = entry;
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-    if (transition === 'none' || reduce) {
+    if (transition === 'none' || reduce || layerKey(old) === layerKey(entry)) {
       setLayers([{ entry, role: 'current' }]);
       setAnim('none');
       return;
@@ -69,8 +72,8 @@ export function ScreenStack({ entry }: { entry: ScreenEntry }) {
         );
         return (
           <div
-            key={e.id}
-            className={`screen-layer is-${role} anim-${anim} dir-${dir} ${role === 'current' && entering === e.id ? 'is-entering' : ''}`}
+            key={layerKey(e)}
+            className={`screen-layer is-${role} anim-${anim} dir-${dir} ${role === 'current' && entering === layerKey(e) ? 'is-entering' : ''}`}
             {...(role === 'leaving' ? { inert: '' } : {})}
           >
             {role === 'leaving' ? <FrozenFlow>{content}</FrozenFlow> : content}
