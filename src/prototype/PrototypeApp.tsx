@@ -26,7 +26,7 @@ export function PrototypeApp() {
   const navigate = useNavigate();
   const isPhone = useIsPhone();
   const [chrome, setChrome] = useState(() => localStorage.getItem('proto.chrome') !== 'off');
-  const [sidebar, setSidebar] = useState(true);
+  const [sidebar, setSidebar] = useState(() => window.innerWidth > 860);
   const stageRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
 
