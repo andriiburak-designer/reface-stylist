@@ -192,7 +192,7 @@
 .book-strip.is-dragging { cursor: grabbing; scroll-snap-type: none; }
 .book-strip.is-dragging .book-card { pointer-events: none; }
 
-.book-cover, .book-card {
+.book-cover, .book-card, .book-poll {
   flex: none; height: var(--card-h, 100%); aspect-ratio: 9 / 16; max-width: calc(100% - 40px); scroll-snap-align: start;
   position: relative; overflow: hidden; border-radius: var(--radius-xl);
   border: 1px solid rgba(255, 255, 255, 0.1); background: #161616;
@@ -231,7 +231,23 @@
 .book-card__p { display: block; }
 .book-card__fade {
   position: absolute; left: 0; right: 0; bottom: 0; height: 18%; pointer-events: none; border-radius: 0 0 var(--radius-xl) var(--radius-xl);
-  background: linear-gradient(180deg, rgba(22, 22, 22, 0) 0%, rgba(22, 22, 22, 0.6) 55%, #161616 100%);
-  backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  background: linear-gradient(180deg, rgba(22, 22, 22, 0) 0%, rgba(22, 22, 22, 0.45) 60%, rgba(22, 22, 22, 0.9) 100%);
+  backdrop-filter: blur(1.5px); -webkit-backdrop-filter: blur(1.5px);
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 60%); mask-image: linear-gradient(180deg, transparent 0%, #000 60%);
 }
+
+/* last card: look book poll */
+.book-poll {
+  display: flex; align-items: center; justify-content: center; text-align: center; cursor: default;
+  background:
+    radial-gradient(110% 55% at 50% 0%, rgba(110, 232, 161, 0.16), rgba(110, 232, 161, 0) 70%),
+    linear-gradient(180deg, #1b1f1d 0%, #141414 100%);
+}
+.book-poll__inner { display: flex; flex-direction: column; align-items: center; gap: var(--space-12); padding: var(--space-24) var(--space-20); animation: book-poll-in var(--duration-base, 320ms) var(--ease-standard) both; }
+.book-poll__kicker { font: 500 11px/14px var(--font-sans); letter-spacing: 1.4px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+.book-poll__title { margin: 0; font: 400 30px/34px var(--font-serif); letter-spacing: -0.5px; color: #fff; text-wrap: balance; }
+.book-poll__sub { margin: 0; font: 400 14px/20px var(--font-sans); color: var(--color-text-body); text-wrap: pretty; }
+.book-poll__vote { gap: var(--space-24); padding: var(--space-16) 0 0; }
+.book-poll__badge { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: color-mix(in srgb, var(--color-success) 16%, transparent); color: var(--color-success); margin-bottom: var(--space-4); }
+.book-poll__undo { margin-top: var(--space-8); padding: 0; border: 0; background: none; font: 500 13px/18px var(--font-sans); color: rgba(255, 255, 255, 0.55); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@keyframes book-poll-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }

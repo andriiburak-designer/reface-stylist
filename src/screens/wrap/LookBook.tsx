@@ -58,6 +58,7 @@ const PAGES: { to: string; img: string; no: string; title: string; meta: string;
 export default function LookBook() {
   const { next, go } = useFlow();
   const [saved, setSaved] = useState(0);
+  const [vote, setVote] = useState<'like' | 'dislike' | null>(null);
   const strip = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; left: number; moved: boolean } | null>(null);
   const moved = useRef(false);
@@ -115,7 +116,7 @@ export default function LookBook() {
       footer={
         <div className="wrp-cta">
           <Button icon="download" onClick={() => setSaved((n) => n + 1)}>
-            Export report as PDF
+            Export as PDF
           </Button>
           <Button variant="secondary" onClick={() => next()}>
             Continue
@@ -166,6 +167,48 @@ export default function LookBook() {
             <span className="book-card__fade" aria-hidden />
           </button>
         ))}
+
+        {/* last card: quick poll on the look book */}
+        <article className={`book-poll ${vote ? 'is-voted' : ''}`} role="listitem">
+          {vote ? (
+            <div className="book-poll__inner" key="thanks">
+              <span className="book-poll__badge">
+                <Icon name="check" size={28} strokeWidth={2.2} />
+              </span>
+              <h2 className="book-poll__title">
+                Thank you for <Em>your feedback</Em>
+              </h2>
+              <p className="book-poll__sub">
+                {vote === 'like' ? 'Glad you like it! Your next looks will follow the same style.' : 'We’ll use it to make your next looks a better match.'}
+              </p>
+              <button className="book-poll__undo" onClick={() => setVote(null)}>
+                Change answer
+              </button>
+            </div>
+          ) : (
+            <div className="book-poll__inner" key="ask">
+              <span className="book-poll__kicker">Quick question</span>
+              <h2 className="book-poll__title">
+                Do you like your <Em>look book?</Em>
+              </h2>
+              <p className="book-poll__sub">Your answer helps us tune the looks we make for you next.</p>
+              <div className="wrp-vote book-poll__vote">
+                <button className="wrp-vote__btn" onClick={() => !moved.current && setVote('dislike')}>
+                  <span className="wrp-vote__circle">
+                    <Icon name="thumb-down" size={30} />
+                  </span>
+                  <span className="ds-text ds-text--caption ds-tone--placeholder">Not really</span>
+                </button>
+                <button className="wrp-vote__btn" onClick={() => !moved.current && setVote('like')}>
+                  <span className="wrp-vote__circle">
+                    <Icon name="thumb-up" size={30} />
+                  </span>
+                  <span className="ds-text ds-text--caption ds-tone--placeholder">Love it!</span>
+                </button>
+              </div>
+            </div>
+          )}
+        </article>
       </div>
     </Screen>
   );
