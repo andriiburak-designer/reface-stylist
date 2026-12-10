@@ -20,14 +20,14 @@
 /* ── new looks (locked) — fits one screen: the card fan takes whatever height is left ── */
 .wrp--looks .ds-screen__scroll { position: relative; overflow: hidden; gap: var(--space-20); }
 .wrp-backdrop { position: absolute; left: 0; right: 0; top: 0; height: 70%; overflow: hidden; pointer-events: none; }
-.wrp-backdrop img { position: absolute; left: -60px; top: -80px; width: 560px; height: 720px; object-fit: cover; filter: blur(30px); opacity: 0.5; }
+.wrp-backdrop img { position: absolute; left: -60px; top: -80px; width: 560px; height: 720px; object-fit: cover; filter: blur(360px); opacity: 0.5; }
 .wrp-backdrop::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0.4) 45%, #000 100%); }
 
-.wrp-locked { position: relative; flex: 1 1 0; min-height: 140px; max-height: 300px; display: flex; align-items: center; justify-content: center; }
+.wrp-locked { position: relative; flex: 1 1 0; min-height: 130px; max-height: 250px; display: flex; align-items: center; justify-content: center; }
 .wrp-locked__card {
   position: absolute; top: 50%; left: 50%; height: 74%; aspect-ratio: 148 / 244; overflow: hidden;
   border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.2); background: #262629;
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.32), 0 4px 14px rgba(0, 0, 0, 0.18);
   display: flex; align-items: center; justify-content: center;
 }
 .wrp-locked__card img { position: absolute; inset: -30px; width: calc(100% + 60px); height: calc(100% + 60px); object-fit: cover; filter: blur(11px); }
@@ -45,31 +45,17 @@
 @keyframes wrp-locked-left { from { transform: translate(-50%, -46%) rotate(0); opacity: 0; } }
 @keyframes wrp-locked-right { from { transform: translate(-50%, -46%) rotate(0); opacity: 0; } }
 
-.wrp-pill {
-  display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px 6px 10px; border-radius: var(--radius-pill);
-  background: rgba(51, 199, 115, 0.14); border: 1px solid rgba(51, 199, 115, 0.3);
-  font: var(--text-meta); letter-spacing: 0.72px; text-transform: uppercase; color: var(--color-success);
+.wrp-timer { display: flex; justify-content: center; align-items: center; position: relative; flex: none; }
+.wrp-timer__group { display: inline-flex; align-items: center; gap: var(--space-8); margin-left: var(--space-8); }
+.wrp-timer__group:first-child { margin-left: 0; }
+.wrp-timer__unit {
+  width: 88px; height: 80px; border-radius: var(--radius-lg);
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-4);
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1);
 }
-
-.wrp.wrp--looks .ds-screen__scroll.has-footer:has(~ .ds-bottom-cta .wrp-cta) { padding-bottom: 172px; }
-
-/* countdown + "free" note in one glass panel */
-.wrp-unlock {
-  position: relative; flex: none; display: flex; flex-direction: column;
-  border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.1);
-}
-.wrp-unlock__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-16) var(--space-20); }
-.wrp-unlock__label { font: 500 11px/14px var(--font-sans); letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
-.wrp-unlock__time { display: inline-flex; align-items: baseline; gap: 6px; }
-.wrp-unlock__unit { display: inline-flex; align-items: baseline; gap: 2px; }
-.wrp-unlock__value { font: 400 30px/1 var(--font-serif); color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
-.wrp-unlock__short { font: 500 13px/1 var(--font-sans); color: rgba(255, 255, 255, 0.5); }
-.wrp-unlock__colon { margin-right: 6px; font: 400 22px/1 var(--font-serif); color: rgba(255, 255, 255, 0.25); }
-.wrp-unlock__note {
-  display: flex; align-items: center; gap: var(--space-8); margin: 0; padding: var(--space-12) var(--space-20);
-  border-top: 1px solid rgba(255, 255, 255, 0.08); font: 400 13px/18px var(--font-sans); color: var(--color-text-secondary);
-}
-.wrp-unlock__note svg { color: var(--color-success); flex: none; }
+.wrp-timer__value { font: 500 var(--font-size-32)/1 var(--font-serif); color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+.wrp-timer__colon { font: 500 var(--font-size-24)/1 var(--font-serif); color: rgba(255, 255, 255, 0.3); }
+.wrp-note { display: flex; align-items: center; justify-content: center; gap: var(--space-8); margin: calc(-1 * var(--space-4)) 0 0; position: relative; flex: none; }
 
 /* "Remind me" → disabled confirmation state */
 .wrp-remind.is-done:disabled { background: rgba(51, 199, 115, 0.1); color: rgba(255, 255, 255, 0.72); box-shadow: inset 0 0 0 1px rgba(51, 199, 115, 0.28); }

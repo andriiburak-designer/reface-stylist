@@ -9,7 +9,7 @@ const USER_EMAIL = 'andrewjackson@yahoo.com';
 
 /**
  * "Your outfit guides are on the way" — locked looks + countdown (Figma 419:14132), recomposed to fit
- * one screen: the card fan flexes with the viewport, the countdown and the "free" note share one panel.
+ * one screen: the card fan flexes with the viewport.
  * "Remind me" turns into a disabled "We'll notify you via email" state and shows a toast with the address.
  */
 export default function NewLooks() {
@@ -65,10 +65,6 @@ export default function NewLooks() {
       </div>
 
       <div className="wrp-text">
-        <span className="wrp-pill">
-          <Icon name="sparkle" size={14} />
-          New looks · Free for you
-        </span>
         <Text as="h1" variant="title-xl" align="center">
           Your outfit guides<br />are <Em>on the way</Em>
         </Text>
@@ -77,24 +73,21 @@ export default function NewLooks() {
         </Text>
       </div>
 
-      <div className="wrp-unlock">
-        <div className="wrp-unlock__row" role="timer" aria-label="Unlocks in 2 days 7 hours 41 minutes">
-          <span className="wrp-unlock__label">Unlocks in</span>
-          <span className="wrp-unlock__time">
-            {COUNTDOWN.map((u, i) => (
-              <span key={u.unit} className="wrp-unlock__unit">
-                {i > 0 && <span className="wrp-unlock__colon">:</span>}
-                <span className="wrp-unlock__value">{u.value}</span>
-                <span className="wrp-unlock__short">{u.short}</span>
-              </span>
-            ))}
+      <div className="wrp-timer" role="timer" aria-label="Unlocks in 2 days 7 hours 41 minutes">
+        {COUNTDOWN.map((u, i) => (
+          <span key={u.unit} className="wrp-timer__group">
+            {i > 0 && <span className="wrp-timer__colon">:</span>}
+            <span className="wrp-timer__unit">
+              <span className="wrp-timer__value">{u.value}</span>
+              <span className="ds-text ds-text--meta ds-tone--placeholder">{u.unit.toUpperCase()}</span>
+            </span>
           </span>
-        </div>
-        <p className="wrp-unlock__note">
-          <Icon name="gift" size={16} />
-          Included in your report. No payment needed.
-        </p>
+        ))}
       </div>
+      <p className="wrp-note ds-text ds-text--caption ds-tone--tertiary">
+        <Icon name="gift" size={16} />
+        Included in your report. No payment needed.
+      </p>
     </Screen>
   );
 }
