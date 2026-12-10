@@ -9,7 +9,9 @@ export default function ColorType() {
   const { next } = useFlow();
   return (
     <Screen className="ctype" footer={<Button onClick={() => next()}>Continue</Button>}>
-      <img className="ctype__photo" src={asset('palette-soft-summer.jpg')} alt="Your Soft Summer palette around your portrait: dusty rose, sage, slate blue and other muted shades" width={360} height={480} />
+      <div className="ctype__media">
+        <img className="ctype__photo" src={asset('palette-soft-summer.jpg')} alt="Your Soft Summer palette around your portrait: dusty rose, sage, slate blue and other muted shades" width={360} height={480} />
+      </div>
       <div className="ctype__text">
         <div className="ds-kicker">
           <span className="ds-text ds-text--eyebrow">Your color type</span>

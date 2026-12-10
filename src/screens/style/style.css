@@ -11,5 +11,7 @@
 
 /* "You're a Soft Summer" (419:14520) */
 .ctype .ds-screen__scroll { align-items: stretch; gap: var(--space-24); }
-.ctype__photo { display: block; align-self: center; width: 100%; max-width: 360px; aspect-ratio: 392 / 525; object-fit: cover; border-radius: var(--radius-md); background: #2a2a2a; }
-.ctype__text { display: flex; flex-direction: column; gap: var(--space-12); padding-bottom: var(--space-24); }
+/* the photo takes whatever height is left after the text and scales proportionally, so the whole screen fits without scrolling */
+.ctype__media { flex: 1 1 0; min-height: 120px; display: flex; justify-content: center; }
+.ctype__photo { display: block; height: 100%; width: auto; max-width: 100%; max-height: 480px; aspect-ratio: 392 / 525; object-fit: cover; border-radius: var(--radius-md); background: #2a2a2a; }
+.ctype__text { flex: none; display: flex; flex-direction: column; gap: var(--space-12); }
