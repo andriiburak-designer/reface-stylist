@@ -84,7 +84,7 @@ export default function AvoidCarousel({ index: start = 0 }: { index?: number }) 
         >
           <div className="avd-track" style={trackStyle}>
             {avoidStyles.map((s, i) => (
-              <article key={s.id} className="avd-card" aria-hidden={i !== index} style={{ '--tint': s.tint } as CSSProperties}>
+              <article key={s.id} className="avd-card" aria-hidden={i !== index}>
                 <img className="avd-card__img" src={s.photo} alt="" style={{ objectPosition: s.focus }} draggable={false} />
                 <div className="avd-card__overlay">
                   <ScoreRing value={s.score} play={i === index} onceKey={ringKey(s.id)} />

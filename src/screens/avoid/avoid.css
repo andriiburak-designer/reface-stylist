@@ -38,7 +38,7 @@
   align-items: center;
   gap: var(--space-4);
   text-align: center;
-  background-image: linear-gradient(0deg, var(--tint) 0%, rgba(0, 0, 0, 0) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 100%);
+  background-image: linear-gradient(0deg, color-mix(in srgb, var(--color-score-bad) 24%, transparent) 0%, rgba(0, 0, 0, 0) 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 100%);
 }
 .avd-card__overlay .ds-score { margin-bottom: var(--space-12); }
 .avd-card__eyebrow { text-transform: uppercase; }
