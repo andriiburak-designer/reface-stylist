@@ -1,5 +1,5 @@
 /* ── Analyzing (395:12879 … 395:12981) ───────────────────── */
-.ana {
+.scan {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -165,8 +165,8 @@
   .scan__overview.is-on circle { animation: none; }
 }
 
-.ana__title { width: 100%; }
-.ana__steps {
+.scan__title { width: 100%; }
+.scan__steps {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -175,7 +175,7 @@
   align-items: center;
   gap: var(--space-16);
 }
-.ana__step {
+.scan__step {
   display: flex;
   align-items: center;
   gap: var(--space-4);
@@ -185,13 +185,13 @@
   color: var(--color-text-tertiary);
   transition: color var(--duration-base) var(--ease-standard);
 }
-.ana__step.is-done { color: var(--color-text-primary); }
-.ana__check { flex: none; }
+.scan__step.is-done { color: var(--color-text-primary); }
+.scan__check { flex: none; }
 
 /* Active step: blue→white gradient text with a moving shimmer.
    Figma frames show a static linear-gradient(90deg, #0A83FF → #FFF) clipped to text;
    the band sweeps across the label so the step reads as "in progress". */
-.ana__step.is-active .ana__label {
+.scan__step.is-active .scan__label {
   background-image: linear-gradient(
     90deg,
     #ffffff 0%,
@@ -204,14 +204,14 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: ana-shimmer 1.6s linear infinite;
+  animation: scan-shimmer 1.6s linear infinite;
 }
-@keyframes ana-shimmer {
+@keyframes scan-shimmer {
   from { background-position: 100% 0; }
   to { background-position: -100% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ana__step.is-active .ana__label {
+  .scan__step.is-active .scan__label {
     animation: none;
     background-image: var(--gradient-progress-text);
     background-size: 100% 100%;

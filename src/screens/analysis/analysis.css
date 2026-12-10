@@ -1,5 +1,5 @@
 /* Analysis reports — editorial layout. Values follow Figma 327:11353 / 354:5874 / 358:5649. */
-/* stretch (not center + width:100%): WebKit/Safari resolved the 100% narrower, which inset the text 48px instead of 24 */
+/* text column stretches to the screen padding (24px), the photo is centered */
 .ana .ds-screen__scroll { align-items: stretch; gap: var(--space-24); }
 
 /* Photo with baked-in overlay labels + download button (48px hit area, bottom-right) */
