@@ -182,4 +182,3 @@
 
 /* "What to avoid" — compact rows (12px padding, 18px semibold title, centred icon) */
 .lob-extra--checklist .ds-check { padding: var(--space-12) 0; align-items: center; }
-.lob-stage--accent .ds-score svg circle:first-child { fill: rgba(0, 0, 0, 0.4); }

@@ -44,6 +44,8 @@
 
   /* ── Color · accents ───────────────────────────────────── */
   --color-score: #8cf54a;
+  --color-score-disc: rgba(0, 0, 0, 0.2);
+  --color-score-track: rgba(255, 255, 255, 0.05);
   --color-success: #33c773;
   --color-success-bg: rgba(51, 199, 115, 0.16);
   --color-error: #ff7373;

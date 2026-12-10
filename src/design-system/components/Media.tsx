@@ -5,7 +5,7 @@ const playedRings = new Set<string>();
 const easeOutCubic = (t: number) => 1 - Math.pow(1 - t, 3);
 
 /**
- * Score ring — 72px black disc + 8px arc, sweep = value%.
+ * Score ring — 72px glass disc (black 20% + background blur 64) with a white 5% track and an 8px arc, sweep = value%.
  * When it becomes visible (and `play` is true) the arc fills from 0 and the number counts up
  * together. `onceKey`: play only the first time for this key (e.g. a hero card remounted per tab).
  */
@@ -71,7 +71,8 @@ export function ScoreRing({
   return (
     <div className="ds-score" style={{ width: size, height: size }} ref={el}>
       <svg viewBox="0 0 72 72" width={size} height={size}>
-        <circle cx="36" cy="36" r="36" fill="#000" />
+        {/* track under the arc: white 5% */}
+        <circle cx="36" cy="36" r={r} fill="none" stroke="var(--color-score-track)" strokeWidth="8" />
         <circle
           cx="36"
           cy="36"

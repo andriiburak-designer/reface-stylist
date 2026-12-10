@@ -253,7 +253,15 @@
 }
 
 /* ── Media ───────────────────────────────────────────────── */
-.ds-score { position: relative; flex: none; }
+.ds-score {
+  position: relative;
+  flex: none;
+  border-radius: 50%;
+  /* Figma: fill black 20%, background blur 64 */
+  background: var(--color-score-disc);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+}
 .ds-score svg { display: block; }
 .ds-score__value {
   position: absolute;
