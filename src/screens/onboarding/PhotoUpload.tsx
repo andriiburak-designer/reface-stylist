@@ -1,13 +1,35 @@
-import { Screen, Text, Button } from '../../design-system/components';
+import { Screen, Button } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
+import { onbAssets } from './assets';
+import './onboarding.css';
 
-// TODO: implement from Figma
-export default function PhotoUpload(props: Record<string, unknown>) {
-  const { next } = useFlow();
+/**
+ * Figma 395:12848 — "This is your AI Avatar / Does it look like you?".
+ * Shows the uploaded photo (data.photoUrl) or the sample avatar.
+ * Yes → continue the flow with it; No → photo check (real file inputs live there).
+ */
+export default function PhotoUpload(_props: Record<string, unknown>) {
+  const { data, next, go } = useFlow();
   return (
-    <Screen center footer={<Button onClick={next}>Continue</Button>}>
-      <Text variant="title-xl" align="center">PhotoUpload</Text>
-      <Text variant="caption" tone="tertiary" align="center">{JSON.stringify(props)}</Text>
+    <Screen
+      center
+      className="onb-photo"
+      footer={
+        <div className="onb-cta-stack">
+          <Button icon="check" onClick={next}>Yes, looks like me</Button>
+          <Button variant="secondary" icon="close" onClick={() => go('photo-check-empty')}>
+            No, try other photos
+          </Button>
+        </div>
+      }
+    >
+      <div className="onb-photo__stack">
+        <img className="onb-photo__img" src={data.photoUrl ?? onbAssets.avatar} alt="Your AI avatar" />
+        <div className="onb-photo__texts">
+          <p className="onb-photo__pre">This is your AI Avatar</p>
+          <h1 className="onb-title-36">Does it look like you?</h1>
+        </div>
+      </div>
     </Screen>
   );
 }

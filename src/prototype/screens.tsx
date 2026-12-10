@@ -48,7 +48,7 @@ export const screens: ScreenEntry[] = [
   { id: 'name', title: 'Name · filled', group: G.onboarding, figma: '395:12823', component: NameInput, props: { variant: 'filled' }, variant: true },
   { id: 'interstitial-cover', title: 'Interstitial · cover', group: G.onboarding, figma: '395:13217', component: Interstitial, props: { variant: 'onboarding-cover' } },
   { id: 'location', title: 'Location — confirm city', group: G.onboarding, figma: '395:13098', component: Location },
-  { id: 'photo', title: 'Photo upload', group: G.onboarding, figma: '395:12848', component: PhotoUpload },
+  { id: 'photo', title: 'AI avatar — looks like you?', group: G.onboarding, figma: '395:12848', component: PhotoUpload },
   { id: 'photo-check', title: 'Photo check', group: G.onboarding, figma: '395:13685', component: PhotoCheck, props: { variant: 'filled' }, variant: true },
   { id: 'photo-check-empty', title: 'Photo check · empty', group: G.onboarding, figma: '395:13808', component: PhotoCheck, props: { variant: 'empty' }, variant: true },
   { id: 'ai-profile-empty', title: 'AI profile · empty', group: G.onboarding, figma: '395:13153', component: AiProfile, variant: true },
@@ -104,7 +104,7 @@ export const screens: ScreenEntry[] = [
       { id: `${styleId}-side-generating`, title: `${nodes.name} · Side · generating`, group: G.more, figma: nodes.generating, component: HairstyleDetail, props: { styleId, angle: 'side', state: 'generating' }, variant: true },
     ];
   }),
-  { id: 'what-to-skip', title: 'What to skip — interstitial', group: G.more, figma: '403:6103', component: Interstitial, props: { variant: 'what-to-skip' } },
+  { id: 'what-to-skip', title: 'What to skip — interstitial', group: G.more, figma: '403:6103', component: Interstitial, props: { variant: 'what-to-skip' }, next: 'ai-profile-empty' },
 ];
 
 /** main-flow neighbours (variants skipped) */

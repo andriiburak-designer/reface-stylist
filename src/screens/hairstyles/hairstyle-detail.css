@@ -1,0 +1,187 @@
+/* Hairstyle detail ("Best hairstyle — editorial"). Values from Figma 360:5667 & variants. */
+
+.lob-content { display: flex; flex-direction: column; gap: var(--space-4); }
+.lob-body { display: flex; flex-direction: column; gap: var(--space-6); padding-top: var(--space-4); }
+
+/* ── Photo stage ─────────────────────────────────────────── */
+.lob-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 392 / 525;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  flex: none;
+}
+.lob-stage--ready .ds-hero__img { animation: lob-fade var(--duration-base) var(--ease-standard); }
+/* Figma: ring sits 16px above the eyebrow (DS overlay gives 8 gap + 16 margin) */
+.lob-stage--ready .ds-hero__overlay .ds-score { margin-bottom: var(--space-2); }
+.lob-stage--ready .ds-hero__overlay .ds-text--eyebrow { line-height: 16px; }
+
+.lob-stage--missing {
+  background: #17171a;
+  border: 1px dashed var(--color-border-card-soft);
+}
+.lob-empty {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 18.5%; /* 97 / 525 */
+  padding: 0 var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+.lob-empty__icon {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.lob-empty__text { display: flex; flex-direction: column; gap: var(--space-2); }
+.lob-empty__title { margin: 0; font: var(--text-title-md); color: var(--color-text-primary); }
+.lob-upload {
+  height: var(--size-button-h);
+  padding: 0 28px 0 var(--space-6);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-inverse);
+  color: var(--color-text-on-inverse);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-button);
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-standard);
+}
+.lob-upload:active { transform: scale(0.97); }
+.lob-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: 500 14px/20px var(--font-sans);
+  color: var(--color-text-tertiary);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.lob-stage__blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(20px);
+  transform: scale(1.1);
+}
+.lob-stage__dim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); }
+.lob-generating {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 39%; /* 205 / 525 */
+  padding: 0 var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+.lob-progress {
+  position: relative;
+  width: 200px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-progress-track);
+  overflow: hidden;
+}
+.lob-progress__fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--color-inverse);
+  animation: lob-progress 7s cubic-bezier(0.3, 0.6, 0.4, 1) forwards;
+}
+.lob-generating .lob-empty__title { animation: lob-pulse 1.6s ease-in-out infinite; }
+
+@keyframes lob-progress { from { width: 0; } to { width: 100%; } }
+@keyframes lob-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.6; } }
+@keyframes lob-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Why this cut ────────────────────────────────────────── */
+.lob-intro { display: flex; flex-direction: column; gap: var(--space-4); }
+.lob-reasons .ds-entry .ds-text--eyebrow,
+.lob-extra .ds-entry .ds-text--eyebrow { line-height: normal; }
+.lob-extra { display: flex; flex-direction: column; padding-top: var(--space-6); }
+
+/* ── Poll ────────────────────────────────────────────────── */
+.lob-poll { padding-top: var(--space-6); display: flex; flex-direction: column; }
+.lob-poll .ds-text--section-head { font-size: 14px; }
+.lob-poll__question { display: flex; align-items: center; gap: var(--space-4); padding-top: var(--space-6); }
+.lob-poll__question.has-thanks { padding-bottom: var(--space-3); }
+.lob-poll__q { flex: 1; min-width: 0; }
+.lob-poll__buttons { display: flex; gap: var(--space-3); flex: none; }
+.lob-poll__thanks { animation: lob-fade var(--duration-base) var(--ease-standard); }
+
+.lob-save { padding-top: var(--space-6); }
+
+/* ── Reason sheet ────────────────────────────────────────── */
+.lob-sheet__title { display: flex; flex-direction: column; gap: var(--space-2); }
+.lob-sheet__heading { letter-spacing: 0; }
+.lob-chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .lob-stage--ready .ds-hero__img, .lob-poll__thanks, .lob-generating .lob-empty__title { animation: none; }
+}
+
+/* ── More-styles variants (Figma 398:5857 / 398:6697 / 398:7537 and their angles) ── */
+/* accent: ring + tinted hero gradient; ring pinned 22px into the 175px overlay (Figma y=372 of 525) */
+.lob-stage--accent { --color-score: var(--accent); }
+.lob-stage--accent .ds-hero__overlay {
+  height: 175px;
+  background-image:
+    linear-gradient(0deg, color-mix(in srgb, var(--accent) 20%, transparent) 0%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000 100%);
+}
+.lob-stage--accent .ds-hero__overlay .ds-score {
+  position: absolute;
+  top: 22px;
+  left: 50%;
+  margin: 0 0 0 -36px;
+}
+.lob-stage--title-md .ds-hero__overlay .ds-text--title-xl { font: var(--text-title-md); letter-spacing: var(--tracking-title-xl); }
+
+/* every extra section header: 14px / 20px like the poll head */
+.lob-extra .ds-text--section-head { font-size: 14px; line-height: 20px; }
+
+/* "The cut" — label column (88px, uppercase 12px) + value */
+.lob-rows { margin: 0; }
+.lob-rows__row {
+  display: flex;
+  gap: var(--space-4);
+  padding: var(--space-4) 0;
+  align-items: flex-start;
+}
+.lob-rows__row + .lob-rows__row { border-top: 1px solid var(--color-hairline-subtle); }
+.lob-rows__label {
+  flex: none;
+  width: 88px;
+  margin: 0;
+  font: 400 12px/24px var(--font-sans);
+  letter-spacing: var(--tracking-spec-label);
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+}
+.lob-rows__value { flex: 1; min-width: 0; margin: 0; font: var(--text-body); color: var(--color-text-primary); }
+
+/* "What to avoid" — compact rows (12px padding, 18px semibold title, centred icon) */
+.lob-extra--checklist .ds-check { padding: var(--space-3) 0; align-items: center; }
+.lob-extra--checklist .ds-check .ds-text--list-title { font-size: 18px; line-height: 24px; }
+.lob-stage--accent .ds-score svg circle:first-child { fill: rgba(0, 0, 0, 0.4); }

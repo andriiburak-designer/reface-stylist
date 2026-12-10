@@ -1,0 +1,55 @@
+/* ── Interstitial covers ─────────────────────────────────── */
+.int {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--color-bg);
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--screen-padding-x);
+}
+.int__photo,
+.int__blur,
+.int__fade { position: absolute; left: 0; right: 0; pointer-events: none; }
+.int__photo { top: 0; bottom: 0; width: 100%; height: 100%; object-fit: cover; }
+.int__blur {
+  top: 0;
+  bottom: 0;
+  background: var(--color-scrim);
+  -webkit-backdrop-filter: blur(64px);
+  backdrop-filter: blur(64px);
+}
+.int__fade {
+  bottom: 0;
+  height: 480px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.85) 55%, #000 100%);
+}
+.int__headline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.int__lead {
+  margin: 0;
+  font: 400 24px/32px var(--font-serif);
+  color: var(--color-text-secondary);
+}
+.int__title {
+  margin: 0;
+  font: 500 40px/48px var(--font-serif);
+  letter-spacing: -0.6px;
+  color: var(--color-text-primary);
+}
+.int__title em { font-style: italic; }
+
+/* onboarding cover: plain black, headline in the upper middle (Figma top 377 − 108 chrome) */
+.int--onboarding-cover { justify-content: flex-start; padding-top: 269px; }
+/* photo covers: headline anchored above the CTA */
+.int--more-styles,
+.int--what-to-skip { justify-content: flex-end; }
+.int--more-styles { padding-bottom: 152px; }
+.int--what-to-skip { padding-bottom: 160px; }
+
+.ds-countdown.int__cta { position: absolute; bottom: 32px; right: 24px; }
+.int--onboarding-cover .ds-countdown.int__cta { right: 32px; }

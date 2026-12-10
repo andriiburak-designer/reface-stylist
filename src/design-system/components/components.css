@@ -115,7 +115,10 @@
   -webkit-tap-highlight-color: transparent;
 }
 .ds-btn:active, .ds-next:active, .ds-glass:active, .ds-iconbtn:active, .ds-chip:active, .ds-action-card:active { transform: scale(0.97); }
-.ds-btn:disabled { opacity: 0.4; cursor: default; transform: none; }
+.ds-btn:disabled { cursor: default; transform: none; }
+/* Figma Button/primary disabled: track-coloured fill and label */
+.ds-btn--primary:disabled { background: var(--color-progress-track); color: var(--color-progress-track); }
+.ds-btn--secondary:disabled { color: rgba(255, 255, 255, 0.32); }
 .ds-btn--block { width: 100%; }
 .ds-btn--primary { background: var(--color-inverse); color: var(--color-text-on-inverse); }
 .ds-btn--secondary { background: var(--color-surface-glass); color: var(--color-text-primary); }
@@ -172,6 +175,38 @@
   transition: background var(--duration-fast), color var(--duration-fast), transform var(--duration-fast);
 }
 .ds-iconbtn.is-selected { background: var(--color-inverse); border-color: var(--color-inverse); color: var(--color-text-on-inverse); }
+
+/* ── Countdown "next" button (Figma: countdown ring + arrow) ── */
+.ds-countdown {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transform-origin: 50% 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.ds-countdown__ring {
+  position: absolute;
+  inset: 0;
+  transform: rotate(-90deg); /* path starts at 12 o'clock */
+}
+.ds-countdown__track { stroke: var(--color-surface-subtle); stroke-width: 1; }
+.ds-countdown__progress {
+  stroke: var(--color-border-card); /* rgba(255,255,255,.24) — px-sampled 61/255 on black */
+  stroke-width: 1;
+  stroke-dasharray: 1 1;
+}
+.ds-countdown__arrow { position: relative; }
+.ds-countdown:focus-visible { outline: 2px solid var(--color-text-primary); outline-offset: 2px; }
+
 
 /* ── Editorial ───────────────────────────────────────────── */
 .ds-kicker { display: flex; align-items: center; gap: var(--space-2); }
