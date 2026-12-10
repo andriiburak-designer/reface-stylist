@@ -134,7 +134,7 @@ function ResultCard({ styleId, active }: { styleId: ResultStyleId; active: boole
         <span className="res-card__title">{s.name}</span>
       </div>
       <div className="res-card__ring">
-        <ScoreRing value={s.score} />
+        <ScoreRing value={s.score} play={active} />
       </div>
     </article>
   );

@@ -67,6 +67,8 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
   const [note, setNote] = useState('');
   // "Save for your hairdresser" → PDF download starts → confirmation toast (counter re-triggers it)
   const [saved, setSaved] = useState(0);
+  // score ring fills once per visit of this screen, not again on every angle tab
+  const [ringKey] = useState(() => `${style.id}-${Math.random().toString(36).slice(2)}`);
 
   const setRating = (r: Rating | undefined) => {
     setRatingState(r);
@@ -141,6 +143,7 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
           eyebrow={style.eyebrow ?? defaultCopy.eyebrow}
           title={title}
           score={style.score}
+          scoreKey={ringKey}
           accent={style.accent}
           titleSize={style.nameSize}
           copy={copy}

@@ -43,6 +43,7 @@ export function PhotoStage({
   eyebrow,
   title,
   score,
+  scoreKey,
   accent,
   titleSize = 'xl',
   copy,
@@ -56,6 +57,8 @@ export function PhotoStage({
   eyebrow: string;
   title: ReactNode;
   score: number;
+  /** the hero is remounted per angle: the score ring animates only the first time for this key */
+  scoreKey?: string;
   accent?: string;
   titleSize?: 'xl' | 'md';
   copy: MissingAngleCopy;
@@ -106,7 +109,7 @@ export function PhotoStage({
       className={`lob-stage lob-stage--ready ${accent ? 'lob-stage--accent' : ''} ${titleSize === 'md' ? 'lob-stage--title-md' : ''}`}
       style={accent ? ({ '--accent': accent } as CSSProperties) : undefined}
     >
-      <HeroCard key={src} src={src} eyebrow={eyebrow} title={title} score={score} />
+      <HeroCard key={src} src={src} eyebrow={eyebrow} title={title} score={score} scoreKey={scoreKey} />
     </div>
   );
 }
