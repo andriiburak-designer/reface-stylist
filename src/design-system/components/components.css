@@ -252,6 +252,13 @@
   gap: var(--space-12);
 }
 
+/* swatches (color & makeup reports) */
+.ds-swatch { flex: none; display: inline-block; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2); }
+.ds-swatch-row { display: flex; flex-wrap: wrap; gap: var(--space-16); }
+.ds-swatch-row__item { display: inline-flex; flex-direction: column; align-items: center; gap: var(--space-4); min-width: 48px; text-align: center; }
+.ds-shade .ds-swatch { margin-top: 0; }
+.ds-shade__meta { color: var(--color-success); }
+
 /* ── Media ───────────────────────────────────────────────── */
 .ds-score {
   position: relative;

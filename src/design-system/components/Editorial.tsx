@@ -40,7 +40,7 @@ export function Entry({ eyebrow, title, children, size = 'lg' }: { eyebrow?: Rea
     <div className="ds-entry">
       {eyebrow && <span className="ds-text ds-text--eyebrow ds-tone--secondary">{eyebrow}</span>}
       <span className={`ds-text ds-text--title-${size}`}>{title}</span>
-      {children && <p className="ds-text ds-text--body ds-tone--body">{children}</p>}
+      {children && <div className="ds-text ds-text--body ds-tone--body">{children}</div>}
     </div>
   );
 }
@@ -71,5 +71,38 @@ export function PullQuote({ children, caption }: { children: ReactNode; caption?
       <blockquote className="ds-text ds-text--quote">{children}</blockquote>
       {caption && <figcaption className="ds-text ds-text--eyebrow ds-tone--secondary">{caption}</figcaption>}
     </figure>
+  );
+}
+
+/** Color swatch dot (hex or gradient) with a faint inner ring so dark/light shades read on black. */
+export function Swatch({ color, size = 24, label }: { color: string; size?: number; label?: string }) {
+  return <span className="ds-swatch" style={{ width: size, height: size, background: color }} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : true} />;
+}
+
+/** Row of named swatches (palette cards): 40px dots, name below. */
+export function SwatchRow({ swatches }: { swatches: { name: string; color: string }[] }) {
+  return (
+    <div className="ds-swatch-row">
+      {swatches.map((s) => (
+        <span className="ds-swatch-row__item" key={s.name}>
+          <Swatch color={s.color} size={40} />
+          <span className="ds-text ds-text--meta ds-tone--secondary">{s.name}</span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Shade list item: swatch → name → body → optional "Best for" meta line. Same rhythm as CheckItem. */
+export function ShadeItem({ color, name, children, meta }: { color: string; name: ReactNode; children?: ReactNode; meta?: ReactNode }) {
+  return (
+    <div className="ds-check ds-shade">
+      <Swatch color={color} />
+      <div className="ds-check__text">
+        <span className="ds-text ds-text--list-title">{name}</span>
+        {children && <span className="ds-text ds-text--body ds-tone--body">{children}</span>}
+        {meta && <span className="ds-text ds-text--caption ds-shade__meta">{meta}</span>}
+      </div>
+    </div>
   );
 }

@@ -48,7 +48,11 @@
 .int--onboarding-cover { justify-content: flex-start; padding-top: 269px; }
 /* photo covers: headline anchored above the CTA */
 .int--more-styles,
-.int--what-to-skip { justify-content: flex-end; }
+.int--what-to-skip,
+.int--colors-intro,
+.int--makeup-intro { justify-content: flex-end; }
+.int--colors-intro,
+.int--makeup-intro { padding-bottom: 152px; }
 .int--more-styles { padding-bottom: 152px; }
 .int--what-to-skip { padding-bottom: 160px; }
 

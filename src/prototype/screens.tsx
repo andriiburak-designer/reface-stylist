@@ -31,6 +31,14 @@ const FaceAnalysis = lazy(() => import('../screens/analysis/FaceAnalysis'));
 const HairAnalysis = lazy(() => import('../screens/analysis/HairAnalysis'));
 const LengthCondition = lazy(() => import('../screens/analysis/LengthCondition'));
 const HairstyleDetail = lazy(() => import('../screens/hairstyles/HairstyleDetail'));
+const AvoidGrid = lazy(() => import('../screens/avoid/AvoidGrid'));
+const AvoidCarousel = lazy(() => import('../screens/avoid/AvoidCarousel'));
+const ColorType = lazy(() => import('../screens/style/ColorType'));
+const StyleReports = lazy(() => import('../screens/style/Reports'));
+const LookBook = lazy(() => import('../screens/wrap/LookBook'));
+const ReportFeedback = lazy(() => import('../screens/wrap/ReportFeedback'));
+const NewLooks = lazy(() => import('../screens/wrap/NewLooks'));
+const Profile = lazy(() => import('../screens/wrap/Profile'));
 
 const G = {
   onboarding: '1 · Onboarding',
@@ -38,6 +46,9 @@ const G = {
   analysis: '3 · Analysis reports',
   best: '4 · Best hairstyle',
   more: '5 · More styles',
+  avoid: '6 · Styles to avoid',
+  colors: '7 · Colors & makeup',
+  wrap: '8 · Look book & profile',
 };
 
 export const screens: ScreenEntry[] = [
@@ -101,7 +112,33 @@ export const screens: ScreenEntry[] = [
       { id: `${styleId}-side-generating`, title: `${nodes.name} · Side · generating`, group: G.more, figma: nodes.generating, component: HairstyleDetail, props: { styleId, angle: 'side', state: 'generating' }, variant: true },
     ];
   }),
-  { id: 'what-to-skip', title: 'What to skip — interstitial', group: G.more, figma: '403:6103', component: Interstitial, props: { variant: 'what-to-skip' }, next: 'ai-profile-empty' },
+  { id: 'what-to-skip', title: 'What to skip — interstitial', group: G.more, figma: '403:6103', component: Interstitial, props: { variant: 'what-to-skip' } },
+  // ── Styles to avoid (Section 8)
+  { id: 'avoid', title: 'Avoid following hairstyles', group: G.avoid, figma: '419:14849', component: AvoidGrid },
+  ...['419:14817', '419:14913', '419:14945', '419:14977'].map((figma, i) => ({
+    id: `avoid-${i + 1}`,
+    title: `Avoid · card ${i + 1}`,
+    group: G.avoid,
+    figma,
+    component: AvoidCarousel,
+    props: { index: i },
+    variant: true,
+  })),
+  // ── Colors & makeup
+  { id: 'colors-intro', title: 'Colors — interstitial', group: G.colors, figma: '419:13921', component: Interstitial, props: { variant: 'colors-intro' } },
+  { id: 'color-type', title: "You're a Soft Summer", group: G.colors, figma: '419:14520', component: ColorType },
+  { id: 'color-analysis', title: 'Color analysis', group: G.colors, figma: '419:14376', component: StyleReports, props: { report: 'color' } },
+  { id: 'hair-color', title: 'Hair color analysis', group: G.colors, figma: '419:14544', component: StyleReports, props: { report: 'hair-color' } },
+  { id: 'makeup-intro', title: 'Makeup — interstitial', group: G.colors, figma: '419:13972', component: Interstitial, props: { variant: 'makeup-intro' } },
+  { id: 'makeup-analysis', title: 'Makeup analysis', group: G.colors, figma: '419:14624', component: StyleReports, props: { report: 'makeup' } },
+  { id: 'makeup-tips', title: 'Best makeup tips', group: G.colors, figma: '419:14745', component: StyleReports, props: { report: 'makeup-tips' } },
+  // ── Look book & profile
+  { id: 'look-book', title: 'Look book — PDF', group: G.wrap, figma: '419:14023', component: LookBook },
+  { id: 'feedback', title: 'Do you like your results?', group: G.wrap, figma: '419:14085', component: ReportFeedback },
+  { id: 'feedback-dislike', title: 'Feedback · what didn’t you like', group: G.wrap, figma: '419:15009', component: ReportFeedback, props: { sheetOpen: true }, variant: true },
+  { id: 'new-looks', title: 'Outfit guides — locked', group: G.wrap, figma: '419:14132', component: NewLooks },
+  { id: 'profile', title: 'AI profile', group: G.wrap, figma: '419:14201', component: Profile },
+  { id: 'profile-menu', title: 'AI profile · report actions', group: G.wrap, figma: '419:14304', component: Profile, props: { menuOpen: true }, variant: true },
 ];
 
 /** main-flow neighbours (variants skipped) */

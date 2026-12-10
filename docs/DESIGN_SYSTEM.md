@@ -76,7 +76,8 @@ One exception: the 86px "Reface" logotype on the welcome screen (a logo, not tex
 | `NavBar` | nav bar | back + centered title |
 | `SegmentedProgress` | onboarding progress | `total`, `done` |
 | `Kicker`, `SectionHeader`, `SpecSheet`, `Entry`, `EntryList`, `CheckItem`, `PullQuote` | editorial blocks | |
-| `ScoreRing`, `HeroCard`, `Tabs` | result hero | |
+| `Swatch`, `SwatchRow`, `ShadeItem` | color & makeup reports | swatch dot (hex or gradient), named palette row, shade list item with "Best for" line |
+| `ScoreRing`, `HeroCard`, `Tabs` | result hero | ring color = `--color-score`; set `--color-score: var(--color-score-bad)` for low matches |
 | `ActionCard`, `Card` | save card, city card | |
 | `BottomSheet`, `Chip`, `TextArea`, `BigInput` | sheet / forms | |
 | `Icon` | icons | 24px stroke icons, `currentColor`; add paths in `Icon.tsx` |

@@ -77,6 +77,40 @@ const paths: Record<string, JSX.Element> = {
       <path d="M6 11v8.5h12V11" />
     </>
   ),
+  face: (
+    <>
+      <path d="M19 12c0 4.97-3.13 9-7 9s-7-4.03-7-9 3.13-9 7-9 7 4.03 7 9Z" />
+      <path d="M9 10.5h.01M15 10.5h.01M9.5 15c1.4 1 3.6 1 5 0" />
+    </>
+  ),
+  palette: (
+    <>
+      <path d="M12 3a9 9 0 0 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.4-1.3-1.8-1.3-3 0-1 .8-1.8 1.8-1.8H17a4 4 0 0 0 4-4c0-4-4-7.5-9-7.5Z" />
+      <circle cx="7.5" cy="11" r="1" fill="currentColor" stroke="none" />
+      <circle cx="10" cy="7.3" r="1" fill="currentColor" stroke="none" />
+      <circle cx="14.5" cy="7.3" r="1" fill="currentColor" stroke="none" />
+    </>
+  ),
+  bell: (
+    <>
+      <path d="M6 9.5a6 6 0 0 1 12 0c0 3.4.9 5.3 1.8 6.4.4.5 0 1.1-.6 1.1H4.8c-.6 0-1-.6-.6-1.1C5.1 14.8 6 12.9 6 9.5Z" />
+      <path d="M10 20a2.2 2.2 0 0 0 4 0" />
+    </>
+  ),
+  gift: (
+    <>
+      <rect x="3.5" y="8" width="17" height="4" rx="1" />
+      <path d="M5 12v8h14v-8M12 20V8m0 0c-1.5-3.5-5-3.5-5-1.5S10 8 12 8Zm0 0c1.5-3.5 5-3.5 5-1.5S14 8 12 8Z" />
+    </>
+  ),
+  more: (
+    <>
+      <circle cx="5" cy="12" r="1.6" fill="currentColor" stroke="none" />
+      <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none" />
+      <circle cx="19" cy="12" r="1.6" fill="currentColor" stroke="none" />
+    </>
+  ),
+  trash: <path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" />,
 };
 
 export type IconName = keyof typeof paths;
