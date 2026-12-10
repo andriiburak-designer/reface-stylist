@@ -66,7 +66,7 @@ function usePrefersReducedMotion() {
 
 function Check() {
   return (
-    <svg className="scan__check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+    <svg className="analyzing__check" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
       <path d="M2.5 8.6 6.2 12.2 13.5 3.8" />
     </svg>
   );
@@ -121,7 +121,7 @@ export default function Analyzing({ startStep = 0 }: { startStep?: number }) {
   }, [first]);
 
   return (
-    <div className="scan" aria-busy={s.step < 4}>
+    <div className="analyzing" aria-busy={s.step < 4}>
       <FaceScan
         src={data.photoUrl ?? asset('ana-portrait-hd.jpg')}
         zone={s.zone}
@@ -131,16 +131,16 @@ export default function Analyzing({ startStep = 0 }: { startStep?: number }) {
         reduced={reduced}
         moveMs={s.moveMs}
       />
-      <Text as="h1" variant="heading-sans" align="center" className="scan__title">
+      <Text as="h1" variant="heading-sans" align="center" className="analyzing__title">
         Analyzing what makes your look unique…
       </Text>
-      <ol className="scan__steps" aria-live="polite">
+      <ol className="analyzing__steps" aria-live="polite">
         {STEPS.map((label, i) => {
           const state = i < s.step ? 'done' : i === s.step ? 'active' : 'pending';
           return (
-            <li key={label} className={`scan__step is-${state}`}>
+            <li key={label} className={`analyzing__step is-${state}`}>
               {state === 'done' && <Check />}
-              <span className="scan__label">{state === 'active' ? `${label}...` : label}</span>
+              <span className="analyzing__label">{state === 'active' ? `${label}...` : label}</span>
             </li>
           );
         })}

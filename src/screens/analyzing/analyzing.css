@@ -1,5 +1,5 @@
 /* ── Analyzing (395:12879 … 395:12981) ───────────────────── */
-.scan {
+.analyzing {
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -165,8 +165,8 @@
   .scan__overview.is-on circle { animation: none; }
 }
 
-.scan__title { width: 100%; }
-.scan__steps {
+.analyzing__title { width: 100%; }
+.analyzing__steps {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -175,7 +175,7 @@
   align-items: center;
   gap: var(--space-16);
 }
-.scan__step {
+.analyzing__step {
   display: flex;
   align-items: center;
   gap: var(--space-4);
@@ -185,13 +185,13 @@
   color: var(--color-text-tertiary);
   transition: color var(--duration-base) var(--ease-standard);
 }
-.scan__step.is-done { color: var(--color-text-primary); }
-.scan__check { flex: none; }
+.analyzing__step.is-done { color: var(--color-text-primary); }
+.analyzing__check { flex: none; }
 
 /* Active step: blue→white gradient text with a moving shimmer.
    Figma frames show a static linear-gradient(90deg, #0A83FF → #FFF) clipped to text;
    the band sweeps across the label so the step reads as "in progress". */
-.scan__step.is-active .scan__label {
+.analyzing__step.is-active .analyzing__label {
   background-image: linear-gradient(
     90deg,
     #ffffff 0%,
@@ -211,7 +211,7 @@
   to { background-position: -100% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .scan__step.is-active .scan__label {
+  .analyzing__step.is-active .analyzing__label {
     animation: none;
     background-image: var(--gradient-progress-text);
     background-size: 100% 100%;
