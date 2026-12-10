@@ -1,51 +1,10 @@
-/* Look book · feedback · new looks · AI profile (Figma Section 8: 419:14023, 419:14085, 419:15009, 419:14132, 419:14201, 419:14304) */
+/* Look book · new looks · AI profile (Figma Section 8: 419:14023, 419:14132, 419:14201, 419:14304) */
 .wrp .ds-screen__scroll { align-items: stretch; gap: var(--space-24); }
 .wrp-cta { flex: 1; display: flex; flex-direction: column; gap: var(--space-12); }
 .wrp-text { display: flex; flex-direction: column; align-items: center; gap: var(--space-12); text-align: center; position: relative; }
 .wrp-skip.ds-btn--secondary { background: none; color: var(--color-text-secondary); }
 
-/* ── fanned report cards (hero 440×320) ── */
-.wrp-fan { position: relative; flex: none; height: 300px; margin: 0 calc(-1 * var(--screen-padding-x)); }
-.wrp-fan__glow {
-  position: absolute; left: 50%; top: 36px; width: 320px; height: 220px; transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(110, 232, 161, 0.28), rgba(110, 232, 161, 0));
-  filter: blur(20px);
-}
-.wrp-fan__card {
-  position: absolute; overflow: hidden;
-  border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.18);
-  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.55);
-  background: #2a2a2a;
-}
-.wrp-fan__card img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.wrp-fan__card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.6) 100%); }
-.wrp-fan__card--left,
-.wrp-fan__card--right { width: 156px; height: 208px; top: 60px; }
-.wrp-fan__card--left { left: calc(50% - 160px); transform: rotate(-9deg); }
-.wrp-fan__card--right { left: calc(50% + 4px); transform: rotate(9deg); }
-.wrp-fan__card--left img,
-.wrp-fan__card--right img { filter: brightness(0.75); }
-.wrp-fan__card--main { width: 188px; height: 252px; left: calc(50% - 94px); top: 24px; }
-.wrp-fan__label {
-  position: absolute; z-index: 1; left: 50%; bottom: 14px; transform: translateX(-50%);
-  padding: 6px 12px; border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.18); backdrop-filter: blur(6px);
-  font: var(--text-meta); color: var(--color-text-primary); white-space: nowrap;
-}
-
-/* entrance: cards fan out from the stack */
-.screen-layer.is-entering .wrp-fan__card--left { animation: wrp-fan-left 900ms 200ms var(--ease-standard) backwards; }
-.screen-layer.is-entering .wrp-fan__card--right { animation: wrp-fan-right 900ms 200ms var(--ease-standard) backwards; }
-@keyframes wrp-fan-left { from { transform: translateX(90px) rotate(0); opacity: 0; } }
-@keyframes wrp-fan-right { from { transform: translateX(-90px) rotate(0); opacity: 0; } }
-
-/* ── look book "inside" list ── */
-.wrp-inside { list-style: none; margin: 0; padding: var(--space-16); display: flex; flex-direction: column; gap: var(--space-12); border-radius: var(--radius-lg); background: var(--color-surface-subtle); }
-.wrp-inside li { display: flex; align-items: center; gap: var(--space-12); color: var(--color-success); }
-.wrp-inside li .ds-text { color: var(--color-text-body); }
-
-/* ── feedback ── */
+/* ── thumbs vote (look book poll card) ── */
 .wrp-vote { display: flex; justify-content: center; gap: var(--space-40); padding-bottom: var(--space-24); }
 .wrp-vote__btn { display: flex; flex-direction: column; align-items: center; gap: var(--space-12); width: 88px; padding: 0; border: 0; background: none; color: var(--color-text-primary); cursor: pointer; }
 .wrp-vote__circle {
@@ -57,27 +16,6 @@
 }
 .wrp-vote__btn:hover .wrp-vote__circle { background: rgba(255, 255, 255, 0.1); }
 .wrp-vote__btn:active .wrp-vote__circle { transform: scale(0.94); }
-
-.wrp-sheet { display: flex; flex-direction: column; gap: var(--space-16); }
-.wrp-sheet__head { display: flex; flex-direction: column; gap: var(--space-4); }
-.wrp-options { display: flex; flex-direction: column; gap: var(--space-8); }
-.wrp-option {
-  display: flex; align-items: center; gap: var(--space-12); height: 52px; padding: 0 var(--space-16);
-  border-radius: var(--radius-lg); border: 1px solid transparent; background: var(--color-surface-subtle);
-  color: var(--color-text-primary); text-align: left; cursor: pointer;
-  transition: background var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard);
-}
-.wrp-option.is-selected { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.5); }
-.wrp-option__box { flex: none; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid rgba(255, 255, 255, 0.35); display: inline-flex; align-items: center; justify-content: center; color: #000; }
-.wrp-option.is-selected .wrp-option__box { background: #fff; border-color: #fff; }
-.wrp-tip {
-  display: flex; align-items: flex-start; gap: var(--space-12); padding: var(--space-16);
-  border-radius: var(--radius-lg); background: rgba(51, 199, 115, 0.08); border: 1px solid rgba(51, 199, 115, 0.2);
-  color: var(--color-success);
-}
-.wrp-tip > div { display: flex; flex-direction: column; gap: var(--space-4); }
-.wrp-tip__title { font-weight: 500; color: var(--color-success); }
-.wrp-sheet .wrp-cta { margin-top: var(--space-8); }
 
 /* ── new looks (locked) ── */
 .wrp--looks .ds-screen__scroll { position: relative; }
@@ -177,7 +115,6 @@
 
 /* two stacked CTA buttons: leave room so the last content row clears them */
 .wrp .ds-screen__scroll.has-footer:has(~ .ds-bottom-cta .wrp-cta) { padding-bottom: 196px; }
-.wrp-fan { height: 288px; }
 
 /* ── look book: "Wrapped"-style preview strip — one big 9:16 card per page ── */
 .wrp--book .ds-screen__scroll { overflow: hidden; }

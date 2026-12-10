@@ -2,7 +2,7 @@
 
 An interactive web prototype of the Reface Stylist flow (Figma **Web-App → Section 7**,
 node `395:13920`, continued by **Section 8**, node `419:15371`: styles to avoid, colors &
-makeup reports, look book, feedback, AI profile) built on a token-based design system you
+makeup reports, look book, AI profile) built on a token-based design system you
 can edit and version in Git.
 
 - **Figma source:** https://www.figma.com/design/LmiBy7iG20rVXuGngLHJ9Y/Web-App?node-id=395-13920

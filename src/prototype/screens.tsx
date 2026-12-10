@@ -38,7 +38,6 @@ const AvoidCarousel = lazy(() => import('../screens/avoid/AvoidCarousel'));
 const ColorType = lazy(() => import('../screens/style/ColorType'));
 const StyleReports = lazy(() => import('../screens/style/Reports'));
 const LookBook = lazy(() => import('../screens/wrap/LookBook'));
-const ReportFeedback = lazy(() => import('../screens/wrap/ReportFeedback'));
 const NewLooks = lazy(() => import('../screens/wrap/NewLooks'));
 const Profile = lazy(() => import('../screens/wrap/Profile'));
 
@@ -137,8 +136,6 @@ export const screens: ScreenEntry[] = [
   { id: 'makeup-tips', title: 'Best makeup tips', group: G.colors, figma: '419:14745', component: StyleReports, props: { report: 'makeup-tips' } },
   // ── Look book & profile
   { id: 'look-book', title: 'Look book — PDF', group: G.wrap, figma: '419:14023', component: LookBook },
-  { id: 'feedback', title: 'Do you like your results?', group: G.wrap, figma: '419:14085', component: ReportFeedback },
-  { id: 'feedback-dislike', title: 'Feedback · what didn’t you like', group: G.wrap, figma: '419:15009', component: ReportFeedback, props: { sheetOpen: true }, variant: true },
   { id: 'new-looks', title: 'Outfit guides — locked', group: G.wrap, figma: '419:14132', component: NewLooks },
   { id: 'profile', title: 'AI profile', group: G.wrap, figma: '419:14201', component: Profile },
   { id: 'profile-menu', title: 'AI profile · report actions', group: G.wrap, figma: '419:14304', component: Profile, props: { menuOpen: true }, variant: true },
