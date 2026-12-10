@@ -213,17 +213,18 @@
   transition: transform var(--duration-fast) var(--ease-standard);
 }
 .book-card:active { transform: scale(0.98); }
-.book-card__photo { position: relative; flex: none; height: 50%; overflow: hidden; }
+.book-card__photo { position: relative; flex: none; height: 60%; overflow: hidden; }
 .book-card__photo img { width: 100%; height: 100%; object-fit: cover; object-position: center top; pointer-events: none; display: block; }
 .book-card__photo::after { content: ''; position: absolute; inset: 0 0 -2px; background: linear-gradient(180deg, rgba(22, 22, 22, 0) 45%, rgba(22, 22, 22, 0.7) 75%, #161616 94%); }
 .book-card.is-bad .book-card__photo::after { background: linear-gradient(180deg, rgba(22, 22, 22, 0) 35%, color-mix(in srgb, var(--color-score-bad) 26%, rgba(22, 22, 22, 0.35)) 75%, #161616 94%); }
-.book-card__body { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 0 var(--space-20); margin-top: -28px;
+.book-card__body { position: relative; flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 6px; padding: 0 var(--space-20); margin-top: -20px;
   -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 97%); mask-image: linear-gradient(180deg, #000 72%, transparent 97%); }
 .book-card__no { font: 500 11px/14px var(--font-sans); letter-spacing: 1.2px; text-transform: uppercase; color: rgba(255, 255, 255, 0.55); }
 .book-card__title { font: 400 24px/28px var(--font-serif); letter-spacing: -0.3px; color: #fff; }
 .book-card__meta { display: inline-flex; align-items: center; gap: 5px; font: 500 12px/16px var(--font-sans); color: var(--color-success); }
 .book-card.is-bad .book-card__meta { color: #ff8a80; }
-.book-card__text { margin-top: 6px; font: 400 14px/21px var(--font-sans); color: var(--color-text-body); }
+.book-card__text { margin-top: 6px; display: flex; flex-direction: column; gap: 10px; font: 400 14px/20px var(--font-sans); color: var(--color-text-body); }
+.book-card__p { display: block; }
 .book-card__fade {
   position: absolute; left: 0; right: 0; bottom: 0; height: 18%; pointer-events: none; border-radius: 0 0 var(--radius-xl) var(--radius-xl);
   background: linear-gradient(180deg, rgba(22, 22, 22, 0) 0%, rgba(22, 22, 22, 0.6) 55%, #161616 100%);

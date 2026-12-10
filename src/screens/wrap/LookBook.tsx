@@ -7,8 +7,8 @@ import { useFlow } from '../../prototype/FlowContext';
 import { asset } from './shared';
 import './wrap.css';
 
-/** Card excerpts — stitched from the page's own copy; the card shows what fits and fades out the rest. */
-const join = (...parts: (string | undefined | false)[]) => parts.filter(Boolean).join(' ');
+/** Card excerpts — paragraphs stitched from the page's own copy; the card shows what fits and fades out the rest. */
+const join = (...parts: (string | string[] | undefined | false)[]) => parts.flat().filter((x): x is string => !!x);
 const sentence = (title: string, body?: string) => {
   const t = /[.!?:]$/.test(title) ? title : `${title}.`;
   return body ? `${t} ${body}` : t;
@@ -33,7 +33,7 @@ const style = (r: StyleReportCopy) =>
     : []).filter((x): x is string => !!x));
 
 /** One big 9:16 preview card per page of the flow; tap → opens that page. Edit order / copy here. */
-const PAGES: { to: string; img: string; no: string; title: string; meta: string; text: string; focus?: string; bad?: boolean }[] = [
+const PAGES: { to: string; img: string; no: string; title: string; meta: string; text: string[]; focus?: string; bad?: boolean }[] = [
   { to: 'face', img: 'face-photo.jpg', no: 'N°01', title: 'Face analysis', meta: 'Oval · balanced thirds', text: analysis(faceReport) },
   { to: 'hair', img: 'hair-photo.jpg', no: 'N°02', title: 'Hair analysis', meta: 'Wavy 2B · fine', text: analysis(hairReport) },
   { to: 'length', img: 'len-photo.jpg', no: 'N°03', title: 'Length & condition', meta: 'Collarbone · healthy ends', text: analysis(lengthReport) },
@@ -41,8 +41,8 @@ const PAGES: { to: string; img: string; no: string; title: string; meta: string;
   { to: 'bob-front', img: 'bob-front.jpg', no: 'Great match', title: 'Blunt bob with heavy bangs', meta: '82% match', text: join(why('bob'), 'The bangs sit right at the brows and draw attention to your eyes. Ask for a soft, slightly textured edge so the line stays modern, and refresh the fringe every 4–5 weeks.') },
   { to: 'lilac-front', img: 'lilac-front.jpg', no: 'Good match', title: 'Lilac spiral curls', meta: '74% match', text: join(why('lilac'), 'The spiral curl works with your natural 2B wave instead of fighting it. Cool lilac flatters your Soft Summer coloring; keep the roots soft so regrowth blends in.') },
   { to: 'pixie-front', img: 'pixie-front.jpg', no: 'Worth a try', title: 'Silver pixie', meta: '68% match', text: join(why('pixie'), 'Volume on top lifts the face and balances its length. The cool silver tone matches your ash-grey palette and makes the cut look intentional, not grown-out.') },
-  { to: 'avoid', img: 'avoid-1.jpg', no: 'Skip these', title: 'Styles to avoid', meta: '4 cuts · 14–29% match', text: 'Some cuts break your facial balance or weigh down your hair: long straight hair with blunt bangs, tousled waves with side bangs, a bouffant updo and a chin-length blunt bob. Each of them scored under 30% for your face shape and hair type: they either add length to a long face, flatten your natural wave or make fine hair look thinner.', focus: 'center bottom', bad: true },
-  { to: 'color-type', img: 'palette-soft-summer.jpg', no: 'Color type', title: 'Soft Summer', meta: 'Cool · muted · light', text: 'Cool, gentle shades suit you best. Muted shades like dusty rose, sage and slate blue bring out your eyes without overpowering you. Soft Summer coloring is cool, light and low-contrast, so the gentlest, slightly grayed tones look most natural on you, while black, bright white and neon shades overpower your features.' },
+  { to: 'avoid', img: 'avoid-1.jpg', no: 'Skip these', title: 'Styles to avoid', meta: '4 cuts · 14–29% match', text: ['Some cuts break your facial balance or weigh down your hair: long straight hair with blunt bangs, tousled waves with side bangs, a bouffant updo and a chin-length blunt bob.', 'Each of them scored under 30% for your face shape and hair type: they either add length to a long face, flatten your natural wave or make fine hair look thinner.'], focus: 'center bottom', bad: true },
+  { to: 'color-type', img: 'palette-soft-summer.jpg', no: 'Color type', title: 'Soft Summer', meta: 'Cool · muted · light', text: ['Cool, gentle shades suit you best. Muted shades like dusty rose, sage and slate blue bring out your eyes without overpowering you.', 'Soft Summer coloring is cool, light and low-contrast, so the gentlest, slightly grayed tones look most natural on you, while black, bright white and neon shades overpower your features.'] },
   { to: 'color-analysis', img: 'color-analysis-hero.jpg', no: 'N°04', title: 'Color analysis', meta: 'Your palette · 12 shades', text: style(colorReport) },
   { to: 'hair-color', img: 'hair-color-hero.jpg', no: 'N°05', title: 'Hair color', meta: 'Top match: Ash Blonde', text: style(hairColorReport) },
   { to: 'makeup-analysis', img: 'makeup-analysis-hero.jpg', no: 'N°06', title: 'Makeup analysis', meta: '5 looks for you', text: style(makeupReport) },
@@ -157,7 +157,11 @@ export default function LookBook() {
                 <Icon name={p.bad ? 'close' : 'check'} size={12} strokeWidth={2.4} />
                 {p.meta}
               </span>
-              <span className="book-card__text">{p.text}</span>
+              <span className="book-card__text">
+                {p.text.map((t, i) => (
+                  <span key={i} className="book-card__p">{t}</span>
+                ))}
+              </span>
             </span>
             <span className="book-card__fade" aria-hidden />
           </button>
