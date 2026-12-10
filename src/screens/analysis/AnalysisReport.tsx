@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Screen,
   Text,
@@ -17,6 +17,9 @@ import {
 import { useFlow } from '../../prototype/FlowContext';
 import type { ReportCopy, ReportItem } from './content';
 import './analysis.css';
+
+/** scroll distance after which the Summarize FAB shows up */
+const FAB_SCROLL_PX = 80;
 
 export type ReportVariant = 'full' | 'summary';
 
@@ -57,6 +60,16 @@ export function AnalysisReport({ copy, variant = 'full' }: { copy: ReportCopy; v
   const { next, back } = useFlow();
   const [isSummary, setSummary] = useState(variant === 'summary');
   const scroller = useRef<HTMLDivElement>(null);
+  // the Summarize FAB appears once the reader scrolls into the text
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const el = scroller.current?.closest('.ds-screen')?.querySelector('.ds-screen__scroll');
+    if (!el) return;
+    const onScroll = () => setScrolled(el.scrollTop > FAB_SCROLL_PX);
+    onScroll();
+    el.addEventListener('scroll', onScroll, { passive: true });
+    return () => el.removeEventListener('scroll', onScroll);
+  }, []);
   const switchTo = (summary: boolean) => {
     setSummary(summary);
     // jump back to the top of the article, like a page swap
@@ -75,7 +88,7 @@ export function AnalysisReport({ copy, variant = 'full' }: { copy: ReportCopy; v
         </>
       }
       overlay={
-        <Fab icon="sparkle" hidden={isSummary} onClick={() => switchTo(true)}>
+        <Fab icon="sparkle" hidden={isSummary || !scrolled} onClick={() => switchTo(true)}>
           Summarize
         </Fab>
       }
