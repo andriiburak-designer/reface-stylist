@@ -1,6 +1,9 @@
 import { useMemo, type CSSProperties } from 'react';
 import { IMG_H, IMG_W, OVERVIEW_PTS, ZONES, cameraFor, delaunayEdges } from './faceScanModel';
 
+/** where the sharp zone starts fading into the blur, in % of the (enlarged) ellipse */
+const FEATHER_FROM = 45;
+
 export interface FaceScanProps {
   src: string;
   /** zone being (or last) scanned — index into ZONES; null before the first zone */
@@ -37,7 +40,13 @@ export function FaceScan({ src, zone, focused, scanning, dots, reduced, moveMs }
     // ellipse a bit larger than the box, never thinner than ~eyebrow-to-cheek height
     const rx = (((x1 - x0) / 2) * 1.3 / IMG_W) * 100;
     const ry = (Math.max(((y1 - y0) / 2) * 1.7, 110) / IMG_H) * 100;
-    const g = `radial-gradient(ellipse ${rx}% ${ry}% at ${cx}% ${cy}%, transparent 62%, #000 100%)`;
+    // feathered edge: many stops along a smoothstep curve (a 2-stop linear ramp shows a visible ring)
+    const stops = Array.from({ length: 11 }, (_, i) => {
+      const t = i / 10;
+      const a = t * t * (3 - 2 * t);
+      return `rgba(0,0,0,${a.toFixed(3)}) ${(FEATHER_FROM + t * (100 - FEATHER_FROM)).toFixed(1)}%`;
+    }).join(', ');
+    const g = `radial-gradient(ellipse ${rx * 1.15}% ${ry * 1.15}% at ${cx}% ${cy}%, ${stops})`;
     return { WebkitMaskImage: g, maskImage: g } as CSSProperties;
   }, [z]);
 

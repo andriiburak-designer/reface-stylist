@@ -54,8 +54,8 @@
   transition: opacity var(--duration-base) var(--ease-standard);
 }
 .scan__img--blur {
-  filter: blur(4px) brightness(0.48) saturate(0.85);
-  transform: scale(1.04);
+  filter: blur(9px) brightness(0.48) saturate(0.85);
+  transform: scale(1.08);
 }
 .scan.is-focused .scan__dim {
   opacity: 1;
