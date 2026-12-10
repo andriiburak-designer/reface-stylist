@@ -1,0 +1,42 @@
+/* iOS dark keyboard (Figma "Keyboard"): 24px top padding, 42px keys, 13px row gap */
+.kb {
+  position: relative;
+  height: 291px;
+  padding: 24px 6.5px 0;
+  border-radius: 24px 24px 0 0;
+  background: linear-gradient(rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.17)),
+    linear-gradient(rgba(242, 242, 242, 0.2), rgba(242, 242, 242, 0.2)), linear-gradient(rgba(24, 24, 26, 0.5), rgba(24, 24, 26, 0.5));
+  background-color: #2a2a2c;
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  font-family: var(--font-system);
+  user-select: none;
+}
+.kb__rows { display: flex; flex-direction: column; gap: 13px; }
+.kb__row { display: flex; gap: 6.5px; }
+.kb__row--inset { padding: 0 20px; }
+.kb__row--3 { gap: 14.25px; }
+.kb__row--letters { flex: 1; }
+.kb__key {
+  flex: 1;
+  min-width: 0;
+  height: 42px;
+  border: 0;
+  border-radius: 8.5px;
+  background: #6c6c6f;
+  color: #fff;
+  font: 400 25px/1 var(--font-system);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.kb__key:active { background: #8e8e91; }
+.kb__key--fn { flex: none; width: 45px; background: #4a4a4d; }
+.kb__key--fn.is-on { background: #fff; color: #1a1b1f; }
+.kb__key--wide { flex: none; width: 92px; }
+.kb__key--abc { font-size: 18px; }
+.kb__key--space { flex: 1; }
+.kb__key--return { background: #0091ff; }
+.kb__extras { display: flex; justify-content: space-between; padding: 12px 39px 0 36px; height: 56px; }

@@ -20,29 +20,51 @@ interface FlowApi {
   /** current screen id */
   current: string;
   /** go to a screen by id (see src/prototype/screens.tsx) */
-  go: (id: string) => void;
+  go: (id: string, opts?: NavOptions) => void;
   /** next screen in the main flow (screen.next or next registry entry) */
-  next: () => void;
+  next: (opts?: NavOptions) => void;
   back: () => void;
+  /** 'frame' = desktop viewer with a phone mock; 'phone' = running full screen on a real device */
+  mode: 'frame' | 'phone';
+}
+
+/** Screen transition, like Figma prototype transitions. Default: instant. */
+export type Transition = 'none' | 'push';
+export interface NavOptions {
+  transition?: Transition;
 }
 
 const FlowCtx = createContext<FlowApi | null>(null);
 
-export function FlowProvider({ children }: { children: ReactNode }) {
+export function FlowProvider({ children, mode }: { children: ReactNode; mode: 'frame' | 'phone' }) {
   const [data, setData] = useState<FlowData>(defaultData);
   const navigate = useNavigate();
   const { screenId = screens[0].id } = useParams();
 
-  const go = useCallback((id: string) => navigate(`/s/${id}`), [navigate]);
+  const go = useCallback(
+    (id: string, opts?: NavOptions) => navigate(`/s/${id}`, { state: { transition: opts?.transition ?? 'none' } }),
+    [navigate],
+  );
   const update = useCallback((patch: Partial<FlowData>) => setData((d) => ({ ...d, ...patch })), []);
-  const next = useCallback(() => {
-    const target = nextMainScreen(screenId);
-    if (target) go(target);
-  }, [screenId, go]);
+  const next = useCallback(
+    (opts?: NavOptions) => {
+      const target = nextMainScreen(screenId);
+      if (target) go(target, opts);
+    },
+    [screenId, go],
+  );
   const back = useCallback(() => navigate(-1), [navigate]);
 
-  const api = useMemo(() => ({ data, update, current: screenId, go, next, back }), [data, update, screenId, go, next, back]);
+  const api = useMemo(() => ({ data, update, current: screenId, go, next, back, mode }), [data, update, screenId, go, next, back, mode]);
   return <FlowCtx.Provider value={api}>{children}</FlowCtx.Provider>;
+}
+
+const noop = () => {};
+/** Wraps a screen that is animating out: it can still read data but can no longer navigate. */
+export function FrozenFlow({ children }: { children: ReactNode }) {
+  const ctx = useContext(FlowCtx);
+  const frozen = useMemo(() => (ctx ? { ...ctx, go: noop, next: noop, back: noop } : null), [ctx]);
+  return <FlowCtx.Provider value={frozen}>{children}</FlowCtx.Provider>;
 }
 
 export function useFlow() {

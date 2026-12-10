@@ -24,8 +24,9 @@ Rule: **screens never hard-code visual values** that exist as tokens, and compon
 | Lines | `--color-hairline-*`, `--color-border-*` | strong .90, medium .35, subtle .18 |
 | Accents | `--color-score`, `--color-success*`, `--color-error*`, `--color-accent-blue` | score ring `#8CF54A` |
 | Gradients | `--gradient-*` | hero overlay, bottom CTA fade, analyzing text shimmer |
-| Typography | `--text-<style>` (CSS `font` shorthand) + `--tracking-<style>` | `--text-title-xl: 500 32px/40px Newsreader` |
-| Spacing | `--space-1…12`, `--screen-padding-x`, `--section-gap` | 4-pt scale, 24px screen padding |
+| Font sizes | `--font-size-12/14/16/18/20/24/32/36/40/48/56` | the only allowed sizes; text styles reference them |
+| Typography | `--text-<style>` (CSS `font` shorthand) + `--tracking-<style>` | `--text-title-xl: 500 var(--font-size-32)/40px Newsreader` |
+| Spacing | `--space-4/8/12/16/20/24/32/40/48/56/64` (named by value), `--screen-padding-x` (= 24), `--section-gap` (= 48) | the only allowed gaps/paddings |
 | Radii | `--radius-*` | pill 999, xl 24, lg 16, md 12 |
 | Sizes / effects | `--size-*`, `--blur-glass`, `--duration-*`, `--ease-standard` | 56px buttons, 32px glass blur |
 
@@ -40,21 +41,24 @@ Rule: **screens never hard-code visual values** that exist as tokens, and compon
 | Variant | Spec | Use |
 |---|---|---|
 | `display-onboarding` | Newsreader 700 40 | onboarding questions |
-| `display-serif` | Newsreader 500 42/48 −0.6 | report titles ("Your face *analysis*") |
+| `display-serif` | Newsreader 500 40/48 −0.6 | report titles ("Your face *analysis*") |
 | `title-xl` | Newsreader 500 32/40 −0.4 | hero title, "Why this cut?", sheet title |
-| `title-lg` | Newsreader 500 28/34 −0.2 | feature entries |
+| `title-lg` | Newsreader 500 24/32 −0.2 | feature entries |
 | `title-md` | Newsreader 500 24/32 −0.2 | reasons, poll question |
-| `name-serif` | Newsreader 700 28 | profile name |
-| `quote` | Newsreader 400 22/32 | pull quote |
-| `heading-sans` | Roboto 700 28 | analyzing heading |
-| `lead` / `lead-alt` | Roboto 400 18/28 · 17/26, .85 | intros |
+| `name-serif` | Newsreader 700 24 | profile name |
+| `quote` | Newsreader 400 24/32 | pull quote |
+| `heading-sans` | Roboto 700 24/32 | analyzing heading |
+| `lead` / `lead-alt` | Roboto 400 18/28, .85 | intros |
 | `body` | Roboto 400 16/24 | paragraphs (`tone="body"` = .85) |
 | `strong` | Roboto 600 16/24 | spec values |
-| `card-title` / `list-title` | Roboto 600 18/24 · 17/24 | cards, check items |
-| `caption` / `meta` | Roboto 400 14/20 · 500 13 | secondary info |
-| `section-head` | Roboto 600 13, +2.4, UPPERCASE | "WHAT WE RECOMMEND" |
-| `spec-label` | Roboto 400 13, +1.4, UPPERCASE | spec rows |
+| `card-title` / `list-title` | Roboto 600 18/24 | cards, check items |
+| `caption` / `meta` | Roboto 400 14/20 · 500 12 | secondary info |
+| `section-head` | Roboto 600 14, +2.4, UPPERCASE | "WHAT WE RECOMMEND" |
+| `spec-label` | Roboto 400 12, +1.4, UPPERCASE | spec rows |
 | `eyebrow` | Roboto 500 12/16, +2.2, UPPERCASE, .72 | kickers |
+
+Scales: font sizes 12 · 14 · 16 · 18 · 20 · 24 · 32 · 36 · 40 · 48 · 56; spacing 4 · 8 · 12 · 16 · 20 · 24 · 32 · 40 · 48 · 56 · 64.
+One exception: the 86px "Reface" logotype on the welcome screen (a logo, not text).
 
 `tone`: primary · body · secondary · tertiary · placeholder · inverse. `<Em>` = italic accent.
 

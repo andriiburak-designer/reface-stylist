@@ -28,16 +28,16 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-12);
 }
 .int__lead {
   margin: 0;
-  font: 400 24px/32px var(--font-serif);
+  font: 400 var(--font-size-24)/32px var(--font-serif);
   color: var(--color-text-secondary);
 }
 .int__title {
   margin: 0;
-  font: 500 40px/48px var(--font-serif);
+  font: 500 var(--font-size-40)/48px var(--font-serif);
   letter-spacing: -0.6px;
   color: var(--color-text-primary);
 }

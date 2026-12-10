@@ -83,6 +83,7 @@
   min-height: 0;
 }
 .device {
+  position: relative;
   flex: none;
   display: flex;
   flex-direction: column;
@@ -110,3 +111,21 @@
   flex-direction: column;
   height: 100dvh;
 }
+
+/* ── Screen transitions (ScreenStack) ─────────────────────── */
+.screen-layer { position: absolute; inset: 0; overflow: hidden; background: var(--color-bg); }
+.screen-layer.anim-push.is-current { animation: push-in 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both; z-index: 2; }
+.screen-layer.anim-push.is-leaving { animation: push-out 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both; z-index: 1; }
+@keyframes push-in { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes push-out { from { transform: none; filter: brightness(1); } to { transform: translateX(-30%); filter: brightness(0.6); } }
+
+/* ── Device bottom slot: browser toolbar ⇄ system keyboard ── */
+.device-bottom { position: relative; flex: none; overflow: hidden; transition: height 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.device-kb { position: absolute; left: 0; right: 0; top: 0; transform: translateY(100%); transition: transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.device-bottom.is-kb .device-kb { transform: none; }
+.device-bottom .chrome-bottom { transition: opacity 200ms; }
+.device-bottom.is-kb .chrome-bottom { opacity: 0; }
+/* system dialogs (permission alerts) cover the whole device, chrome included */
+.device-overlay { position: absolute; inset: 0; pointer-events: none; z-index: 50; }
+.device-overlay > * { pointer-events: auto; }
+.proto-select { background: #383838; color: #fff; border: 0; border-radius: 6px; padding: 6px 8px; font: inherit; }

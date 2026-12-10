@@ -21,7 +21,14 @@ npm run build      # static build in dist/
 | `/#/design-system` | Living design system: colors, typography, components, icons, **token editor** |
 
 Prototype controls (desktop): sidebar with every Figma frame (variants indented), `← / →` keys walk
-through screens, toggle the **Instagram in-app browser** mock, a direct link to each Figma node.
+through screens, toggle the **Instagram in-app browser** mock, a direct link to each Figma node,
+**device size** (iPhone Pro Max 440×956 — the Figma frames — or iPhone Pro 402×874).
+
+Device behaviour in the desktop viewer: tapping a text field slides up an **iOS keyboard** mock that
+types into the field (on a real phone the system keyboard is used); system prompts (location
+permission) are drawn as iOS alerts over the whole device. Screen changes can use a **Push**
+transition: `next({ transition: 'push' })` / `go(id, { transition: 'push' })` — see
+`src/prototype/ScreenStack.tsx`.
 
 ## Project structure
 

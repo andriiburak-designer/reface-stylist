@@ -11,7 +11,7 @@ export default function Welcome(_props: Record<string, unknown>) {
   const { next } = useFlow();
 
   useEffect(() => {
-    const t = window.setTimeout(next, AUTO_ADVANCE_MS);
+    const t = window.setTimeout(() => next({ transition: 'push' }), AUTO_ADVANCE_MS);
     return () => window.clearTimeout(t);
   }, [next]);
 
@@ -22,7 +22,7 @@ export default function Welcome(_props: Record<string, unknown>) {
         <p className="onb-welcome__pre">Welcome to</p>
         <p className="onb-welcome__brand">Reface</p>
       </div>
-      <button className="onb-welcome__go" aria-label="Continue" onClick={next}>
+      <button className="onb-welcome__go" aria-label="Continue" onClick={() => next({ transition: 'push' })}>
         <svg className="onb-welcome__ring" viewBox="0 0 95 95" width="95" height="95" aria-hidden>
           <circle cx="47.5" cy="47.5" r="47" strokeDasharray="295.31 295.31" transform="rotate(-90 47.5 47.5)" />
         </svg>

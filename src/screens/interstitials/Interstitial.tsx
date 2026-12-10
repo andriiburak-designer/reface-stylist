@@ -16,6 +16,8 @@ const asset = (name: string) => `${import.meta.env.BASE_URL}assets/figma/${name}
 export default function Interstitial({ variant = 'onboarding-cover' }: { variant?: Variant }) {
   const { next, data } = useFlow();
   const name = data.name.trim() || 'Samantha';
+  // when the countdown "presses" the button (or the user taps it) → push to the next screen
+  const advance = () => next({ transition: 'push' });
 
   const photo = variant === 'more-styles' ? 'int-more-styles-cover.jpg' : variant === 'what-to-skip' ? 'int-what-to-skip-cover.jpg' : null;
 
@@ -54,7 +56,7 @@ export default function Interstitial({ variant = 'onboarding-cover' }: { variant
         )}
       </div>
 
-      <CountdownButton className="int__cta" onClick={next} track />
+      <CountdownButton className="int__cta" onClick={advance} onComplete={advance} track />
     </div>
   );
 }
