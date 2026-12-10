@@ -6,7 +6,9 @@ import './analyzing.css';
 
 const ITEMS = ['Face analysis', 'Hair analysis', 'Hair length & condition', 'New hairstyles', 'Color analysis', 'Makeup analysis'];
 
-/** Figma: AFTER_DELAY 3s ≈ countdown ring drains in 2.75s, then the button "press" (~0.25s) → next screen. */
+/** 7s on screen: the countdown ring drains, then the button "press" (~0.25s) → next screen. */
+const STAY_MS = 7000;
+const PRESS_MS = 248;
 
 function DoubleCheck() {
   return (
@@ -44,7 +46,7 @@ export default function AnalysisReady() {
           ))}
         </ul>
       </div>
-      <CountdownButton className="ready__cta" onClick={advance} onComplete={advance} drainMs={2750} cycleMs={11054} />
+      <CountdownButton className="ready__cta" onClick={advance} onComplete={advance} drainMs={STAY_MS - PRESS_MS} cycleMs={STAY_MS + 1150} />
     </div>
   );
 }

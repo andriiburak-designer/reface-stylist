@@ -6,7 +6,7 @@ import './interstitials.css';
 type Variant = 'onboarding-cover' | 'more-styles' | 'what-to-skip';
 
 /** time on an interstitial before it moves on by itself: ring drains, then the button "press" */
-const STAY_MS = 10000;
+const STAY_MS = 7000;
 const PRESS_MS = 248;
 
 const asset = (name: string) => `${import.meta.env.BASE_URL}assets/figma/${name}`;
