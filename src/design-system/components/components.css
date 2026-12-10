@@ -404,3 +404,73 @@
 @media (prefers-reduced-motion: reduce) {
   .ds-sheet, .ds-scrim, .ds-btn, .ds-next { transition: none; }
 }
+
+/* ── Toast ─────────────────────────────────────────────────── */
+.ds-toast {
+  position: absolute;
+  top: var(--space-16);
+  left: var(--screen-padding-x);
+  right: var(--screen-padding-x);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 30;
+}
+.ds-toast__box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  padding: var(--space-12) var(--space-20) var(--space-12) var(--space-12);
+  border-radius: var(--radius-pill);
+  background: rgba(38, 38, 40, 0.86);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 0 0 0.5px rgba(255, 255, 255, 0.12);
+  pointer-events: auto;
+  animation: ds-toast-in 520ms cubic-bezier(0.2, 1.3, 0.3, 1) both;
+}
+.ds-toast__icon {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-success);
+  color: #fff;
+  animation: ds-toast-check 420ms 180ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
+}
+.ds-toast__text { display: flex; flex-direction: column; min-width: 0; }
+@keyframes ds-toast-in { from { opacity: 0; transform: translateY(-24px) scale(0.92); } }
+@keyframes ds-toast-check { from { transform: scale(0.3); opacity: 0; } }
+
+/* ── FAB (small floating action above the bottom CTA) ────────── */
+.ds-fab {
+  position: absolute;
+  right: var(--screen-padding-x);
+  /* bottom CTA: 16 padding + 56 button, then a 12 gap */
+  bottom: calc(var(--space-16) + var(--size-button-h) + var(--space-12));
+  z-index: 6;
+  height: 44px;
+  padding: 0 var(--space-16) 0 var(--space-12);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-glass);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+  color: var(--color-text-primary);
+  font: 600 var(--font-size-14) / 20px var(--font-sans);
+  cursor: pointer;
+  transition: opacity var(--duration-base), transform var(--duration-base) var(--ease-standard);
+  -webkit-tap-highlight-color: transparent;
+}
+.ds-fab:active { transform: scale(0.96); }
+.ds-fab.is-hidden { opacity: 0; transform: translateY(8px); pointer-events: none; }
+@media (prefers-reduced-motion: reduce) {
+  .ds-toast__box, .ds-toast__icon { animation: none; }
+}

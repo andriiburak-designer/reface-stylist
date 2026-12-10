@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   ActionCard, BigInput, BottomSheet, Button, CheckItem, Chip, Em, Entry, EntryList, GlassButton, HeroCard, Icon,
   IconButton, iconNames, CountdownButton, Kicker, NavBar, NextButton, PullQuote, ScoreRing, SectionHeader, SegmentedProgress,
-  SpecSheet, Tabs, Text, TextArea, textVariants, Card,
+  SpecSheet, Tabs, Text, TextArea, textVariants, Card, Toast, Fab,
 } from './components';
 import { readDeclaredTokens, readOverrides, writeOverrides, type Overrides } from './tokenOverrides';
 import './design-system-page.css';
@@ -202,6 +202,9 @@ export function DesignSystemPage() {
               <Text variant="value-lg">Kyiv, Ukraine</Text>
             </Card>
           </Demo>
+          <Demo name="Toast · Fab (Summarize)">
+            <ToastFabDemo />
+          </Demo>
           <Demo name="NavBar · SegmentedProgress">
             <NavBar title="AI profile" onBack={() => {}} />
             <SegmentedProgress done={6} />
@@ -261,6 +264,19 @@ export function DesignSystemPage() {
           </tbody>
         </table>
       </section>
+    </div>
+  );
+}
+
+function ToastFabDemo() {
+  const [n, setN] = useState(0);
+  return (
+    <div style={{ position: 'relative', height: 200, borderRadius: 16, background: 'var(--color-bg)', overflow: 'hidden' }}>
+      <Toast open={n > 0} id={n} title="Download started" caption="Your hairdresser guide · PDF" onClose={() => setN(0)} />
+      <div style={{ position: 'absolute', left: 24, bottom: 16 }}>
+        <Button variant="secondary" onClick={() => setN((x) => x + 1)}>Show toast</Button>
+      </div>
+      <Fab icon="sparkle" onClick={() => setN((x) => x + 1)}>Summarize</Fab>
     </div>
   );
 }

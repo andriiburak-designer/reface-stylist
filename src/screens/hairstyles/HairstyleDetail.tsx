@@ -18,6 +18,7 @@ import {
   Tabs,
   Text,
   TextArea,
+  Toast,
 } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
 import { angles, defaultCopy, getHairstyle, type Angle, type HairstyleSection } from './data';
@@ -64,7 +65,8 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
   const [sheet, setSheet] = useState(!!sheetOpen);
   const [reasons, setReasons] = useState<string[]>(sheetOpen ? [poll.reasons[1]] : []);
   const [note, setNote] = useState('');
-  const [saved, setSaved] = useState(false);
+  // "Save for your hairdresser" → PDF download starts → confirmation toast (counter re-triggers it)
+  const [saved, setSaved] = useState(0);
 
   const setRating = (r: Rating | undefined) => {
     setRatingState(r);
@@ -101,6 +103,14 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
         )
       }
       overlay={
+        <>
+        <Toast
+          open={saved > 0}
+          id={saved}
+          title="Download started"
+          caption="Your hairdresser guide · PDF"
+          onClose={() => setSaved(0)}
+        />
         <BottomSheet open={sheet} onClose={closeSheet}>
           <div className="lob-sheet__title">
             <Text variant="title-xl" className="lob-sheet__heading">
@@ -120,6 +130,7 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
           <TextArea placeholder={poll.placeholder} value={note} onChange={(e) => setNote(e.target.value)} />
           <Button onClick={closeSheet}>{poll.send}</Button>
         </BottomSheet>
+        </>
       }
     >
       <div className="lob-content">
@@ -178,7 +189,7 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
           </section>
 
           <section className="lob-save">
-            <ActionCard title={save.title} subtitle={save.subtitle} active={saved} onClick={() => setSaved((v) => !v)} />
+            <ActionCard title={save.title} subtitle={save.subtitle} onClick={() => setSaved((n) => n + 1)} />
           </section>
         </div>
       </div>

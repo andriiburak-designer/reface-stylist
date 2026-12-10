@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import {
   Screen,
   Text,
@@ -12,6 +12,7 @@ import {
   NextButton,
   GlassButton,
   Icon,
+  Fab,
 } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
 import type { ReportCopy, ReportItem } from './content';
@@ -47,13 +48,21 @@ function CheckList({ heading, items, kind, compact }: { heading: string; items: 
 
 /**
  * Editorial analysis report ("fashion magazine" page) shared by the face, hair
- * and length & condition screens. `summary` shows the short version with a
- * "Show full analysis" button that expands it in place.
+ * and length & condition screens. Opens with the full text; the "Summarize" FAB
+ * (above the bottom buttons) switches to the short version, whose "Show full
+ * analysis" button switches back. `variant="summary"` opens in the short version
+ * (reference frames).
  */
 export function AnalysisReport({ copy, variant = 'full' }: { copy: ReportCopy; variant?: ReportVariant }) {
   const { next, back } = useFlow();
-  const [expanded, setExpanded] = useState(false);
-  const isSummary = variant === 'summary' && !expanded;
+  const [isSummary, setSummary] = useState(variant === 'summary');
+  const scroller = useRef<HTMLDivElement>(null);
+  const switchTo = (summary: boolean) => {
+    setSummary(summary);
+    // jump back to the top of the article, like a page swap
+    const el = scroller.current?.closest('.ds-screen')?.querySelector('.ds-screen__scroll');
+    el?.scrollTo({ top: 0, behavior: 'smooth' });
+  };
   const text = isSummary ? copy.summary : copy.full;
 
   return (
@@ -65,8 +74,13 @@ export function AnalysisReport({ copy, variant = 'full' }: { copy: ReportCopy; v
           <NextButton title={copy.nextTitle} onClick={() => next()} />
         </>
       }
+      overlay={
+        <Fab icon="sparkle" hidden={isSummary} onClick={() => switchTo(true)}>
+          Summarize
+        </Fab>
+      }
     >
-      <div className="ana-photo">
+      <div className="ana-photo" ref={scroller}>
         <img className="ana-photo__img" src={asset(copy.photo)} alt={copy.photoAlt} width={256} height={343} />
         <a className="ana-photo__download" href={asset(copy.photo)} download={copy.photo} aria-label="Download image">
           <Icon name="download" size={24} strokeWidth={2} />
@@ -110,7 +124,7 @@ export function AnalysisReport({ copy, variant = 'full' }: { copy: ReportCopy; v
         )}
 
         {isSummary && (
-          <button className="ds-btn ds-btn--secondary ds-btn--block ana-show-full" onClick={() => setExpanded(true)}>
+          <button className="ds-btn ds-btn--secondary ds-btn--block ana-show-full" onClick={() => switchTo(false)}>
             <span>{copy.summary.showFull}</span>
             <ChevronDown />
           </button>
