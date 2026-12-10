@@ -19,7 +19,7 @@ export default function Location(_props: Record<string, unknown>) {
     <Screen
       padded={false}
       footer={
-        <div className="onb-cta-stack" style={{ gap: 10, marginBottom: -8 }}>
+        <div className="onb-cta-stack" style={{ gap: 12, marginBottom: -8 }}>
           <div className="onb-privacy">
             <Icon name="lock" size={16} strokeWidth={1.6} />
             <span>We only use your city, never your exact location.</span>

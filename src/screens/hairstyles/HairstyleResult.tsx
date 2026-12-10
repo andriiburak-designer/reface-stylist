@@ -73,7 +73,7 @@ export default function HairstyleResult({ styleId }: { styleId: ResultStyleId })
   };
 
   const trackStyle: CSSProperties = {
-    transform: `translateX(calc(${-index} * (100% + var(--space-4)) + ${dx}px))`,
+    transform: `translateX(calc(${-index} * (100% + var(--space-16)) + ${dx}px))`,
     transition: dragging ? 'none' : undefined,
   };
 
