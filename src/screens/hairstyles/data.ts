@@ -13,9 +13,6 @@
  *   7. footer         — back + Next pill (title + target screen id), or a full-width primary
  *                       button (`next.variant: 'button'`, the "more styles" frames)
  *
- * The same entry also feeds HairstyleResult (the "result" carousel card: photos.result, eyebrow,
- * name, score, accent).
- *
  * To add a style: add an entry to `hairstyles` keyed by its id. Only `id`, `name`, `score`,
  * `photos` and `why` are required; everything else falls back to `defaultCopy`.
  * Unknown ids fall back to `hairstyles.lob` (see getHairstyle).
@@ -86,7 +83,7 @@ export interface HairstyleData {
    * when it differs from the regular front shot. An angle without a photo renders the
    * "photo missing" state.
    */
-  photos: Partial<Record<Angle | 'hero' | 'result', string>>;
+  photos: Partial<Record<Angle | 'hero', string>>;
   why: {
     title?: string; // default "Why this cut?"
     intro: string;
@@ -174,7 +171,7 @@ export const hairstyles: Record<string, HairstyleData> = {
     next: { title: 'Other good matches', to: 'more-styles' },
   },
 
-  // ── More styles (Figma 395:12384… result carousel, 398:5857… editorial frames)
+  // ── More styles (Figma 398:5857… editorial frames; the result carousel 395:12384… was dropped)
   bob: {
     id: 'bob',
     name: 'Blunt bob with heavy bangs',
@@ -184,7 +181,6 @@ export const hairstyles: Record<string, HairstyleData> = {
     accent: '#ddff55',
     score: 82,
     photos: {
-      result: asset('res-bob.jpg'),
       front: asset('bob-front.jpg'),
       angle: asset('bob-angle.jpg'),
       side: asset('bob-side.jpg'),
@@ -217,7 +213,7 @@ export const hairstyles: Record<string, HairstyleData> = {
         ],
       },
     ],
-    next: { title: 'Continue', to: 'result-lilac', variant: 'button' },
+    next: { title: 'Continue', to: 'lilac-front', variant: 'button' },
   },
 
   lilac: {
@@ -228,7 +224,6 @@ export const hairstyles: Record<string, HairstyleData> = {
     accent: '#ffeb55',
     score: 74,
     photos: {
-      result: asset('res-lilac.jpg'),
       front: asset('lilac-front.jpg'),
       // angle: the three-quarter shot is missing in Figma (empty "Three-Quarter" sprite cell) →
       // the Angle tab shows the "Add your angled photo" state
@@ -262,7 +257,7 @@ export const hairstyles: Record<string, HairstyleData> = {
         ],
       },
     ],
-    next: { title: 'Continue', to: 'result-pixie', variant: 'button' },
+    next: { title: 'Continue', to: 'pixie-front', variant: 'button' },
   },
 
   pixie: {
@@ -273,7 +268,6 @@ export const hairstyles: Record<string, HairstyleData> = {
     accent: '#ffc721',
     score: 68,
     photos: {
-      result: asset('res-pixie.jpg'),
       front: asset('pixie-front.jpg'),
       angle: asset('pixie-angle.jpg'),
       side: asset('pixie-side.jpg'),
@@ -310,9 +304,6 @@ export const hairstyles: Record<string, HairstyleData> = {
   },
 };
 
-/** Order of the "more styles" result carousel (result-bob → result-lilac → result-pixie). */
-export const resultStyles = ['bob', 'lilac', 'pixie'] as const;
-export type ResultStyleId = (typeof resultStyles)[number];
 
 export function getHairstyle(id: string | undefined): HairstyleData {
   return (id && hairstyles[id]) || hairstyles.lob;

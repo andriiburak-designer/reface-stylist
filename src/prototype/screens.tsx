@@ -31,7 +31,6 @@ const FaceAnalysis = lazy(() => import('../screens/analysis/FaceAnalysis'));
 const HairAnalysis = lazy(() => import('../screens/analysis/HairAnalysis'));
 const LengthCondition = lazy(() => import('../screens/analysis/LengthCondition'));
 const HairstyleDetail = lazy(() => import('../screens/hairstyles/HairstyleDetail'));
-const HairstyleResult = lazy(() => import('../screens/hairstyles/HairstyleResult'));
 
 const G = {
   onboarding: '1 · Onboarding',
@@ -82,9 +81,6 @@ export const screens: ScreenEntry[] = [
 
   // ── More styles
   { id: 'more-styles', title: 'More styles — interstitial', group: G.more, figma: '363:5774', component: Interstitial, props: { variant: 'more-styles' } },
-  { id: 'result-bob', title: 'Result · Blunt bob', group: G.more, figma: '395:12384', component: HairstyleResult, props: { styleId: 'bob' } },
-  { id: 'result-lilac', title: 'Result · Lilac curls', group: G.more, figma: '395:12424', component: HairstyleResult, props: { styleId: 'lilac' }, variant: true },
-  { id: 'result-pixie', title: 'Result · Silver pixie', group: G.more, figma: '395:12464', component: HairstyleResult, props: { styleId: 'pixie' }, variant: true },
   ...(['bob', 'lilac', 'pixie'] as const).flatMap((styleId) => {
     const nodes = {
       bob: { front: '398:5857', angle: '398:6067', side: '398:6277', back: '398:6487', missing: '400:6201', generating: '400:6353', name: 'Blunt bob' },
