@@ -1,18 +1,40 @@
 import { useState } from 'react';
-import { Screen, SegmentedProgress, Text, Button, Icon } from '../../design-system/components';
+import { Screen, Text, Button, Icon } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
+import { SystemAlert } from '../../prototype/device/SystemAlert';
 import { WeatherIcon } from './icons';
 import './onboarding.css';
 
 export default function Location(_props: Record<string, unknown>) {
-  const { data, update, next } = useFlow();
+  const { data, update, next, mode } = useFlow();
   const [editing, setEditing] = useState(false);
+  const [asking, setAsking] = useState(false);
   const [city, setCity] = useState(data.city);
 
   const confirm = () => {
     if (!city.trim()) return;
     update({ city: city.trim() });
     next();
+  };
+
+  // "No, use my location" → system location permission prompt.
+  // Allow → we have the location, continue. Don't Allow → let the user type the city.
+  const granted = () => {
+    setAsking(false);
+    next();
+  };
+  const denied = () => {
+    setAsking(false);
+    setCity('');
+    setEditing(true);
+  };
+  const askLocation = () => {
+    if (mode === 'phone' && 'geolocation' in navigator) {
+      // on a real device the browser shows its own prompt
+      navigator.geolocation.getCurrentPosition(granted, denied, { timeout: 15000 });
+    } else {
+      setAsking(true);
+    }
   };
 
   return (
@@ -34,8 +56,7 @@ export default function Location(_props: Record<string, unknown>) {
                 setCity(data.city);
                 setEditing(false);
               } else {
-                setCity('');
-                setEditing(true);
+                askLocation();
               }
             }}
           >
@@ -44,7 +65,6 @@ export default function Location(_props: Record<string, unknown>) {
         </div>
       }
     >
-      <SegmentedProgress total={15} done={2} />
       <div className="onb-loc__head">
         <Text as="h1" variant="display-onboarding" align="center">Where do you live?</Text>
         <Text variant="subtitle" align="center">Humid or dry, sunny or cold: we'll match your cut and styling to your local weather.</Text>
@@ -77,6 +97,15 @@ export default function Location(_props: Record<string, unknown>) {
           </div>
         </div>
       </div>
+      {asking && (
+        <SystemAlert
+          title={'\u201cweb.reface.app\u201d Would Like to Use Your Current Location'}
+          actions={[
+            { label: "Don\u2019t Allow", onPress: denied },
+            { label: 'Allow', onPress: granted, bold: true },
+          ]}
+        />
+      )}
     </Screen>
   );
 }

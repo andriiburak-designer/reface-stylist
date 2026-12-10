@@ -1,4 +1,7 @@
 import { useEffect, useRef, type CSSProperties } from 'react';
+
+/** Time from the ring drained to the end of the "press" pulse (Figma: 0.7055 → 0.769 of 3.901s). */
+const PRESS_MS = 248;
 import { Icon } from './Icon';
 
 /**
@@ -7,10 +10,12 @@ import { Icon } from './Icon';
  *  - ring path: strokeDasharray 1 1 → 0 1, dashoffset 0 → -1, linear, until `drainMs`
  *  - button: scale 1 → 0.9 → 1 (easeOut) right after the ring has drained
  *  - the whole timeline loops every `cycleMs`
+ *  - `onComplete` fires once, when the first "press" finishes (auto-advance)
  * Implemented with the Web Animations API so the keyframe offsets match Figma exactly.
  */
 export function CountdownButton({
   onClick,
+  onComplete,
   drainMs = 2750,
   cycleMs = 3901,
   track = false,
@@ -19,6 +24,8 @@ export function CountdownButton({
   style,
 }: {
   onClick: () => void;
+  /** called once when the ring has drained and the button has been "pressed" */
+  onComplete?: () => void;
   /** time for the ring to fully drain */
   drainMs?: number;
   /** full loop length (drain + pulse + rest) */
@@ -31,6 +38,13 @@ export function CountdownButton({
 }) {
   const btn = useRef<HTMLButtonElement>(null);
   const ring = useRef<SVGCircleElement>(null);
+  const done = useRef(onComplete);
+  done.current = onComplete;
+
+  useEffect(() => {
+    const t = window.setTimeout(() => done.current?.(), drainMs + PRESS_MS);
+    return () => window.clearTimeout(t);
+  }, [drainMs]);
 
   useEffect(() => {
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
@@ -38,7 +52,7 @@ export function CountdownButton({
     const d = drainMs / cycleMs;
     // pulse timing from Figma (offsets relative to a 3.901s loop: 0.7055 → 0.729 → 0.769)
     const p1 = Math.min(d + 92 / cycleMs, 0.99);
-    const p2 = Math.min(d + 248 / cycleMs, 0.995);
+    const p2 = Math.min(d + PRESS_MS / cycleMs, 0.995);
     const ringAnim = ring.current.animate(
       [
         { strokeDasharray: '1 1', strokeDashoffset: 0, offset: 0 },

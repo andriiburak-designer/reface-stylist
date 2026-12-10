@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Icon } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
 import { CountdownButton } from '../../design-system/components';
@@ -7,8 +6,7 @@ import './analyzing.css';
 
 const ITEMS = ['Face analysis', 'Hair analysis', 'Hair length & condition', 'New hairstyles', 'Color analysis', 'Makeup analysis'];
 
-/** Figma: AFTER_DELAY 3s; countdown ring drains in ~2.75s then the button pulses. */
-const ADVANCE_MS = 3000;
+/** Figma: AFTER_DELAY 3s ≈ countdown ring drains in 2.75s, then the button "press" (~0.25s) → next screen. */
 
 function DoubleCheck() {
   return (
@@ -22,11 +20,7 @@ function DoubleCheck() {
 /** Analysis complete (395:13015). */
 export default function AnalysisReady() {
   const { next } = useFlow();
-
-  useEffect(() => {
-    const t = window.setTimeout(next, ADVANCE_MS);
-    return () => window.clearTimeout(t);
-  }, [next]);
+  const advance = () => next({ transition: 'push' });
 
   return (
     <div className="ready">
@@ -50,7 +44,7 @@ export default function AnalysisReady() {
           ))}
         </ul>
       </div>
-      <CountdownButton className="ready__cta" onClick={next} drainMs={2750} cycleMs={11054} />
+      <CountdownButton className="ready__cta" onClick={advance} onComplete={advance} drainMs={2750} cycleMs={11054} />
     </div>
   );
 }

@@ -16,7 +16,7 @@ export default function PhotoUpload(_props: Record<string, unknown>) {
       className="onb-photo"
       footer={
         <div className="onb-cta-stack">
-          <Button icon="check" onClick={next}>Yes, looks like me</Button>
+          <Button icon="check" onClick={() => next()}>Yes, looks like me</Button>
           <Button variant="secondary" icon="close" onClick={() => go('photo-check-empty')}>
             No, try other photos
           </Button>

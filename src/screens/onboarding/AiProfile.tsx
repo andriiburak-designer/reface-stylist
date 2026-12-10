@@ -41,7 +41,7 @@ export default function AiProfile(_props: Record<string, unknown>) {
           <div className="onb-lookbook__tile"><Cosmetic /></div>
           <div className="onb-lookbook__tile"><Hanger /></div>
         </div>
-        <Button icon="plus" onClick={next}>Create Look-book</Button>
+        <Button icon="plus" onClick={() => next()}>Create Look-book</Button>
       </section>
     </Screen>
   );

@@ -62,7 +62,7 @@ export function AnalysisReport({ copy, variant = 'full' }: { copy: ReportCopy; v
       footer={
         <>
           {copy.hasBack && <GlassButton onClick={back} />}
-          <NextButton title={copy.nextTitle} onClick={next} />
+          <NextButton title={copy.nextTitle} onClick={() => next()} />
         </>
       }
     >

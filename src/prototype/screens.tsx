@@ -54,10 +54,11 @@ export const screens: ScreenEntry[] = [
   { id: 'ai-profile-empty', title: 'AI profile · empty', group: G.onboarding, figma: '395:13153', component: AiProfile, variant: true },
 
   // ── Analyzing
-  { id: 'analyzing-1', title: 'Analyzing · 1', group: G.analyzing, figma: '395:12879', component: Analyzing, props: { step: 1 } },
-  { id: 'analyzing-2', title: 'Analyzing · 2', group: G.analyzing, figma: '395:12913', component: Analyzing, props: { step: 2 } },
-  { id: 'analyzing-3', title: 'Analyzing · 3', group: G.analyzing, figma: '395:12947', component: Analyzing, props: { step: 3 } },
-  { id: 'analyzing-4', title: 'Analyzing · 4', group: G.analyzing, figma: '395:12981', component: Analyzing, props: { step: 4 } },
+  { id: 'analyzing', title: 'Analyzing (full scan)', group: G.analyzing, figma: '395:12879', component: Analyzing, props: { startStep: 0 } },
+  { id: 'analyzing-eyes', title: 'Analyzing · eyes', group: G.analyzing, figma: '395:12879', component: Analyzing, props: { startStep: 1 }, variant: true },
+  { id: 'analyzing-nose', title: 'Analyzing · nose', group: G.analyzing, figma: '395:12913', component: Analyzing, props: { startStep: 2 }, variant: true },
+  { id: 'analyzing-chin', title: 'Analyzing · chin & jaw', group: G.analyzing, figma: '395:12947', component: Analyzing, props: { startStep: 3 }, variant: true },
+  { id: 'analyzing-done', title: 'Analyzing · all done', group: G.analyzing, figma: '395:12981', component: Analyzing, props: { startStep: 4 }, variant: true },
   { id: 'analysis-ready', title: 'Analysis ready', group: G.analyzing, figma: '395:13015', component: AnalysisReady },
 
   // ── Analysis reports
