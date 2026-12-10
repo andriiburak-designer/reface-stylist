@@ -28,7 +28,7 @@ interface FlowApi {
   mode: 'frame' | 'phone';
 }
 
-/** Screen transition, like Figma prototype transitions. Default: instant. */
+/** Screen transition, like Figma prototype transitions. Default: push (slide + blur + fade). */
 export type Transition = 'none' | 'push';
 export interface NavOptions {
   transition?: Transition;
@@ -42,7 +42,7 @@ export function FlowProvider({ children, mode }: { children: ReactNode; mode: 'f
   const { screenId = screens[0].id } = useParams();
 
   const go = useCallback(
-    (id: string, opts?: NavOptions) => navigate(`/s/${id}`, { state: { transition: opts?.transition ?? 'none' } }),
+    (id: string, opts?: NavOptions) => navigate(`/s/${id}`, { state: { transition: opts?.transition ?? 'push' } }),
     [navigate],
   );
   const update = useCallback((patch: Partial<FlowData>) => setData((d) => ({ ...d, ...patch })), []);

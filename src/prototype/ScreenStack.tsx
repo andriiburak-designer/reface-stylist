@@ -1,9 +1,11 @@
 import { Suspense, useEffect, useRef, useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigationType } from 'react-router-dom';
 import { FrozenFlow, type Transition } from './FlowContext';
 import type { ScreenEntry } from './screens';
 
-const DURATION = { none: 0, push: 400 } as const;
+const DURATION = { none: 0, push: 480 } as const;
+/** how long the staggered content entrance can take (then the class is dropped so later inserts don't animate) */
+const ENTER_MS = 1400;
 
 interface Layer {
   entry: ScreenEntry;
@@ -18,10 +20,21 @@ interface Layer {
  */
 export function ScreenStack({ entry }: { entry: ScreenEntry }) {
   const location = useLocation();
-  const transition: Transition = (location.state as { transition?: Transition } | null)?.transition ?? 'none';
+  // every navigation pushes unless it asks for 'none' (sidebar links, ← → keys included)
+  const transition: Transition = (location.state as { transition?: Transition } | null)?.transition ?? 'push';
+  // browser/flow "back" (POP) mirrors the direction
+  const dir = useNavigationType() === 'POP' ? 'back' : 'fwd';
   const [layers, setLayers] = useState<Layer[]>([{ entry, role: 'current' }]);
   const [anim, setAnim] = useState<Transition>('none');
+  const [entering, setEntering] = useState(entry.id);
   const prev = useRef(entry);
+
+  // staggered content entrance for the screen that just opened
+  useEffect(() => {
+    setEntering(entry.id);
+    const t = window.setTimeout(() => setEntering(''), ENTER_MS + DURATION.push);
+    return () => window.clearTimeout(t);
+  }, [entry.id]);
 
   useEffect(() => {
     if (prev.current.id === entry.id) return;
@@ -55,7 +68,11 @@ export function ScreenStack({ entry }: { entry: ScreenEntry }) {
           </Suspense>
         );
         return (
-          <div key={e.id} className={`screen-layer is-${role} anim-${anim}`} {...(role === 'leaving' ? { inert: '' } : {})}>
+          <div
+            key={e.id}
+            className={`screen-layer is-${role} anim-${anim} dir-${dir} ${role === 'current' && entering === e.id ? 'is-entering' : ''}`}
+            {...(role === 'leaving' ? { inert: '' } : {})}
+          >
             {role === 'leaving' ? <FrozenFlow>{content}</FrozenFlow> : content}
           </div>
         );

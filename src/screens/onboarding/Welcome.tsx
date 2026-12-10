@@ -16,7 +16,7 @@ export default function Welcome(_props: Record<string, unknown>) {
   }, [next]);
 
   return (
-    <Screen padded={false} className="onb-welcome">
+    <Screen padded={false} className="onb-welcome no-enter">
       <div className="onb-welcome__glow" />
       <div className="onb-welcome__text">
         <p className="onb-welcome__pre">Welcome to</p>

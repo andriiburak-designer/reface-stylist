@@ -24,8 +24,11 @@ function setValue(el: Field, value: string) {
   el.dispatchEvent(new Event('input', { bubbles: true }));
 }
 
-/** Tracks focus of text fields inside `scope`. */
-export function useKeyboardTarget(scope: RefObject<HTMLElement>, enabled: boolean) {
+/**
+ * Tracks focus of text fields inside `scope`. `screenKey` (the current screen id) lets it
+ * notice a focused field that was unmounted by a navigation (no focusout fires then).
+ */
+export function useKeyboardTarget(scope: RefObject<HTMLElement>, enabled: boolean, screenKey?: string) {
   const [field, setField] = useState<Field | null>(null);
   useEffect(() => {
     if (!enabled) {
@@ -41,16 +44,34 @@ export function useKeyboardTarget(scope: RefObject<HTMLElement>, enabled: boolea
         const a = document.activeElement;
         if (!(a && scope.current?.contains(a) && isTextField(a))) setField(null);
       });
+    // Like iOS: tapping a button while typing runs the button without dismissing the
+    // keyboard first (otherwise the layout jumps under the pointer and the click misses).
+    const onDown = (e: MouseEvent) => {
+      const t = e.target as Element;
+      const a = document.activeElement;
+      if (!a || !isTextField(a) || !scope.current?.contains(t) || t.closest('.kb')) return;
+      if (t.closest('button, [role="button"], a[href]') && !isTextField(t)) e.preventDefault();
+    };
     document.addEventListener('focusin', onIn);
     document.addEventListener('focusout', onOut);
+    document.addEventListener('mousedown', onDown, true);
     // a field that was autofocused before this effect ran
     const a = document.activeElement;
     if (a && scope.current?.contains(a) && isTextField(a)) setField(a);
     return () => {
       document.removeEventListener('focusin', onIn);
       document.removeEventListener('focusout', onOut);
+      document.removeEventListener('mousedown', onDown, true);
     };
   }, [scope, enabled]);
+
+  // after a screen change: drop the keyboard if its field is gone or no longer focused
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      setField((f) => (f && f.isConnected && document.activeElement === f && !f.closest('[inert]') ? f : null));
+    }, 0);
+    return () => window.clearTimeout(t);
+  }, [screenKey]);
   return field;
 }
 

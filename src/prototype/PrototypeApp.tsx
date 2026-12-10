@@ -40,7 +40,7 @@ export function PrototypeApp() {
   const deviceRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
   // system keyboard mock: only in the desktop viewer, a real phone has its own
-  const kbField = useKeyboardTarget(deviceRef, !isPhone);
+  const kbField = useKeyboardTarget(deviceRef, !isPhone, screenId);
 
   const entry = screens.find((s) => s.id === screenId);
 

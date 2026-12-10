@@ -113,11 +113,52 @@
 }
 
 /* ── Screen transitions (ScreenStack) ─────────────────────── */
+/* Push: the old screen slides left while blurring and fading out, the new one comes in
+   from the right out of blur and transparency. Back (POP) mirrors the direction. */
 .screen-layer { position: absolute; inset: 0; overflow: hidden; background: var(--color-bg); }
-.screen-layer.anim-push.is-current { animation: push-in 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both; z-index: 2; }
-.screen-layer.anim-push.is-leaving { animation: push-out 400ms cubic-bezier(0.2, 0.8, 0.2, 1) both; z-index: 1; }
-@keyframes push-in { from { transform: translateX(100%); } to { transform: none; } }
-@keyframes push-out { from { transform: none; filter: brightness(1); } to { transform: translateX(-30%); filter: brightness(0.6); } }
+.screen-layer.anim-push { --push-ease: cubic-bezier(0.32, 0.72, 0, 1); }
+.screen-layer.anim-push.is-current { z-index: 2; background: transparent; animation: push-in 480ms var(--push-ease) both; }
+.screen-layer.anim-push.is-leaving { z-index: 1; animation: push-out 480ms var(--push-ease) both; }
+.screen-layer.anim-push.dir-back.is-current { animation-name: push-in-back; }
+.screen-layer.anim-push.dir-back.is-leaving { animation-name: push-out-back; }
+@keyframes push-in { from { transform: translateX(32%); opacity: 0; filter: blur(10px); } }
+@keyframes push-out { to { transform: translateX(-32%); opacity: 0; filter: blur(10px); } }
+@keyframes push-in-back { from { transform: translateX(-32%); opacity: 0; filter: blur(10px); } }
+@keyframes push-out-back { to { transform: translateX(32%); opacity: 0; filter: blur(10px); } }
+
+/* Content entrance: blocks rise from below out of blur + transparency, one after another.
+   `backwards` fill: once done, no filter/opacity is left on the element (keeps backdrop blur working). */
+.screen-layer.is-entering .ds-screen__scroll > *,
+.screen-layer.is-entering > :not(.ds-screen) > *,
+.screen-layer.is-entering .ds-screen > .ds-bottom-cta {
+  animation: content-in 640ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--stagger-base, 120ms) + var(--i, 0) * 70ms);
+}
+.screen-layer.is-entering .ds-screen__scroll > :nth-child(1), .screen-layer.is-entering > :not(.ds-screen) > :nth-child(1) { --i: 0; }
+.screen-layer.is-entering .ds-screen__scroll > :nth-child(2), .screen-layer.is-entering > :not(.ds-screen) > :nth-child(2) { --i: 1; }
+.screen-layer.is-entering .ds-screen__scroll > :nth-child(3), .screen-layer.is-entering > :not(.ds-screen) > :nth-child(3) { --i: 2; }
+.screen-layer.is-entering .ds-screen__scroll > :nth-child(4), .screen-layer.is-entering > :not(.ds-screen) > :nth-child(4) { --i: 3; }
+.screen-layer.is-entering .ds-screen__scroll > :nth-child(5), .screen-layer.is-entering > :not(.ds-screen) > :nth-child(5) { --i: 4; }
+.screen-layer.is-entering .ds-screen__scroll > :nth-child(6), .screen-layer.is-entering > :not(.ds-screen) > :nth-child(6) { --i: 5; }
+.screen-layer.is-entering .ds-screen__scroll > :nth-child(n + 7), .screen-layer.is-entering > :not(.ds-screen) > :nth-child(n + 7) { --i: 6; }
+.screen-layer.is-entering .ds-screen > .ds-bottom-cta { --i: 4; }
+@keyframes content-in {
+  from { opacity: 0; translate: 0 24px; filter: blur(8px); }
+}
+/* full-bleed background layers (photos, blur/fade overlays, glows) only fade in */
+.screen-layer.is-entering :is(.int__photo, .int__blur, .int__fade, .ready__glow, .onb-welcome__glow) {
+  animation: content-fade 520ms ease-out backwards;
+  animation-delay: 0ms;
+}
+/* screens with their own Figma entrance keep it */
+.screen-layer.is-entering .no-enter > .ds-screen__scroll > *,
+.screen-layer.is-entering .ds-screen.no-enter > .ds-bottom-cta { animation: none; }
+@keyframes content-fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .screen-layer.is-entering .ds-screen__scroll > *,
+  .screen-layer.is-entering > :not(.ds-screen) > *,
+  .screen-layer.is-entering .ds-screen > .ds-bottom-cta { animation: none; }
+}
 
 /* ── Device bottom slot: browser toolbar ⇄ system keyboard ── */
 .device-bottom { position: relative; flex: none; overflow: hidden; transition: height 320ms cubic-bezier(0.2, 0.8, 0.2, 1); }
