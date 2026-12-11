@@ -167,10 +167,7 @@ export default function PhotoCheck({
           className={ready ? undefined : 'onb-btn--glass'}
           variant={ready ? 'primary' : 'secondary'}
           disabled={!ready}
-          onClick={() => {
-            if (photos.portrait) update({ photoUrl: photos.portrait });
-            go('avatar-processing');
-          }}
+          onClick={() => go('avatar-processing')}
         >
           Generate new avatar
         </Button>
