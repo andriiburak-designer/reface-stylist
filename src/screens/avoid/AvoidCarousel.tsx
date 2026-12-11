@@ -8,7 +8,7 @@ import './avoid.css';
  * Full-screen view of the styles to avoid (Figma 419:14817 / 14913 / 14945 / 14977).
  * Swipe left / right (or tap a dot) to change card; Next goes to the next card,
  * the last card's Continue leaves the block. The route follows the card (avoid-1…4).
- * "Love it anyway" on a card opens a short poll (what exactly the user likes about it).
+ * "Love it anyway" under the card opens a short poll (what exactly the user likes about it).
  */
 
 const LIKE_POLL = {
@@ -140,15 +140,6 @@ export default function AvoidCarousel({ index: start = 0 }: { index?: number }) 
                   <ScoreRing value={s.score} play={i === index} onceKey={ringKey(s.id)} />
                   <span className="ds-text ds-text--eyebrow avd-card__eyebrow">{s.eyebrow}</span>
                   <span className="ds-text ds-text--name-serif avd-card__title">{s.name}</span>
-                  <button
-                    className={`avd-like ${liked[s.id] ? 'is-liked' : ''}`}
-                    tabIndex={i === index ? 0 : -1}
-                    onPointerDown={(e) => e.stopPropagation()}
-                    onClick={() => openPoll(s.id)}
-                  >
-                    <Icon name={liked[s.id] ? 'check' : 'thumb-up'} size={18} strokeWidth={2} />
-                    {liked[s.id] ? 'You like it' : 'Love it anyway'}
-                  </button>
                 </div>
               </article>
             ))}
@@ -160,6 +151,12 @@ export default function AvoidCarousel({ index: start = 0 }: { index?: number }) 
             <button key={s.id} role="tab" aria-selected={i === index} aria-label={s.name} className={`avd-dot ${i === index ? 'is-active' : ''}`} onClick={() => slideTo(i)} />
           ))}
         </div>
+
+        {/* below the card, so nothing covers the face; acts on the card in view */}
+        <button className={`avd-like ${liked[avoidStyles[index].id] ? 'is-liked' : ''}`} onClick={() => openPoll(avoidStyles[index].id)}>
+          <Icon name={liked[avoidStyles[index].id] ? 'check' : 'thumb-up'} size={18} strokeWidth={2} />
+          {liked[avoidStyles[index].id] ? 'You like it' : 'Love it anyway'}
+        </button>
       </div>
     </Screen>
   );
