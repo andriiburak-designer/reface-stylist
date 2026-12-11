@@ -311,3 +311,28 @@
   bottom: 32px;
   margin-left: -48px;
 }
+
+/* ── Avatar processing (after "Generate new avatar") ─────── */
+.avproc__ring { position: relative; width: 216px; height: 216px; flex: none; }
+.avproc__ring::before { /* soft glow behind the ring */
+  content: '';
+  position: absolute;
+  inset: 18%;
+  border-radius: 50%;
+  background: var(--color-accent-blue);
+  filter: blur(56px);
+  opacity: 0.28;
+}
+.avproc__ring svg { position: relative; display: block; transform: rotate(-90deg); }
+.avproc__track { stroke: rgba(255, 255, 255, 0.1); }
+.avproc__pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 700 56px/1 var(--font-serif);
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.avproc__pct small { font-size: 28px; margin: 14px 0 0 2px; color: var(--color-text-secondary); }

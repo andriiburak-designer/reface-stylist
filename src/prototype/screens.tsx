@@ -25,6 +25,7 @@ const FunnelLoading = lazy(() => import('../screens/funnel/FunnelLoading'));
 const FunnelPaywall = lazy(() => import('../screens/funnel/FunnelPaywall'));
 const FunnelUpsell = lazy(() => import('../screens/funnel/FunnelUpsell'));
 const FunnelActivate = lazy(() => import('../screens/funnel/FunnelActivate'));
+const AvatarProcessing = lazy(() => import('../screens/analyzing/AvatarProcessing'));
 const Welcome = lazy(() => import('../screens/onboarding/Welcome'));
 const NameInput = lazy(() => import('../screens/onboarding/NameInput'));
 const Interstitial = lazy(() => import('../screens/interstitials/Interstitial'));
@@ -86,6 +87,7 @@ export const screens: ScreenEntry[] = [
   { id: 'photo-picker-camera-access', title: 'Add photo · camera access', group: G.onboarding, figma: '441:15547', component: PhotoCheck, props: { variant: 'empty', picker: 'camera-access' }, variant: true },
   { id: 'photo-picker-camera', title: 'Add photo · camera', group: G.onboarding, figma: '441:15547', component: PhotoCheck, props: { variant: 'empty', picker: 'camera' }, variant: true },
   { id: 'photo-picker-confirm', title: 'Add photo · use photo?', group: G.onboarding, figma: '441:15547', component: PhotoCheck, props: { variant: 'empty', picker: 'camera-confirm' }, variant: true },
+  { id: 'avatar-processing', title: 'Generating new avatar (progress)', group: G.onboarding, figma: '395:12879', component: AvatarProcessing, variant: true },
   { id: 'ai-profile-empty', title: 'AI profile · empty', group: G.onboarding, figma: '395:13153', component: AiProfile, variant: true },
 
   // ── Analyzing
