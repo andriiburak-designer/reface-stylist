@@ -50,3 +50,26 @@
 .avd-dot.is-active { background: var(--color-text-primary); }
 
 @media (prefers-reduced-motion: reduce) { .avd-track { transition: none; } }
+
+/* "Love it anyway" — glass pill under the style name; opens the "what do you like" poll */
+.avd-like {
+  margin-top: var(--space-16);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding: 10px var(--space-16);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--color-text-primary);
+  font: 500 var(--font-size-14)/1 var(--font-sans);
+  cursor: pointer;
+  transition: background var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+.avd-like:active { transform: scale(0.96); }
+.avd-like.is-liked { background: var(--color-success-bg); border-color: transparent; color: var(--color-success); }
+.avd-sheet__title { display: flex; flex-direction: column; gap: var(--space-8); }
+.avd-sheet__heading { letter-spacing: 0; }
+.avd-chips { display: flex; flex-wrap: wrap; gap: var(--space-8); }

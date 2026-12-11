@@ -496,3 +496,42 @@
 @media (prefers-reduced-motion: reduce) {
   .ds-toast__box, .ds-toast__icon { animation: none; }
 }
+
+/* ── Full-screen image viewer ──────────────────────────────── */
+.ds-zoomable { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; color: inherit; cursor: zoom-in; border-radius: inherit; transition: opacity var(--duration-fast) var(--ease-standard); }
+.ds-zoomable:active { opacity: 0.88; }
+.ds-zoomable:focus-visible { outline: 2px solid var(--color-accent-blue); outline-offset: -2px; }
+.ds-viewer { position: absolute; inset: 0; z-index: 60; overflow: hidden; }
+.ds-viewer__bg { position: absolute; inset: 0; background: #000; transition: opacity 260ms var(--ease-standard); }
+.ds-viewer__stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+  transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1), opacity 260ms var(--ease-standard);
+}
+.ds-viewer__stage.is-dragging { transition: none; cursor: grabbing; }
+.ds-viewer__img { width: 100%; max-height: 100%; object-fit: contain; display: block; user-select: none; pointer-events: none; }
+.ds-viewer__close {
+  position: absolute;
+  top: 58px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  cursor: pointer;
+  transition: opacity 260ms var(--ease-standard);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ds-viewer__stage, .ds-viewer__bg, .ds-viewer__close { transition: none; }
+}

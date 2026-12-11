@@ -1,4 +1,4 @@
-import { Button, Em, Screen, Text } from '../../design-system/components';
+import { Button, Em, Screen, Text, ZoomableImage } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
 import './style.css';
 
@@ -10,7 +10,7 @@ export default function ColorType() {
   return (
     <Screen className="ctype" footer={<Button onClick={() => next()}>Continue</Button>}>
       <div className="ctype__media">
-        <img className="ctype__photo" src={asset('palette-soft-summer.jpg')} alt="Your Soft Summer palette around your portrait: dusty rose, sage, slate blue and other muted shades" width={360} height={480} />
+        <ZoomableImage className="ctype__photo" src={asset('palette-soft-summer.jpg')} alt="Your Soft Summer palette around your portrait: dusty rose, sage, slate blue and other muted shades" width={360} height={480} />
       </div>
       <div className="ctype__text">
         <div className="ds-kicker">

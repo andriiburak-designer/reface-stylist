@@ -13,6 +13,7 @@ import {
   GlassButton,
   Icon,
   Fab,
+  ZoomableImage,
 } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
 import type { ReportCopy, ReportItem } from './content';
@@ -94,7 +95,7 @@ export function AnalysisReport({ copy, variant = 'full' }: { copy: ReportCopy; v
       }
     >
       <div className="ana-photo" ref={scroller}>
-        <img className="ana-photo__img" src={asset(copy.photo)} alt={copy.photoAlt} width={256} height={343} />
+        <ZoomableImage className="ana-photo__img" src={asset(copy.photo)} alt={copy.photoAlt} width={256} height={343} />
         <a className="ana-photo__download" href={asset(copy.photo)} download={copy.photo} aria-label="Download image">
           <Icon name="download" size={24} strokeWidth={2} />
         </a>

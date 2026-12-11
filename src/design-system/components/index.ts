@@ -8,3 +8,4 @@ export * from './Media';
 export * from './Surfaces';
 export * from './CountdownButton';
 export * from './Feedback';
+export * from './ImageViewer';

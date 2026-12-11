@@ -14,6 +14,7 @@ import {
   Swatch,
   SwatchRow,
   ShadeItem,
+  ZoomableImage,
 } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
 import type { StyleReportCopy, StyleSection } from './content';
@@ -101,7 +102,7 @@ export function StyleReport({ copy }: { copy: StyleReportCopy }) {
       }
     >
       <div className="sty-hero">
-        <img className="sty-hero__img" src={asset(copy.hero)} alt={copy.heroAlt} width={392} height={525} />
+        <ZoomableImage className="sty-hero__img" src={asset(copy.hero)} alt={copy.heroAlt} width={392} height={525} />
         <a className="ana-photo__download" href={asset(copy.hero)} download={copy.hero} aria-label="Download image">
           <Icon name="download" size={24} strokeWidth={2} />
         </a>
