@@ -63,8 +63,7 @@ const G = {
 
 export const screens: ScreenEntry[] = [
   // ── Web funnel (Figma Section 4, 176:3797) — runs in the browser before the app's onboarding
-  { id: 'funnel-upload', title: 'Upload photos', group: G.funnel, figma: '104:10800', component: FunnelUpload, props: { variant: 'empty' }, layerKey: 'funnel-upload' },
-  { id: 'funnel-upload-filled', title: 'Upload photos · 3 picked', group: G.funnel, figma: '104:10882', component: FunnelUpload, props: { variant: 'filled' }, variant: true, layerKey: 'funnel-upload', next: 'funnel-loading' },
+  { id: 'funnel-upload', title: 'Upload photos · 3 picked', group: G.funnel, figma: '104:10882', component: FunnelUpload, props: { variant: 'filled' } },
   { id: 'funnel-loading', title: 'Almost there… (loader)', group: G.funnel, figma: '104:12980', component: FunnelLoading },
   { id: 'funnel-paywall', title: 'Paywall', group: G.funnel, figma: '104:10386', component: FunnelPaywall, next: 'funnel-upsell' },
   { id: 'funnel-checkout', title: 'Checkout sheet', group: G.funnel, figma: '104:11816', component: FunnelPaywall, props: { checkout: true }, variant: true, next: 'funnel-upsell' },
