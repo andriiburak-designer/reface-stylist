@@ -10,9 +10,11 @@
 export const IMG_W = 720;
 export const IMG_H = 960;
 
-/** Visible photo frame (Figma 395:12879) — the zoom happens inside it. */
-export const FRAME_W = 289.234;
-export const FRAME_H = 374.412;
+/** Visible photo frame (Figma 395:12879 is 289×374) — scaled down a little so the screen has more
+ * air under the browser bars. The zoom happens inside it. Keep in sync with .scan in analyzing.css. */
+export const FRAME_SCALE = 0.84;
+export const FRAME_W = 289.234 * FRAME_SCALE;
+export const FRAME_H = 374.412 * FRAME_SCALE;
 /** The 3:4 image is laid out at frame width (object-fit: cover) → taller than the frame. */
 export const STAGE_H = (FRAME_W * IMG_H) / IMG_W;
 /** Stage overflow above (and below) the frame. */

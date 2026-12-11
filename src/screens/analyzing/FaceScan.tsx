@@ -24,7 +24,7 @@ const MESHES = ZONES.map((z) => delaunayEdges(z.pts));
 
 /**
  * Live "face scan" photo: a 3:4 stage (image + blurred/dimmed copy + SVG landmark mesh)
- * moved by a GPU transform inside the fixed 289×374 frame; brackets and the scan band
+ * moved by a GPU transform inside the fixed photo frame (FRAME_W × FRAME_H); brackets and the scan band
  * live in an un-transformed overlay so their hairlines stay crisp.
  */
 export function FaceScan({ src, zone, focused, scanning, dots, reduced, moveMs }: FaceScanProps) {

@@ -11,12 +11,12 @@
   gap: var(--space-32);
   padding: 0 var(--screen-padding-x);
 }
-/* ── Face scan photo (same 289×374 r12 frame; the camera moves inside it) ── */
+/* ── Face scan photo (Figma 289×374 r12 frame at 84%; the camera moves inside it) ── */
 .scan {
   --scan-ease: cubic-bezier(0.65, 0, 0.35, 1);
   position: relative;
-  width: 289.234px;
-  height: 374.412px;
+  width: calc(289.234px * 0.84); /* FRAME_SCALE in faceScanModel.ts */
+  height: calc(374.412px * 0.84);
   flex: none;
   border-radius: var(--radius-md);
   overflow: hidden;
