@@ -100,3 +100,10 @@ body > .sys-photo { position: fixed; }
 @keyframes sys-sheet-down { to { transform: translateY(100%); } }
 @keyframes sys-pop { from { opacity: 0; transform: scale(1.12); } }
 @keyframes sys-blink { 0% { opacity: 0; } 30% { opacity: 0.9; } 100% { opacity: 0; } }
+
+/* multi-select (web funnel upload) */
+.sys-gallery__add { height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: #0a84ff; color: #fff; font: 600 17px/1 var(--font-system); }
+.sys-gallery__add:disabled { background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.4); }
+.sys-gallery__check { position: absolute; right: 6px; bottom: 6px; width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid #fff; background: rgba(0, 0, 0, 0.2); color: #fff; font: 600 13px/19px var(--font-system); text-align: center; box-shadow: 0 0 4px rgba(0, 0, 0, 0.3); }
+.sys-gallery__cell.is-picked .sys-gallery__check { background: #0a84ff; }
+.sys-gallery__cell.is-picked img { opacity: 0.75; }

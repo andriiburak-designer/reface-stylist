@@ -74,8 +74,22 @@ const CloseGlyph = () => (
 );
 
 /* ── native photo picker (441:15453) ───────────────────────────── */
-export function IosGallery({ onPick, onClose }: { onPick: (src: string) => void; onClose: () => void }) {
+export function IosGallery({
+  onPick,
+  onClose,
+  multiple,
+  onPickMany,
+}: {
+  onPick?: (src: string) => void;
+  onClose: () => void;
+  /** multi-select: the most photos that can be picked; picks come back through onPickMany */
+  multiple?: number;
+  onPickMany?: (srcs: string[]) => void;
+}) {
   const [leaving, setLeaving] = useState(false);
+  const [picked, setPicked] = useState<string[]>([]);
+  const toggle = (src: string) =>
+    setPicked((p) => (p.includes(src) ? p.filter((s) => s !== src) : multiple && p.length >= multiple ? p : [...p, src]));
   const close = (then: () => void) => {
     setLeaving(true);
     window.setTimeout(then, 260);
@@ -92,14 +106,34 @@ export function IosGallery({ onPick, onClose }: { onPick: (src: string) => void;
             <span className="sys-seg__item is-active" role="tab" aria-selected>Photo</span>
             <span className="sys-seg__item" role="tab">Collections</span>
           </div>
-          <span className="sys-round is-ghost" aria-hidden />
+          {multiple ? (
+            <button
+              className="sys-gallery__add"
+              disabled={!picked.length}
+              onClick={() => close(() => onPickMany?.(picked))}
+            >
+              Add{picked.length ? ` (${picked.length})` : ''}
+            </button>
+          ) : (
+            <span className="sys-round is-ghost" aria-hidden />
+          )}
         </div>
         <div className="sys-gallery__grid">
-          {GALLERY.map((g) => (
-            <button key={g.src} className="sys-gallery__cell" onClick={() => close(() => onPick(g.src))} aria-label="Photo">
-              <img src={g.src} alt="" className={g.flip ? 'is-flipped' : ''} style={{ objectPosition: g.pos }} loading="lazy" draggable={false} />
-            </button>
-          ))}
+          {GALLERY.map((g) => {
+            const n = picked.indexOf(g.src);
+            return (
+              <button
+                key={g.src}
+                className={`sys-gallery__cell ${n >= 0 ? 'is-picked' : ''}`}
+                onClick={() => (multiple ? toggle(g.src) : close(() => onPick?.(g.src)))}
+                aria-label="Photo"
+                aria-pressed={multiple ? n >= 0 : undefined}
+              >
+                <img src={g.src} alt="" className={g.flip ? 'is-flipped' : ''} style={{ objectPosition: g.pos }} loading="lazy" draggable={false} />
+                {multiple && <span className="sys-gallery__check">{n >= 0 ? n + 1 : ''}</span>}
+              </button>
+            );
+          })}
         </div>
         <div className="sys-gallery__fade" aria-hidden />
         <button className="sys-round sys-gallery__filter" aria-label="Filter">

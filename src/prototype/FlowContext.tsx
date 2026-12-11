@@ -14,9 +14,11 @@ export interface FlowData {
   recentPhotos: string[];
   /** the system camera permission was granted (asked once) */
   cameraAllowed: boolean;
+  /** photos picked on the web funnel's upload step (3–6) */
+  funnelPhotos: string[];
 }
 
-const defaultData: FlowData = { name: '', city: 'Kyiv, Ukraine', photoUrl: null, ratings: {}, recentPhotos: [], cameraAllowed: false };
+const defaultData: FlowData = { name: '', city: 'Kyiv, Ukraine', photoUrl: null, ratings: {}, recentPhotos: [], cameraAllowed: false, funnelPhotos: [] };
 
 interface FlowApi {
   data: FlowData;

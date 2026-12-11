@@ -20,6 +20,11 @@ export interface ScreenEntry {
   layerKey?: string;
 }
 
+const FunnelUpload = lazy(() => import('../screens/funnel/FunnelUpload'));
+const FunnelLoading = lazy(() => import('../screens/funnel/FunnelLoading'));
+const FunnelPaywall = lazy(() => import('../screens/funnel/FunnelPaywall'));
+const FunnelUpsell = lazy(() => import('../screens/funnel/FunnelUpsell'));
+const FunnelActivate = lazy(() => import('../screens/funnel/FunnelActivate'));
 const Welcome = lazy(() => import('../screens/onboarding/Welcome'));
 const NameInput = lazy(() => import('../screens/onboarding/NameInput'));
 const Interstitial = lazy(() => import('../screens/interstitials/Interstitial'));
@@ -45,6 +50,7 @@ const Profile = lazy(() => import('../screens/wrap/Profile'));
 const DEMO_RECENTS = ['g3', 'g2', 'g5', 'g4'].map((n) => `${import.meta.env.BASE_URL}assets/figma/picker/${n}.jpg`);
 
 const G = {
+  funnel: '0 · Web funnel',
   onboarding: '1 · Onboarding',
   analyzing: '2 · Analyzing',
   analysis: '3 · Analysis reports',
@@ -56,6 +62,15 @@ const G = {
 };
 
 export const screens: ScreenEntry[] = [
+  // ── Web funnel (Figma Section 4, 176:3797) — runs in the browser before the app's onboarding
+  { id: 'funnel-upload', title: 'Upload photos', group: G.funnel, figma: '104:10800', component: FunnelUpload, props: { variant: 'empty' }, layerKey: 'funnel-upload' },
+  { id: 'funnel-upload-filled', title: 'Upload photos · 3 picked', group: G.funnel, figma: '104:10882', component: FunnelUpload, props: { variant: 'filled' }, variant: true, layerKey: 'funnel-upload', next: 'funnel-loading' },
+  { id: 'funnel-loading', title: 'Almost there… (loader)', group: G.funnel, figma: '104:12980', component: FunnelLoading },
+  { id: 'funnel-paywall', title: 'Paywall', group: G.funnel, figma: '104:10386', component: FunnelPaywall, next: 'funnel-upsell' },
+  { id: 'funnel-checkout', title: 'Checkout sheet', group: G.funnel, figma: '104:11816', component: FunnelPaywall, props: { checkout: true }, variant: true, next: 'funnel-upsell' },
+  { id: 'funnel-upsell', title: 'Upsell — Premium Bundle', group: G.funnel, figma: '104:9949', component: FunnelUpsell },
+  { id: 'funnel-activate', title: 'Activate your account', group: G.funnel, figma: '104:11374', component: FunnelActivate },
+
   // ── Onboarding
   { id: 'welcome', title: 'Welcome', group: G.onboarding, figma: '395:13075', component: Welcome },
   { id: 'name-empty', title: 'Name · empty', group: G.onboarding, figma: '395:12798', component: NameInput, props: { variant: 'empty' } },
