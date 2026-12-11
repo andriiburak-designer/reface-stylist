@@ -1,15 +1,16 @@
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useState } from 'react';
 import { Screen, NavBar, Button } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
 import { onbAssets } from './assets';
+import { PhotoPicker, type PickerStage } from '../shared/PhotoPicker';
 import { Check, EditSlash, Plus, ProfileHead, SmileFace, TipGlasses, TipHair, TipSun, TipUser } from './icons';
 import './onboarding.css';
 
 type SlotId = 'portrait' | 'right' | 'left';
-const SLOTS: { id: SlotId; label: string; noun: string }[] = [
-  { id: 'portrait', label: 'Portrait', noun: 'portrait' },
-  { id: 'right', label: 'Right profile', noun: 'right profile' },
-  { id: 'left', label: 'Left profile', noun: 'left profile' },
+const SLOTS: { id: SlotId; label: string; noun: string; sheet: string; hint: string }[] = [
+  { id: 'portrait', label: 'Portrait', noun: 'portrait', sheet: 'Add your portrait', hint: 'Use photo with one person, face clearly visible and good light.' },
+  { id: 'right', label: 'Right profile', noun: 'right profile', sheet: 'Add your right profile', hint: 'Turn your head to the left so we can see your right side, in good light.' },
+  { id: 'left', label: 'Left profile', noun: 'left profile', sheet: 'Add your left profile', hint: 'Turn your head to the right so we can see your left side, in good light.' },
 ];
 
 const TIPS = [
@@ -41,7 +42,16 @@ function StatusRing({ done, total = 3 }: { done: number; total?: number }) {
   );
 }
 
-export default function PhotoCheck({ variant = 'filled' }: { variant?: 'filled' | 'empty' }) {
+export default function PhotoCheck({
+  variant = 'filled',
+  picker: pickerStage,
+  recents,
+}: {
+  variant?: 'filled' | 'empty';
+  /** registry variants: open the "add photo" flow on this step for the first empty slot */
+  picker?: PickerStage;
+  recents?: string[];
+}) {
   const { data, update, go, back } = useFlow();
   const filled = variant === 'filled';
   const [photos, setPhotos] = useState<Record<SlotId, string | null>>(() =>
@@ -49,16 +59,14 @@ export default function PhotoCheck({ variant = 'filled' }: { variant?: 'filled' 
       ? { portrait: data.photoUrl ?? onbAssets.slotPortrait, right: onbAssets.slotRight, left: null }
       : { portrait: null, right: null, left: null },
   );
-  const inputs = useRef<Record<SlotId, HTMLInputElement | null>>({ portrait: null, right: null, left: null });
+  const [picker, setPicker] = useState<SlotId | null>(() => (pickerStage ? (variant === 'filled' ? 'left' : 'portrait') : null));
 
-  const onFile = (id: SlotId) => (e: ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = '';
-    if (!file) return;
-    const url = URL.createObjectURL(file);
+  const onPicked = (id: SlotId) => (url: string) => {
+    setPicker(null);
     setPhotos((p) => ({ ...p, [id]: url }));
     if (id === 'portrait') update({ photoUrl: url });
   };
+  const pickerSlot = SLOTS.find((s) => s.id === picker);
 
   const missing = SLOTS.filter((s) => !photos[s.id]);
   const done = 3 - missing.length;
@@ -67,6 +75,18 @@ export default function PhotoCheck({ variant = 'filled' }: { variant?: 'filled' 
   return (
     <Screen
       className="onb-check"
+      overlay={
+        pickerSlot && (
+          <PhotoPicker
+            title={pickerSlot.sheet}
+            subtitle={pickerSlot.hint}
+            initialStage={pickerStage}
+            recents={recents}
+            onPick={onPicked(pickerSlot.id)}
+            onClose={() => setPicker(null)}
+          />
+        )
+      }
       footer={
         <Button
           className={ready ? undefined : 'onb-btn--glass'}
@@ -98,7 +118,7 @@ export default function PhotoCheck({ variant = 'filled' }: { variant?: 'filled' 
                 <button
                   className={`onb-slot__frame ${src ? 'is-filled' : ''}`}
                   aria-label={`${src ? 'Replace' : 'Add'} ${s.noun} photo`}
-                  onClick={() => inputs.current[s.id]?.click()}
+                  onClick={() => setPicker(s.id)}
                 >
                   {src ? (
                     <>
@@ -115,16 +135,6 @@ export default function PhotoCheck({ variant = 'filled' }: { variant?: 'filled' 
                     </>
                   )}
                 </button>
-                <input
-                  ref={(el) => (inputs.current[s.id] = el)}
-                  className="onb-file"
-                  type="file"
-                  accept="image/*"
-                  capture={s.id === 'portrait' ? 'user' : undefined}
-                  onChange={onFile(s.id)}
-                  tabIndex={-1}
-                  aria-hidden
-                />
                 <span className={`onb-slot__label ${src ? 'is-done' : ''}`}>{s.label}</span>
               </div>
             );

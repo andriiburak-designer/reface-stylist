@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="84" height="84" viewBox="0 0 84 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-64" y="-64" width="212" height="212"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(32px);clip-path:url(#bgblur_0_0_19_clip_path);height:100%;width:100%"></div></foreignObject><g id="action left" data-figma-bg-blur-radius="64">
+<mask id="path-1-inside-1_0_19" fill="white">
+<path d="M0 42C0 18.804 18.804 0 42 0V0C65.196 0 84 18.804 84 42V42C84 65.196 65.196 84 42 84V84C18.804 84 0 65.196 0 42V42Z"/>
+</mask>
+<path d="M0 42C0 18.804 18.804 0 42 0V0C65.196 0 84 18.804 84 42V42C84 65.196 65.196 84 42 84V84C18.804 84 0 65.196 0 42V42Z" fill="white" fill-opacity="0.1"/>
+<path d="M0 42M84 42M84 42M0 42M42 0M84 42M42 84M0 42M42 84V83C19.3563 83 1 64.6437 1 42H0H-1C-1 65.7482 18.2518 85 42 85V84ZM84 42H83C83 64.6437 64.6437 83 42 83V84V85C65.7482 85 85 65.7482 85 42H84ZM42 0V1C64.6437 1 83 19.3563 83 42H84H85C85 18.2518 65.7482 -1 42 -1V0ZM42 0V-1C18.2518 -1 -1 18.2518 -1 42H0H1C1 19.3563 19.3563 1 42 1V0Z" fill="white" fill-opacity="0.1" mask="url(#path-1-inside-1_0_19)"/>
+<circle id="Ellipse 257" cx="42" cy="42" r="34" fill="#D9D9D9"/>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_19_clip_path" transform="translate(64 64)"><path d="M0 42C0 18.804 18.804 0 42 0V0C65.196 0 84 18.804 84 42V42C84 65.196 65.196 84 42 84V84C18.804 84 0 65.196 0 42V42Z"/>
+</clipPath></defs>
+</svg>

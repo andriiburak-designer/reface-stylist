@@ -1,0 +1,100 @@
+/* iOS system photo UI mocks — Figma 441:15547 (Section 9). Cover the whole device, chrome included. */
+.sys-photo { position: absolute; inset: 0; z-index: 60; font-family: var(--font-system); color: #fff; user-select: none; }
+body > .sys-photo { position: fixed; }
+.sys-photo button { font: inherit; color: inherit; cursor: pointer; }
+
+.sys-round {
+  flex: none; width: 44px; height: 44px; border-radius: 35px; border: 0; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.05);
+}
+.sys-round.is-ghost { opacity: 0; }
+
+/* ── native photo picker sheet ── */
+.sys-gallery__scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.4); animation: sys-fade 260ms ease-out both; }
+.sys-gallery__sheet {
+  position: absolute; left: 0; right: 0; top: 54px; bottom: 0; overflow: hidden;
+  display: flex; flex-direction: column; background: #1c1c1e; border-radius: 38px 38px 0 0;
+  box-shadow: 0 15px 37.5px rgba(0, 0, 0, 0.18);
+  animation: sys-sheet-up 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+.sys-gallery.is-leaving .sys-gallery__sheet { animation: sys-sheet-down 260ms cubic-bezier(0.4, 0, 1, 1) both; }
+.sys-gallery.is-leaving .sys-gallery__scrim { animation: sys-fade-out 260ms ease-in both; }
+.sys-gallery__head { flex: none; display: flex; align-items: center; justify-content: space-between; padding: 16px; }
+.sys-seg { display: inline-flex; align-items: center; height: 44px; padding: 4px; border-radius: 35px; background: rgba(255, 255, 255, 0.05); }
+.sys-seg__item { display: inline-flex; align-items: center; height: 100%; padding: 0 8px; font-weight: 510; font-size: 15px; line-height: 18px; letter-spacing: -0.23px; }
+.sys-seg__item.is-active { padding: 0 16px; border-radius: 100px; background: #121212; }
+.sys-gallery__grid {
+  flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 3.65px; align-content: start; padding-bottom: 126px;
+}
+.sys-gallery__grid::-webkit-scrollbar { display: none; }
+.sys-gallery__cell { position: relative; aspect-ratio: 1; padding: 0; border: 0; background: #2c2c2e; overflow: hidden; }
+.sys-gallery__cell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.sys-gallery__cell img.is-flipped { transform: scaleX(-1); }
+.sys-gallery__cell:active img { opacity: 0.7; }
+.sys-gallery__fade {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 126px; pointer-events: none; opacity: 0.9;
+  background: linear-gradient(180deg, rgba(28, 28, 30, 0) 0%, #1c1c1e 100%);
+}
+.sys-gallery__filter, .sys-gallery__search { position: absolute; bottom: 50px; background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+.sys-gallery__filter { left: 28px; }
+.sys-gallery__search { right: 28px; }
+
+/* ── camera permission alert (iOS 26 "liquid glass") ── */
+.sys-access { display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.5); animation: sys-fade 200ms ease-out both; }
+.sys-access__box {
+  width: 329px; display: flex; flex-direction: column; gap: 10px; padding: 18px 14px 14px; border-radius: 34px;
+  background: linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)), rgba(30, 30, 30, 0.72);
+  backdrop-filter: blur(40px) saturate(1.4); -webkit-backdrop-filter: blur(40px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 20px 40px rgba(0, 0, 0, 0.35);
+  animation: sys-pop 280ms cubic-bezier(0.2, 0.9, 0.3, 1.15) both;
+}
+.sys-access__icon { position: relative; width: 77px; height: 69px; margin-left: 8px; }
+.sys-access__app { position: absolute; left: 0; top: 0; width: 64px; height: 64px; border-radius: 17px; background: rgba(217, 217, 217, 0.2); display: flex; align-items: center; justify-content: center; }
+.sys-access__badge { position: absolute; left: 40px; top: 40px; width: 29px; height: 29px; border-radius: 7px; background: rgba(10, 131, 255, 0.8); display: flex; align-items: center; justify-content: center; }
+.sys-access__text { display: flex; flex-direction: column; gap: 10px; padding: 8px 8px 24px; }
+.sys-access__title, .sys-access__msg { margin: 0; font-size: 17px; line-height: 22px; letter-spacing: -0.43px; }
+.sys-access__title { font-weight: 590; }
+.sys-access__actions { display: flex; gap: 16px; }
+.sys-access__actions button {
+  flex: 1; height: 48px; border: 0; border-radius: 100px; background: rgba(120, 120, 128, 0.32);
+  font-weight: 510; font-size: 17px; line-height: 22px; letter-spacing: -0.43px;
+}
+.sys-access__actions button:active { background: rgba(120, 120, 128, 0.5); }
+
+/* ── front camera + confirmation ── */
+.sys-camera { background: #000; overflow: hidden; animation: sys-fade 240ms ease-out both; }
+.sys-camera__feed {
+  position: absolute; left: 0; right: 0; top: 160px; bottom: 210px; width: 100%; height: calc(100% - 370px);
+  object-fit: cover; transition: top 360ms cubic-bezier(0.32, 0.72, 0, 1), height 360ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.sys-camera__feed.is-mirrored { transform: scaleX(-1); }
+.sys-camera.is-full .sys-camera__feed { top: 0; height: 100%; }
+.sys-camera__head { position: absolute; left: 0; right: 0; top: 0; height: 116px; background: rgba(0, 0, 0, 0.2); backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px); }
+.sys-camera__status { position: absolute; left: 0; right: 0; top: 0; }
+.sys-camera__status.is-solid { background: #000; }
+.sys-camera__flash { position: absolute; left: 50%; bottom: 10px; width: 44px; height: 44px; margin-left: -22px; display: flex; align-items: center; justify-content: center; }
+.sys-cam-btn {
+  width: 44px; height: 44px; padding: 0; border-radius: 35px; display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+}
+.sys-camera__max { position: absolute; left: 50%; bottom: 226px; margin-left: -22px; }
+.sys-camera.is-full .sys-camera__max { bottom: 226px; }
+.sys-camera__controls { position: absolute; left: 0; right: 0; bottom: 82px; height: 84px; display: flex; align-items: center; justify-content: center; gap: 64px; }
+.sys-camera__shutter { position: relative; width: 84px; height: 84px; padding: 0; border: 0; background: none; border-radius: 50%; }
+.sys-camera__shutter img { display: block; transition: transform 120ms ease-out; }
+.sys-camera__shutter:active img { transform: scale(0.92); }
+.sys-camera__blink { position: absolute; inset: 0; background: #fff; pointer-events: none; animation: sys-blink 300ms ease-out both; }
+.sys-camera__confirm { position: absolute; left: 24px; right: 24px; bottom: 42px; display: flex; gap: 8px; animation: sys-fade 240ms ease-out both; }
+.sys-camera__retake, .sys-camera__use { flex: 1; height: 56px; border: 0; border-radius: 100px; font-size: 17px; }
+.sys-camera__retake { background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.9) !important; font-weight: 510; }
+.sys-camera__use { background: #fff; color: #1a1a1a !important; font-weight: 590; }
+.sys-camera__retake:active, .sys-camera__use:active { transform: scale(0.97); }
+.sys-home { position: absolute; left: 50%; bottom: 8px; width: 140px; height: 5px; margin-left: -70px; border-radius: 3px; background: #fff; pointer-events: none; }
+
+@keyframes sys-fade { from { opacity: 0; } }
+@keyframes sys-fade-out { to { opacity: 0; } }
+@keyframes sys-sheet-up { from { transform: translateY(100%); } }
+@keyframes sys-sheet-down { to { transform: translateY(100%); } }
+@keyframes sys-pop { from { opacity: 0; transform: scale(1.12); } }
+@keyframes sys-blink { 0% { opacity: 0; } 30% { opacity: 0.9; } 100% { opacity: 0; } }

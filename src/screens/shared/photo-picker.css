@@ -1,0 +1,39 @@
+/* "Add photo" bottom sheet — Figma 441:15374 / 441:15415 */
+.pp { position: absolute; inset: 0; z-index: 40; }
+.pp__scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.55); animation: pp-fade 240ms ease-out both; }
+.pp__sheet {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; overflow: hidden;
+  display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 0 24px 37px;
+  background: #1a1b1f; border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 36px;
+  animation: pp-up 420ms cubic-bezier(0.32, 0.72, 0, 1) both;
+  transition: transform 240ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+.pp.is-leaving .pp__scrim { animation: pp-fade-out 240ms ease-in both; }
+.pp.is-leaving .pp__sheet { animation: pp-down 240ms cubic-bezier(0.4, 0, 1, 1) both; }
+.pp__grab { align-self: stretch; display: flex; justify-content: center; padding: 12px 0 0; margin-bottom: -12px; cursor: grab; touch-action: none; }
+.pp__grabber { width: 36px; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.3); }
+.pp__text { align-self: stretch; display: flex; flex-direction: column; gap: 4px; text-align: center; }
+.pp__title { margin: 0; font: 700 23px/28px var(--font-sans); color: #fff; }
+.pp__sub { margin: 0; font: 400 15px/20px var(--font-sans); color: rgba(255, 255, 255, 0.6); text-wrap: pretty; }
+
+.pp__row { align-self: stretch; display: flex; gap: 8px; }
+.pp__row.has-recent {
+  margin: 0 -24px; padding: 0 24px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; scroll-padding: 0 24px;
+}
+.pp__row.has-recent::-webkit-scrollbar { display: none; }
+.pp__tile {
+  flex: 1; height: 112px; padding: 24px 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.05); background: rgba(255, 255, 255, 0.1);
+  color: #fff; font: 500 13px/normal var(--font-sans); cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-standard), background var(--duration-fast) var(--ease-standard);
+}
+.pp__row.has-recent .pp__tile, .pp__recent { flex: none; width: 84px; scroll-snap-align: start; }
+.pp__tile:active, .pp__recent:active { transform: scale(0.96); }
+.pp__tile:hover { background: rgba(255, 255, 255, 0.14); }
+.pp__recent { position: relative; height: 112px; padding: 0; border: 0; border-radius: 12px; overflow: hidden; background: #2a2a2a; cursor: pointer; transition: transform var(--duration-fast) var(--ease-standard); }
+.pp__recent img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+
+@keyframes pp-fade { from { opacity: 0; } }
+@keyframes pp-fade-out { to { opacity: 0; } }
+@keyframes pp-up { from { transform: translateY(110%); } }
+@keyframes pp-down { to { transform: translateY(110%); } }

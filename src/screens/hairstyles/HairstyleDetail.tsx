@@ -23,6 +23,7 @@ import {
 import { useFlow } from '../../prototype/FlowContext';
 import { angles, defaultCopy, getHairstyle, type Angle, type HairstyleSection } from './data';
 import { PhotoStage, type PhotoStatus } from './PhotoStage';
+import { PhotoPicker, type PickerStage } from '../shared/PhotoPicker';
 import './hairstyle-detail.css';
 
 type Rating = 'like' | 'dislike';
@@ -36,9 +37,12 @@ export interface HairstyleDetailProps {
   state?: 'missing' | 'generating';
   rating?: Rating;
   sheetOpen?: boolean;
+  /** registry variants: open the "add photo" flow for the missing angle on this step */
+  picker?: PickerStage;
+  recents?: string[];
 }
 
-export default function HairstyleDetail({ styleId, angle = 'front', hero, state, rating: initialRating, sheetOpen }: HairstyleDetailProps) {
+export default function HairstyleDetail({ styleId, angle = 'front', hero, state, rating: initialRating, sheetOpen, picker: pickerStage, recents }: HairstyleDetailProps) {
   const { data, update, back, go } = useFlow();
   const style = getHairstyle(styleId);
   const poll = { ...defaultCopy.poll, ...style.poll };
@@ -67,6 +71,8 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
   const [note, setNote] = useState('');
   // "Save for your hairdresser" → PDF download starts → confirmation toast (counter re-triggers it)
   const [saved, setSaved] = useState(0);
+  // "Upload <angle>" → photo picker → generating
+  const [picker, setPicker] = useState(!!pickerStage);
   // score ring fills once per visit of this screen, not again on every angle tab
   const [ringKey] = useState(() => `${style.id}-${Math.random().toString(36).slice(2)}`);
 
@@ -106,6 +112,19 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
       }
       overlay={
         <>
+        {picker && (
+          <PhotoPicker
+            title={copy.title}
+            subtitle={`Use a clear photo of your ${copy.title.replace(/^Add your /, '')} with good light.`}
+            initialStage={pickerStage}
+            recents={recents}
+            onPick={() => {
+              setPicker(false);
+              setAngleStatus(tab, 'generating');
+            }}
+            onClose={() => setPicker(false)}
+          />
+        )}
         <Toast
           open={saved > 0}
           id={saved}
@@ -147,7 +166,7 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
           accent={style.accent}
           titleSize={style.nameSize}
           copy={copy}
-          onUpload={() => setAngleStatus(tab, 'generating')}
+          onUpload={() => setPicker(true)}
           onGenerated={() => setAngleStatus(tab, style.photos[tab] ? 'ready' : 'missing')}
         />
 

@@ -41,6 +41,9 @@ const LookBook = lazy(() => import('../screens/wrap/LookBook'));
 const NewLooks = lazy(() => import('../screens/wrap/NewLooks'));
 const Profile = lazy(() => import('../screens/wrap/Profile'));
 
+/** recent row of the "Add photo" sheet (Figma 441:15372); same files as PhotoPicker's DEMO_RECENTS */
+const DEMO_RECENTS = ['g3', 'g2', 'g5', 'g4'].map((n) => `${import.meta.env.BASE_URL}assets/figma/picker/${n}.jpg`);
+
 const G = {
   onboarding: '1 · Onboarding',
   analyzing: '2 · Analyzing',
@@ -62,6 +65,12 @@ export const screens: ScreenEntry[] = [
   { id: 'photo', title: 'AI avatar — looks like you?', group: G.onboarding, figma: '395:12848', component: PhotoUpload },
   { id: 'photo-check', title: 'Photo check', group: G.onboarding, figma: '395:13685', component: PhotoCheck, props: { variant: 'filled' }, variant: true },
   { id: 'photo-check-empty', title: 'Photo check · empty', group: G.onboarding, figma: '395:13808', component: PhotoCheck, props: { variant: 'empty' }, variant: true },
+  { id: 'photo-picker', title: 'Add photo · sheet (first time)', group: G.onboarding, figma: '441:15547', component: PhotoCheck, props: { variant: 'empty', picker: 'sheet' }, variant: true },
+  { id: 'photo-picker-recents', title: 'Add photo · sheet with recents', group: G.onboarding, figma: '441:15547', component: PhotoCheck, props: { variant: 'empty', picker: 'sheet', recents: DEMO_RECENTS }, variant: true },
+  { id: 'photo-picker-gallery', title: 'Add photo · iOS gallery', group: G.onboarding, figma: '441:15547', component: PhotoCheck, props: { variant: 'empty', picker: 'gallery' }, variant: true },
+  { id: 'photo-picker-camera-access', title: 'Add photo · camera access', group: G.onboarding, figma: '441:15547', component: PhotoCheck, props: { variant: 'empty', picker: 'camera-access' }, variant: true },
+  { id: 'photo-picker-camera', title: 'Add photo · camera', group: G.onboarding, figma: '441:15547', component: PhotoCheck, props: { variant: 'empty', picker: 'camera' }, variant: true },
+  { id: 'photo-picker-confirm', title: 'Add photo · use photo?', group: G.onboarding, figma: '441:15547', component: PhotoCheck, props: { variant: 'empty', picker: 'camera-confirm' }, variant: true },
   { id: 'ai-profile-empty', title: 'AI profile · empty', group: G.onboarding, figma: '395:13153', component: AiProfile, variant: true },
 
   // ── Analyzing
@@ -87,6 +96,7 @@ export const screens: ScreenEntry[] = [
   { id: 'best-side', title: 'Lob · Side', group: G.best, figma: '361:5793', component: HairstyleDetail, props: { styleId: 'lob', angle: 'side' }, variant: true },
   { id: 'best-back', title: 'Lob · Back', group: G.best, figma: '361:5856', component: HairstyleDetail, props: { styleId: 'lob', angle: 'back' }, variant: true },
   { id: 'best-side-missing', title: 'Lob · Side · photo missing', group: G.best, figma: '400:6001', component: HairstyleDetail, props: { styleId: 'lob', angle: 'side', state: 'missing' }, variant: true },
+  { id: 'best-side-picker', title: 'Lob · Side · add photo sheet', group: G.best, figma: '441:15547', component: HairstyleDetail, props: { styleId: 'lob', angle: 'side', state: 'missing', picker: 'sheet' }, variant: true },
   { id: 'best-side-generating', title: 'Lob · Side · generating', group: G.best, figma: '400:6107', component: HairstyleDetail, props: { styleId: 'lob', angle: 'side', state: 'generating' }, variant: true },
   { id: 'best-liked', title: 'Poll · liked', group: G.best, figma: '373:5809', component: HairstyleDetail, props: { styleId: 'lob', angle: 'front', hero: true, rating: 'like' }, variant: true },
   { id: 'best-disliked', title: 'Poll · disliked → reason sheet', group: G.best, figma: '373:5893', component: HairstyleDetail, props: { styleId: 'lob', angle: 'front', hero: true, rating: 'dislike', sheetOpen: true }, variant: true },

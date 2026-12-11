@@ -10,9 +10,13 @@ export interface FlowData {
   photoUrl: string | null;
   /** hairstyle id -> rating */
   ratings: Record<string, 'like' | 'dislike' | undefined>;
+  /** photos the user already picked in the app, newest first — fills the "recent" row of the photo sheet */
+  recentPhotos: string[];
+  /** the system camera permission was granted (asked once) */
+  cameraAllowed: boolean;
 }
 
-const defaultData: FlowData = { name: '', city: 'Kyiv, Ukraine', photoUrl: null, ratings: {} };
+const defaultData: FlowData = { name: '', city: 'Kyiv, Ukraine', photoUrl: null, ratings: {}, recentPhotos: [], cameraAllowed: false };
 
 interface FlowApi {
   data: FlowData;
