@@ -1,8 +1,9 @@
-import { useState } from 'react';
-import { Screen, NavBar, Button } from '../../design-system/components';
+import { useEffect, useRef, useState } from 'react';
+import { Screen, NavBar, Button, Toast } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
 import { onbAssets } from './assets';
-import { PhotoPicker, type PickerStage } from '../shared/PhotoPicker';
+import { PhotoChecking, PhotoPicker, RejectBadge, type PickerStage } from '../shared/PhotoPicker';
+import { checkPhoto } from '../../prototype/device/SystemPhotoUI';
 import { Check, EditSlash, Plus, ProfileHead, SmileFace, TipGlasses, TipHair, TipSun, TipUser } from './icons';
 import './onboarding.css';
 
@@ -61,10 +62,47 @@ export default function PhotoCheck({
   );
   const [picker, setPicker] = useState<SlotId | null>(() => (pickerStage ? (variant === 'filled' ? 'left' : 'portrait') : null));
 
+  // after a pick: blocking check → the photo lands in its slot, moves to the slot it actually
+  // fits (e.g. a portrait dropped on "Right profile" while Portrait is still empty), or goes to
+  // "Not used" with the reason
+  const [checking, setChecking] = useState<string | null>(null);
+  const [notUsed, setNotUsed] = useState<{ src: string; label: string; key: number }[]>([]);
+  const [toast, setToast] = useState<{ id: number; title: string; caption?: string; icon: 'check' | 'info' } | null>(null);
+  const [fresh, setFresh] = useState<string | null>(null);
+  const rejectedRef = useRef<HTMLDivElement>(null);
+  const timer = useRef<number>();
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
   const onPicked = (id: SlotId) => (url: string) => {
     setPicker(null);
-    setPhotos((p) => ({ ...p, [id]: url }));
-    if (id === 'portrait') update({ photoUrl: url });
+    setChecking(url);
+    timer.current = window.setTimeout(() => {
+      setChecking(null);
+      const v = checkPhoto(url);
+      const asked = SLOTS.find((s) => s.id === id)!;
+      const place = (slot: SlotId) => {
+        setPhotos((p) => ({ ...p, [slot]: url }));
+        if (slot === 'portrait') update({ photoUrl: url });
+        setFresh(`${slot}:${url}`);
+      };
+      const reject = (label: string) => {
+        setNotUsed((n) => [{ src: url, label, key: Date.now() }, ...n]);
+        setToast({ id: Date.now(), icon: 'info', title: `Photo not used: ${label.toLowerCase()}`, caption: asked.hint });
+        window.setTimeout(() => {
+          const scroller = rejectedRef.current?.closest('.ds-screen__scroll');
+          scroller?.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
+        }, 80);
+      };
+      if (!v.ok) return reject(v.reason);
+      if (v.kind === id) return place(id);
+      const fits = SLOTS.find((s) => s.id === v.kind)!;
+      if (!photos[fits.id]) {
+        place(fits.id);
+        setToast({ id: Date.now(), icon: 'check', title: `Added to ${fits.label}`, caption: `This looks like your ${fits.noun}, not your ${asked.noun}.` });
+        return;
+      }
+      reject(`Not a ${asked.noun}`);
+    }, 1800);
   };
   const pickerSlot = SLOTS.find((s) => s.id === picker);
 
@@ -76,7 +114,18 @@ export default function PhotoCheck({
     <Screen
       className="onb-check"
       overlay={
-        pickerSlot && (
+        <>
+        {checking && <PhotoChecking src={checking} />}
+        <Toast
+          open={!!toast}
+          id={toast?.id}
+          icon={toast?.icon}
+          title={toast?.title ?? ''}
+          caption={toast?.caption}
+          duration={3600}
+          onClose={() => setToast(null)}
+        />
+        {pickerSlot && (
           <PhotoPicker
             title={pickerSlot.sheet}
             subtitle={pickerSlot.hint}
@@ -85,7 +134,8 @@ export default function PhotoCheck({
             onPick={onPicked(pickerSlot.id)}
             onClose={() => setPicker(null)}
           />
-        )
+        )}
+        </>
       }
       footer={
         <Button
@@ -122,7 +172,7 @@ export default function PhotoCheck({
                 >
                   {src ? (
                     <>
-                      <img src={src} alt="" />
+                      <img src={src} alt="" key={src} className={fresh === `${s.id}:${src}` ? 'is-fresh' : undefined} />
                       <span className="onb-slot__ok"><Check size={14} strokeWidth={2.6} /></span>
                       <span className="onb-slot__action"><EditSlash size={16} /></span>
                     </>
@@ -151,16 +201,24 @@ export default function PhotoCheck({
           ))}
         </div>
 
-        {filled && (
-          <div className="onb-rejected">
+        {(filled || notUsed.length > 0) && (
+          <div className="onb-rejected" ref={rejectedRef}>
             <p className="onb-tips__title">Not used</p>
-            <div className="onb-rejected__row">
-              {onbAssets.rejected.map((r) => (
-                <div className="onb-rejected__item" key={r.label}>
+            <div className={`onb-rejected__row ${notUsed.length + (filled ? onbAssets.rejected.length : 0) > 4 ? 'is-scroll' : ''}`}>
+              {notUsed.map((r) => (
+                <div className="onb-rejected__item is-new" key={r.key}>
                   <img src={r.src} alt="" />
+                  <RejectBadge />
                   <span>{r.label}</span>
                 </div>
               ))}
+              {filled &&
+                onbAssets.rejected.map((r) => (
+                  <div className="onb-rejected__item" key={r.label}>
+                    <img src={r.src} alt="" />
+                    <span>{r.label}</span>
+                  </div>
+                ))}
             </div>
           </div>
         )}

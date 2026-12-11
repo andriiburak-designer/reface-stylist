@@ -23,7 +23,8 @@ import {
 import { useFlow } from '../../prototype/FlowContext';
 import { angles, defaultCopy, getHairstyle, type Angle, type HairstyleSection } from './data';
 import { PhotoStage, type PhotoStatus } from './PhotoStage';
-import { PhotoPicker, type PickerStage } from '../shared/PhotoPicker';
+import { PhotoChecking, PhotoPicker, type PickerStage } from '../shared/PhotoPicker';
+import { checkPhoto } from '../../prototype/device/SystemPhotoUI';
 import './hairstyle-detail.css';
 
 type Rating = 'like' | 'dislike';
@@ -73,6 +74,8 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
   const [saved, setSaved] = useState(0);
   // "Upload <angle>" → photo picker → generating
   const [picker, setPicker] = useState(!!pickerStage);
+  const [checking, setChecking] = useState<string | null>(null);
+  const [rejected, setRejected] = useState<{ id: number; reason: string } | null>(null);
   // score ring fills once per visit of this screen, not again on every angle tab
   const [ringKey] = useState(() => `${style.id}-${Math.random().toString(36).slice(2)}`);
 
@@ -118,13 +121,30 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
             subtitle={`Use a clear photo of your ${copy.title.replace(/^Add your /, '')} with good light.`}
             initialStage={pickerStage}
             recents={recents}
-            onPick={() => {
+            onPick={(src) => {
               setPicker(false);
-              setAngleStatus(tab, 'generating');
+              setChecking(src);
+              const forTab = tab;
+              window.setTimeout(() => {
+                setChecking(null);
+                const v = checkPhoto(src);
+                if (v.ok) setAngleStatus(forTab, 'generating');
+                else setRejected({ id: Date.now(), reason: v.reason });
+              }, 1800);
             }}
             onClose={() => setPicker(false)}
           />
         )}
+        {checking && <PhotoChecking src={checking} />}
+        <Toast
+          open={!!rejected}
+          id={rejected?.id}
+          icon="info"
+          title={`Photo not used: ${rejected?.reason.toLowerCase() ?? ''}`}
+          caption="Try another photo: just you, face clearly visible, good light."
+          duration={3600}
+          onClose={() => setRejected(null)}
+        />
         <Toast
           open={saved > 0}
           id={saved}

@@ -8,7 +8,7 @@ const P = `${import.meta.env.BASE_URL}assets/figma/picker/`;
 export type PickerStage = 'sheet' | 'gallery' | 'camera-access' | 'camera' | 'camera-confirm';
 
 /** Recent row shown in the Figma "if used" frame (441:15372) — for the registry variant. */
-export const DEMO_RECENTS = [GALLERY[2].src, GALLERY[1].src, GALLERY[4].src, GALLERY[3].src];
+export const DEMO_RECENTS = [GALLERY[4].src, GALLERY[3].src, GALLERY[6].src, GALLERY[5].src];
 
 /**
  * "Add photo" flow (Figma 441:15547): the app's own bottom sheet with Camera / Gallery tiles
@@ -51,36 +51,66 @@ export function PhotoPicker({
   };
   const openCamera = () => setStage(data.cameraAllowed ? 'camera' : 'camera-access');
 
-  // swipe the sheet down to close
-  const drag = useRef<{ y: number; dy: number } | null>(null);
+  // swipe the sheet down to close: drag anywhere on it (a sideways drag still scrolls the recent row)
+  const drag = useRef<{ x: number; y: number; t: number; dy: number; axis?: 'y' | 'x'; id: number } | null>(null);
+  const moved = useRef(false);
   const [dy, setDy] = useState(0);
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
-    drag.current = { y: e.clientY, dy: 0 };
-    e.currentTarget.setPointerCapture(e.pointerId);
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag.current = { x: e.clientX, y: e.clientY, t: e.timeStamp, dy: 0, id: e.pointerId };
+    moved.current = false;
   };
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
-    if (!drag.current) return;
-    drag.current.dy = Math.max(0, e.clientY - drag.current.y);
-    setDy(drag.current.dy);
+    const d = drag.current;
+    if (!d || d.id !== e.pointerId) return;
+    const mx = e.clientX - d.x;
+    const my = e.clientY - d.y;
+    if (!d.axis) {
+      if (Math.hypot(mx, my) < 6) return;
+      d.axis = Math.abs(my) > Math.abs(mx) && my > 0 ? 'y' : 'x';
+      if (d.axis === 'y') e.currentTarget.setPointerCapture(e.pointerId);
+    }
+    if (d.axis !== 'y') return;
+    moved.current = true;
+    // rubber-band a little when pulled up
+    d.dy = my >= 0 ? my : -Math.sqrt(-my) * 2;
+    setDy(d.dy);
   };
-  const onUp = () => {
-    const d = drag.current?.dy ?? 0;
+  const onUp = (e: PointerEvent<HTMLDivElement>) => {
+    const d = drag.current;
     drag.current = null;
+    if (!d || d.axis !== 'y') return;
+    const speed = d.dy / Math.max(1, e.timeStamp - d.t); // px/ms, whole gesture
     setDy(0);
-    if (d > 80) dismiss(onClose);
+    if (d.dy > 110 || (d.dy > 40 && speed > 0.5)) dismiss(onClose);
   };
+  const sheetStyle = dy ? { transform: `translateY(${dy}px)`, transition: 'none' } : undefined;
+  const scrimStyle = dy > 0 ? { opacity: Math.max(0.2, 1 - dy / 360), transition: 'none' } : undefined;
 
   return (
     <>
       <div className={`pp ${leaving ? 'is-leaving' : ''}`}>
-        <div className="pp__scrim" onClick={() => dismiss(onClose)} />
+        <div className="pp__scrim" style={scrimStyle} onClick={() => dismiss(onClose)} />
         <div
           className="pp__sheet"
           role="dialog"
           aria-label={title}
-          style={dy ? { transform: `translateY(${dy}px)`, transition: 'none' } : undefined}
+          style={sheetStyle}
+          onPointerDown={onDown}
+          onPointerMove={onMove}
+          onPointerUp={onUp}
+          onPointerCancel={onUp}
+          onClickCapture={(e) => {
+            // a drag that ends over a tile is not a tap
+            if (moved.current) {
+              e.stopPropagation();
+              e.preventDefault();
+              moved.current = false;
+            }
+          }}
+          onDragStart={(e) => e.preventDefault()}
         >
-          <div className="pp__grab" onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+          <div className="pp__grab">
             <span className="pp__grabber" />
           </div>
           <div className="pp__text">
@@ -119,5 +149,34 @@ export function PhotoPicker({
         <IosCamera initial={stage === 'camera-confirm' ? 'confirm' : 'live'} onUse={pick} onClose={() => setStage('sheet')} />
       )}
     </>
+  );
+}
+
+/**
+ * Blocking "checking your photo" state shown right after a photo is picked: the screen dims,
+ * the photo sits in the middle under a scan line, and nothing else can be tapped until
+ * the (mocked) check answers.
+ */
+export function PhotoChecking({ src, label = 'Checking your photo…' }: { src: string; label?: string }) {
+  return (
+    <div className="pp-check" role="status" aria-live="polite" aria-label={label}>
+      <div className="pp-check__photo">
+        <img src={src} alt="" />
+        <span className="pp-check__scan" aria-hidden />
+      </div>
+      <div className="pp-check__label">
+        <span className="pp-check__spinner" aria-hidden />
+        {label}
+      </div>
+    </div>
+  );
+}
+
+/** Small badge used on a photo that the check turned down. */
+export function RejectBadge() {
+  return (
+    <span className="pp-reject-badge" aria-hidden>
+      !
+    </span>
   );
 }

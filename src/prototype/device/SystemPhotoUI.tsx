@@ -12,18 +12,48 @@ import './system-photo.css';
 
 const P = `${import.meta.env.BASE_URL}assets/figma/picker/`;
 
-/** The demo camera roll — same photos and order as the Figma gallery frame (441:15465). */
-export const GALLERY: { src: string; flip?: boolean; pos?: string }[] = [
-  { src: `${P}g1.jpg` }, { src: `${P}g2.jpg` }, { src: `${P}g3.jpg` },
-  { src: `${P}g4.jpg` }, { src: `${P}g5.jpg`, flip: true }, { src: `${P}g6.jpg`, pos: '50% 26%' },
-  { src: `${P}g7.jpg` }, { src: `${P}g8.jpg` }, { src: `${P}g9.jpg` },
-  { src: `${P}g10.jpg` }, { src: `${P}g11.jpg` }, { src: `${P}g12.jpg` },
-  { src: `${P}g13.jpg` }, { src: `${P}g14.jpg` }, { src: `${P}g15.jpg` },
-  { src: `${P}g16.jpg` }, { src: `${P}g17.jpg` }, { src: `${P}g18.jpg`, flip: true },
+export type PhotoKind = 'portrait' | 'right' | 'left';
+/** What the (mocked) photo check finds in a photo: a usable angle, or why it can't be used. */
+export type PhotoVerdict = { ok: true; kind: PhotoKind } | { ok: false; reason: string };
+
+type GalleryPhoto = { src: string; flip?: boolean; pos?: string; verdict: PhotoVerdict };
+const face = (kind: PhotoKind): PhotoVerdict => ({ ok: true, kind });
+const bad = (reason: string): PhotoVerdict => ({ ok: false, reason });
+
+/**
+ * The demo camera roll — the photos of the Figma gallery frame (441:15465), plus the user's
+ * own right and left profile so every slot can be filled. `verdict` drives the mocked check.
+ */
+export const GALLERY: GalleryPhoto[] = [
+  { src: `${P}g1.jpg`, verdict: bad('No face found') },
+  { src: `${P}profile-right.jpg`, verdict: face('right') },
+  { src: `${P}profile-left.jpg`, verdict: face('left') },
+  { src: `${P}g2.jpg`, verdict: face('portrait') },
+  { src: `${P}g3.jpg`, verdict: face('portrait') },
+  { src: `${P}g4.jpg`, verdict: face('portrait') },
+  { src: `${P}g5.jpg`, flip: true, verdict: face('portrait') },
+  { src: `${P}g6.jpg`, pos: '50% 26%', verdict: bad('Hat on') },
+  { src: `${P}g7.jpg`, verdict: bad('No face found') },
+  { src: `${P}g8.jpg`, verdict: bad('No face found') },
+  { src: `${P}g9.jpg`, verdict: bad('2+ people') },
+  { src: `${P}g10.jpg`, verdict: bad('No face found') },
+  { src: `${P}g11.jpg`, verdict: bad('No face found') },
+  { src: `${P}g12.jpg`, verdict: bad('No face found') },
+  { src: `${P}g13.jpg`, verdict: bad('Too dark') },
+  { src: `${P}g14.jpg`, verdict: bad('Too dark') },
+  { src: `${P}g15.jpg`, verdict: bad('No face found') },
+  { src: `${P}g16.jpg`, verdict: bad('No face found') },
+  { src: `${P}g17.jpg`, verdict: face('portrait') },
+  { src: `${P}g18.jpg`, flip: true, verdict: bad('Face hidden') },
 ];
 
 /** What the front camera "sees" — the user's own face. */
 export const CAMERA_FEED = `${import.meta.env.BASE_URL}assets/figma/ana-portrait-hd.jpg`;
+
+/** Mocked photo check: what the uploaded photo shows (camera shots are front-facing portraits). */
+export function checkPhoto(src: string): PhotoVerdict {
+  return GALLERY.find((g) => g.src === src)?.verdict ?? face('portrait');
+}
 
 function DeviceLayer({ children, className }: { children: ReactNode; className: string }) {
   const host = document.getElementById('device-overlay') ?? document.body;
