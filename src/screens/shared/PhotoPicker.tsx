@@ -38,7 +38,8 @@ export function PhotoPicker({
   const { data, update } = useFlow();
   const [stage, setStage] = useState<PickerStage>(initialStage);
   const [leaving, setLeaving] = useState(false);
-  const recent = (recents ?? data.recentPhotos).slice(0, 8);
+  // photos picked in the app first, then the ones uploaded on the web funnel
+  const recent = (recents ?? [...new Set([...data.recentPhotos, ...data.funnelPhotos])]).slice(0, 8);
 
   const dismiss = (then: () => void) => {
     setLeaving(true);

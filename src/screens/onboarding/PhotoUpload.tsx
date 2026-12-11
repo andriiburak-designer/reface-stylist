@@ -6,7 +6,8 @@ import './onboarding.css';
 /**
  * Figma 395:12848 — "This is your AI Avatar / Does it look like you?".
  * Shows the uploaded photo (data.photoUrl) or the sample avatar.
- * Yes → continue the flow with it; No → photo check (real file inputs live there).
+ * Yes → continue the flow with it; No → photo check, opened with the photos uploaded on the web
+ * funnel already sorted into the slots (or "Not used").
  */
 export default function PhotoUpload(_props: Record<string, unknown>) {
   const { data, next, go } = useFlow();
@@ -17,7 +18,7 @@ export default function PhotoUpload(_props: Record<string, unknown>) {
       footer={
         <div className="onb-cta-stack">
           <Button icon="check" onClick={() => next()}>Yes, looks like me</Button>
-          <Button variant="secondary" icon="close" onClick={() => go('photo-check-empty')}>
+          <Button variant="secondary" icon="close" onClick={() => go('photo-check-uploaded')}>
             No, try other photos
           </Button>
         </div>

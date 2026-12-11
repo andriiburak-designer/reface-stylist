@@ -2,13 +2,11 @@ import { useEffect, useState } from 'react';
 import { Screen } from '../../design-system/components';
 import { useFlow } from '../../prototype/FlowContext';
 import { IosGallery } from '../../prototype/device/SystemPhotoUI';
-import { FunnelHeader, FunnelProgress, asset } from './parts';
+import { FUNNEL_DEMO_PHOTOS, FunnelHeader, FunnelProgress, asset } from './parts';
 import './funnel.css';
 
 const MAX = 6;
 const MIN = 3;
-/** the three photos of the filled Figma frame (104:10882) */
-const DEMO = ['u1.jpg', 'u2.jpg', 'u3.jpg'].map(asset);
 /** empty slots: the first one is the strongest, the rest fade out (Figma "photo" a/b/c) */
 const EMPTY = ['photo-slot-a.svg', 'photo-slot-b.svg', 'photo-slot-b.svg', 'photo-slot-c.svg', 'photo-slot-b.svg', 'photo-slot-b.svg'];
 
@@ -20,7 +18,7 @@ export default function FunnelUpload({ variant = 'empty' }: { variant?: 'empty' 
 
   // the "filled" frame opens with the Figma photos when nothing was picked yet
   useEffect(() => {
-    if (variant === 'filled' && photos.length === 0) update({ funnelPhotos: DEMO });
+    if (variant === 'filled' && photos.length === 0) update({ funnelPhotos: FUNNEL_DEMO_PHOTOS });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [variant]);
 

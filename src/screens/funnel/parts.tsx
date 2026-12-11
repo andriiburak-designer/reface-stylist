@@ -5,6 +5,9 @@ export const F = `${import.meta.env.BASE_URL}assets/figma/funnel/`;
 
 export const asset = (name: string) => `${F}${name}`;
 
+/** the three photos of the filled upload frame (104:10882) — also in the demo camera roll */
+export const FUNNEL_DEMO_PHOTOS = ['u1.jpg', 'u2.jpg', 'u3.jpg'].map(asset);
+
 /** Header: back chevron, Reface logo, optional right action (Figma "Navigation Bar"). */
 export function FunnelHeader({ onBack, right }: { onBack?: () => void; right?: ReactNode }) {
   return (

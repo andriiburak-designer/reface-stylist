@@ -77,6 +77,7 @@ export const screens: ScreenEntry[] = [
   { id: 'interstitial-cover', title: 'Interstitial · cover', group: G.onboarding, figma: '395:13217', component: Interstitial, props: { variant: 'onboarding-cover' } },
   { id: 'location', title: 'Location — confirm city', group: G.onboarding, figma: '395:13098', component: Location },
   { id: 'photo', title: 'AI avatar — looks like you?', group: G.onboarding, figma: '395:12848', component: PhotoUpload },
+  { id: 'photo-check-uploaded', title: 'Photo check · funnel photos sorted', group: G.onboarding, figma: '395:13685', component: PhotoCheck, props: { variant: 'uploaded' }, variant: true },
   { id: 'photo-check', title: 'Photo check', group: G.onboarding, figma: '395:13685', component: PhotoCheck, props: { variant: 'filled' }, variant: true },
   { id: 'photo-check-empty', title: 'Photo check · empty', group: G.onboarding, figma: '395:13808', component: PhotoCheck, props: { variant: 'empty' }, variant: true },
   { id: 'photo-picker', title: 'Add photo · sheet (first time)', group: G.onboarding, figma: '441:15547', component: PhotoCheck, props: { variant: 'empty', picker: 'sheet' }, variant: true },

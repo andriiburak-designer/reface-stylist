@@ -11,6 +11,7 @@ import './system-photo.css';
  */
 
 const P = `${import.meta.env.BASE_URL}assets/figma/picker/`;
+const FN = `${import.meta.env.BASE_URL}assets/figma/funnel/`;
 
 export type PhotoKind = 'portrait' | 'right' | 'left';
 /** What the (mocked) photo check finds in a photo: a usable angle, or why it can't be used. */
@@ -29,9 +30,13 @@ const bad = (reason: string): PhotoVerdict => ({ ok: false, reason, hint: HINTS[
 
 /**
  * The demo camera roll — the photos of the Figma gallery frame (441:15465), plus the user's
- * own right and left profile so every slot can be filled. `verdict` drives the mocked check.
+ * own selfies (picked on the web funnel) and right and left profile so every slot can be filled. `verdict` drives the mocked check.
  */
 export const GALLERY: GalleryPhoto[] = [
+  // the user's own selfies — the three picked on the web funnel (Figma 104:10882)
+  { src: `${FN}u1.jpg`, verdict: face('portrait') },
+  { src: `${FN}u2.jpg`, verdict: face('portrait') },
+  { src: `${FN}u3.jpg`, verdict: face('left') },
   { src: `${P}g1.jpg`, verdict: bad('No face found') },
   { src: `${P}profile-right.jpg`, verdict: face('right') },
   { src: `${P}profile-left.jpg`, verdict: face('left') },

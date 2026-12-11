@@ -4,6 +4,7 @@ import { useFlow } from '../../prototype/FlowContext';
 import { onbAssets } from './assets';
 import { PhotoChecking, PhotoPicker, RejectBadge, type PickerStage } from '../shared/PhotoPicker';
 import { checkPhoto } from '../../prototype/device/SystemPhotoUI';
+import { FUNNEL_DEMO_PHOTOS } from '../funnel/parts';
 import { EditSlash, Plus, ProfileHead, SmileFace, TipGlasses, TipHair, TipSun, TipUser } from './icons';
 import './onboarding.css';
 
@@ -29,6 +30,24 @@ function subtitle(missing: typeof SLOTS) {
   return `${n} more photo${n > 1 ? 's' : ''} to go: add your ${list}.`;
 }
 
+type Rejected = { src: string; label: string; key: string | number; isNew?: boolean };
+
+/**
+ * Sorts the photos uploaded on the web funnel the same way a pick is checked: each usable one
+ * goes to the slot of its angle (first come, first served), the rest go to "Not used".
+ */
+function sortUploaded(srcs: string[]) {
+  const slots: Record<SlotId, string | null> = { portrait: null, right: null, left: null };
+  const rejected: Rejected[] = [];
+  srcs.forEach((src) => {
+    const v = checkPhoto(src);
+    if (!v.ok) rejected.push({ src, label: v.reason, key: src });
+    else if (!slots[v.kind]) slots[v.kind] = src;
+    else rejected.push({ src, label: v.kind === 'portrait' ? 'Extra portrait' : 'Extra profile', key: src });
+  });
+  return { slots, rejected };
+}
+
 function StatusRing({ done, total = 3 }: { done: number; total?: number }) {
   const r = 29.5;
   const c = 2 * Math.PI * r;
@@ -48,25 +67,31 @@ export default function PhotoCheck({
   picker: pickerStage,
   recents,
 }: {
-  variant?: 'filled' | 'empty';
+  /** uploaded = the web funnel's photos, sorted into the slots / "Not used" */
+  variant?: 'filled' | 'empty' | 'uploaded';
   /** registry variants: open the "add photo" flow on this step for the first empty slot */
   picker?: PickerStage;
   recents?: string[];
 }) {
   const { data, update, go, back } = useFlow();
   const filled = variant === 'filled';
-  const [photos, setPhotos] = useState<Record<SlotId, string | null>>(() =>
-    filled
-      ? { portrait: data.photoUrl ?? onbAssets.slotPortrait, right: onbAssets.slotRight, left: null }
-      : { portrait: null, right: null, left: null },
+  const [uploaded] = useState(() =>
+    variant === 'uploaded' ? sortUploaded(data.funnelPhotos.length ? data.funnelPhotos : FUNNEL_DEMO_PHOTOS) : null,
   );
-  const [picker, setPicker] = useState<SlotId | null>(() => (pickerStage ? (variant === 'filled' ? 'left' : 'portrait') : null));
+  const [photos, setPhotos] = useState<Record<SlotId, string | null>>(() =>
+    uploaded
+      ? uploaded.slots
+      : filled
+        ? { portrait: data.photoUrl ?? onbAssets.slotPortrait, right: onbAssets.slotRight, left: null }
+        : { portrait: null, right: null, left: null },
+  );
+  const [picker, setPicker] = useState<SlotId | null>(() => (pickerStage ? (filled ? 'left' : 'portrait') : null));
 
   // after a pick: blocking check → the photo lands in its slot, moves to the slot it actually
   // fits (e.g. a portrait dropped on "Right profile" while Portrait is still empty), or goes to
   // "Not used" with the reason
   const [checking, setChecking] = useState<string | null>(null);
-  const [notUsed, setNotUsed] = useState<{ src: string; label: string; key: number }[]>([]);
+  const [notUsed, setNotUsed] = useState<Rejected[]>(() => uploaded?.rejected ?? []);
   const [toast, setToast] = useState<{ id: number; title: string; caption?: string; tone: 'success' | 'warning' } | null>(null);
   const [fresh, setFresh] = useState<string | null>(null);
   const rejectedRef = useRef<HTMLDivElement>(null);
@@ -86,7 +111,7 @@ export default function PhotoCheck({
         setFresh(`${slot}:${url}`);
       };
       const reject = (label: string, hint: string) => {
-        setNotUsed((n) => [{ src: url, label, key: Date.now() }, ...n]);
+        setNotUsed((n) => [{ src: url, label, key: Date.now(), isNew: true }, ...n]);
         setToast({ id: Date.now(), tone: 'warning', title: label, caption: hint });
         window.setTimeout(() => {
           const scroller = rejectedRef.current?.closest('.ds-screen__scroll');
@@ -207,9 +232,9 @@ export default function PhotoCheck({
             <p className="onb-tips__eyebrow is-warn">Not used</p>
             <div className={`onb-rejected__row ${notUsed.length + (filled ? onbAssets.rejected.length : 0) > 4 ? 'is-scroll' : ''}`}>
               {notUsed.map((r) => (
-                <div className="onb-rejected__item is-new" key={r.key}>
+                <div className={`onb-rejected__item ${r.isNew ? 'is-new' : ''}`} key={r.key}>
                   <img src={r.src} alt="" />
-                  <RejectBadge />
+                  {r.isNew && <RejectBadge />}
                   <span>{r.label}</span>
                 </div>
               ))}
