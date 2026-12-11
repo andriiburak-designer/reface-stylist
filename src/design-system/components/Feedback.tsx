@@ -5,16 +5,19 @@ import { Icon, type IconName } from './Icon';
  * Toast — short confirmation that slides down from the top of the screen and
  * hides itself (e.g. "Download started"). Render it in <Screen overlay>.
  * Re-trigger it by changing `id` (e.g. a counter) while `open`.
+ * `tone="warning"` (yellow "!") is for something that went wrong, e.g. a photo that can't be used.
  */
 export function Toast({
   open,
   id,
   title,
   caption,
-  icon = 'check',
+  tone = 'success',
+  icon = tone === 'warning' ? 'alert' : 'check',
   duration = 3000,
   onClose,
 }: {
+  tone?: 'success' | 'warning';
   open: boolean;
   id?: number;
   title: ReactNode;
@@ -35,9 +38,9 @@ export function Toast({
   return (
     <div className={`ds-toast ${open ? 'is-open' : ''}`} role="status" aria-live="polite">
       {open && (
-        <div className="ds-toast__box" key={id}>
+        <div className={`ds-toast__box is-${tone}`} key={id}>
           <span className="ds-toast__icon">
-            <Icon name={icon} size={18} strokeWidth={2.4} />
+            <Icon name={icon} size={18} strokeWidth={tone === 'warning' ? 2.8 : 2.4} />
           </span>
           <span className="ds-toast__text">
             <span className="ds-text ds-text--strong">{title}</span>

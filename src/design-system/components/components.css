@@ -435,7 +435,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-12);
-  padding: var(--space-12) var(--space-20) var(--space-12) var(--space-12);
+  padding: var(--space-12) var(--space-20) var(--space-12) var(--space-16);
   border-radius: var(--radius-pill);
   background: rgba(38, 38, 40, 0.86);
   backdrop-filter: var(--blur-glass);
@@ -456,6 +456,7 @@
   color: #fff;
   animation: ds-toast-check 420ms 180ms cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
+.ds-toast__box.is-warning .ds-toast__icon { background: #ffc233; color: #1a1400; }
 .ds-toast__text { display: flex; flex-direction: column; min-width: 0; }
 @keyframes ds-toast-in { from { opacity: 0; transform: translateY(-24px) scale(0.92); } }
 @keyframes ds-toast-check { from { transform: scale(0.3); opacity: 0; } }

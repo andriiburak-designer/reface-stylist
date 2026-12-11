@@ -8,17 +8,17 @@ import { Check, EditSlash, Plus, ProfileHead, SmileFace, TipGlasses, TipHair, Ti
 import './onboarding.css';
 
 type SlotId = 'portrait' | 'right' | 'left';
-const SLOTS: { id: SlotId; label: string; noun: string; sheet: string; hint: string }[] = [
-  { id: 'portrait', label: 'Portrait', noun: 'portrait', sheet: 'Add your portrait', hint: 'Use photo with one person, face clearly visible and good light.' },
-  { id: 'right', label: 'Right profile', noun: 'right profile', sheet: 'Add your right profile', hint: 'Turn your head to the left so we can see your right side, in good light.' },
-  { id: 'left', label: 'Left profile', noun: 'left profile', sheet: 'Add your left profile', hint: 'Turn your head to the right so we can see your left side, in good light.' },
+const SLOTS: { id: SlotId; label: string; noun: string; sheet: string; hint: string; retry: string }[] = [
+  { id: 'portrait', label: 'Portrait', noun: 'portrait', sheet: 'Add your portrait', hint: 'Use photo with one person, face clearly visible and good light.', retry: 'Look straight at the camera.' },
+  { id: 'right', label: 'Right profile', noun: 'right profile', sheet: 'Add your right profile', hint: 'Turn your head to the left so we can see your right side, in good light.', retry: 'Turn your head to the left.' },
+  { id: 'left', label: 'Left profile', noun: 'left profile', sheet: 'Add your left profile', hint: 'Turn your head to the right so we can see your left side, in good light.', retry: 'Turn your head to the right.' },
 ];
 
 const TIPS = [
-  { Icon: TipSun, text: 'Daylight or a bright room' },
+  { Icon: TipSun, text: 'Good daylight' },
   { Icon: TipUser, text: 'Only you in the frame' },
-  { Icon: TipGlasses, text: 'No sunglasses, hats or masks' },
-  { Icon: TipHair, text: 'Hair down, the way you wear it' },
+  { Icon: TipGlasses, text: 'No sunglasses or hats' },
+  { Icon: TipHair, text: 'Hair as you wear it' },
 ];
 
 function subtitle(missing: typeof SLOTS) {
@@ -67,7 +67,7 @@ export default function PhotoCheck({
   // "Not used" with the reason
   const [checking, setChecking] = useState<string | null>(null);
   const [notUsed, setNotUsed] = useState<{ src: string; label: string; key: number }[]>([]);
-  const [toast, setToast] = useState<{ id: number; title: string; caption?: string; icon: 'check' | 'info' } | null>(null);
+  const [toast, setToast] = useState<{ id: number; title: string; caption?: string; tone: 'success' | 'warning' } | null>(null);
   const [fresh, setFresh] = useState<string | null>(null);
   const rejectedRef = useRef<HTMLDivElement>(null);
   const timer = useRef<number>();
@@ -85,23 +85,23 @@ export default function PhotoCheck({
         if (slot === 'portrait') update({ photoUrl: url });
         setFresh(`${slot}:${url}`);
       };
-      const reject = (label: string) => {
+      const reject = (label: string, hint: string) => {
         setNotUsed((n) => [{ src: url, label, key: Date.now() }, ...n]);
-        setToast({ id: Date.now(), icon: 'info', title: `Photo not used: ${label.toLowerCase()}`, caption: asked.hint });
+        setToast({ id: Date.now(), tone: 'warning', title: label, caption: hint });
         window.setTimeout(() => {
           const scroller = rejectedRef.current?.closest('.ds-screen__scroll');
           scroller?.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
         }, 80);
       };
-      if (!v.ok) return reject(v.reason);
+      if (!v.ok) return reject(v.reason, v.hint);
       if (v.kind === id) return place(id);
       const fits = SLOTS.find((s) => s.id === v.kind)!;
       if (!photos[fits.id]) {
         place(fits.id);
-        setToast({ id: Date.now(), icon: 'check', title: `Added to ${fits.label}`, caption: `This looks like your ${fits.noun}, not your ${asked.noun}.` });
+        setToast({ id: Date.now(), tone: 'success', title: `Added to ${fits.label}`, caption: `It looks like your ${fits.noun}.` });
         return;
       }
-      reject(`Not a ${asked.noun}`);
+      reject(`Not a ${asked.noun}`, asked.retry);
     }, 1800);
   };
   const pickerSlot = SLOTS.find((s) => s.id === picker);
@@ -119,7 +119,7 @@ export default function PhotoCheck({
         <Toast
           open={!!toast}
           id={toast?.id}
-          icon={toast?.icon}
+          tone={toast?.tone}
           title={toast?.title ?? ''}
           caption={toast?.caption}
           duration={3600}
@@ -191,19 +191,21 @@ export default function PhotoCheck({
           })}
         </div>
 
-        <div className={`onb-tips ${filled ? '' : 'is-card'}`}>
-          <p className="onb-tips__title">For the best result</p>
-          {TIPS.map(({ Icon, text }) => (
-            <div className="onb-tip" key={text}>
-              <Icon />
-              <span>{text}</span>
-            </div>
-          ))}
-        </div>
+        <section className="onb-tips" aria-label="For the best result">
+          <p className="onb-tips__eyebrow">For the best result</p>
+          <ul className="onb-tips__grid">
+            {TIPS.map(({ Icon, text }) => (
+              <li className="onb-tip" key={text}>
+                <span className="onb-tip__icon"><Icon /></span>
+                <span>{text}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {(filled || notUsed.length > 0) && (
           <div className="onb-rejected" ref={rejectedRef}>
-            <p className="onb-tips__title">Not used</p>
+            <p className="onb-tips__eyebrow is-warn">Not used</p>
             <div className={`onb-rejected__row ${notUsed.length + (filled ? onbAssets.rejected.length : 0) > 4 ? 'is-scroll' : ''}`}>
               {notUsed.map((r) => (
                 <div className="onb-rejected__item is-new" key={r.key}>

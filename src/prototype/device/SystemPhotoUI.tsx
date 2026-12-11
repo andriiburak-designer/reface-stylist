@@ -14,11 +14,18 @@ const P = `${import.meta.env.BASE_URL}assets/figma/picker/`;
 
 export type PhotoKind = 'portrait' | 'right' | 'left';
 /** What the (mocked) photo check finds in a photo: a usable angle, or why it can't be used. */
-export type PhotoVerdict = { ok: true; kind: PhotoKind } | { ok: false; reason: string };
+export type PhotoVerdict = { ok: true; kind: PhotoKind } | { ok: false; reason: string; hint: string };
 
 type GalleryPhoto = { src: string; flip?: boolean; pos?: string; verdict: PhotoVerdict };
 const face = (kind: PhotoKind): PhotoVerdict => ({ ok: true, kind });
-const bad = (reason: string): PhotoVerdict => ({ ok: false, reason });
+const HINTS: Record<string, string> = {
+  'No face found': 'Pick a photo where we can see you.',
+  '2+ people': 'Only you should be in the photo.',
+  'Too dark': 'Try one taken in brighter light.',
+  'Hat on': 'Pick one without a hat or sunglasses.',
+  'Face hidden': 'Your face should be fully visible.',
+};
+const bad = (reason: string): PhotoVerdict => ({ ok: false, reason, hint: HINTS[reason] ?? 'Try another photo.' });
 
 /**
  * The demo camera roll — the photos of the Figma gallery frame (441:15465), plus the user's

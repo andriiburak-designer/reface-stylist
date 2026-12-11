@@ -75,7 +75,7 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
   // "Upload <angle>" → photo picker → generating
   const [picker, setPicker] = useState(!!pickerStage);
   const [checking, setChecking] = useState<string | null>(null);
-  const [rejected, setRejected] = useState<{ id: number; reason: string } | null>(null);
+  const [rejected, setRejected] = useState<{ id: number; reason: string; hint: string } | null>(null);
   // score ring fills once per visit of this screen, not again on every angle tab
   const [ringKey] = useState(() => `${style.id}-${Math.random().toString(36).slice(2)}`);
 
@@ -129,7 +129,7 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
                 setChecking(null);
                 const v = checkPhoto(src);
                 if (v.ok) setAngleStatus(forTab, 'generating');
-                else setRejected({ id: Date.now(), reason: v.reason });
+                else setRejected({ id: Date.now(), reason: v.reason, hint: v.hint });
               }, 1800);
             }}
             onClose={() => setPicker(false)}
@@ -139,9 +139,9 @@ export default function HairstyleDetail({ styleId, angle = 'front', hero, state,
         <Toast
           open={!!rejected}
           id={rejected?.id}
-          icon="info"
-          title={`Photo not used: ${rejected?.reason.toLowerCase() ?? ''}`}
-          caption="Try another photo: just you, face clearly visible, good light."
+          tone="warning"
+          title={rejected?.reason ?? ''}
+          caption={rejected?.hint}
           duration={3600}
           onClose={() => setRejected(null)}
         />

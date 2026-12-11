@@ -111,6 +111,8 @@ const paths: Record<string, JSX.Element> = {
     </>
   ),
   trash: <path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13" />,
+  /** exclamation mark — for warning badges and toasts */
+  alert: <path d="M12 6v7.5M12 17.6v.2" />,
 };
 
 export type IconName = keyof typeof paths;
