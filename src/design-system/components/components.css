@@ -116,13 +116,12 @@
 }
 .ds-btn:active, .ds-next:active, .ds-glass:active, .ds-iconbtn:active, .ds-chip:active, .ds-action-card:active { transform: scale(0.97); }
 .ds-btn:disabled { cursor: default; transform: none; }
-/* Figma Button/primary disabled: track-coloured fill and label */
-.ds-btn--primary:disabled { background: var(--color-progress-track); color: var(--color-progress-track); }
-.ds-btn--secondary:disabled { color: rgba(255, 255, 255, 0.32); }
-/* Disabled CTA: the usual translucent fill, plus a 64px backdrop blur so content scrolling
+/* Disabled CTA: white 20% fill, white 32% label, and a 64px backdrop blur so content scrolling
    underneath doesn't show through. */
 .ds-btn--primary:disabled,
 .ds-btn--secondary:disabled {
+  background: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.32);
   -webkit-backdrop-filter: blur(64px);
   backdrop-filter: blur(64px);
 }
