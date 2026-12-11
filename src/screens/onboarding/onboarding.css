@@ -3,8 +3,8 @@
 /* ── Shared ─────────────────────────────────────────────────── */
 .onb-title-36 { font: 700 var(--font-size-36)/normal var(--font-serif); color: var(--color-text-primary); text-align: center; margin: 0; }
 /* Figma "Button/primary" disabled: glass fill, faint label */
-.onb-btn:disabled { opacity: 1; }
-.onb-btn--glass:disabled { opacity: 1; }
+.onb-btn:disabled { opacity: 1; background: var(--color-progress-track); color: var(--color-progress-track); }
+.onb-btn--glass:disabled { opacity: 1; background: var(--color-surface-glass); color: rgba(255, 255, 255, 0.32); }
 .onb-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
 /* ── Welcome ────────────────────────────────────────────────── */
