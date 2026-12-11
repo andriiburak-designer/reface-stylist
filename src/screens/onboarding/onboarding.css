@@ -206,22 +206,9 @@
   transition: transform var(--duration-fast) var(--ease-standard);
 }
 .onb-slot__frame:active { transform: scale(0.97); }
-.onb-slot__frame.is-filled { background: #2a2a2a; border: 2px solid var(--color-success); }
+.onb-slot__frame.is-filled { background: #2a2a2a; border: 0; }
 .onb-slot__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .onb-slot__glyph { margin-top: -15px; }
-.onb-slot__ok {
-  position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: var(--color-success);
-  color: var(--color-inverse);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
 .onb-slot__action {
   position: absolute;
   right: 8px;

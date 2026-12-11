@@ -4,7 +4,7 @@ import { useFlow } from '../../prototype/FlowContext';
 import { onbAssets } from './assets';
 import { PhotoChecking, PhotoPicker, RejectBadge, type PickerStage } from '../shared/PhotoPicker';
 import { checkPhoto } from '../../prototype/device/SystemPhotoUI';
-import { Check, EditSlash, Plus, ProfileHead, SmileFace, TipGlasses, TipHair, TipSun, TipUser } from './icons';
+import { EditSlash, Plus, ProfileHead, SmileFace, TipGlasses, TipHair, TipSun, TipUser } from './icons';
 import './onboarding.css';
 
 type SlotId = 'portrait' | 'right' | 'left';
@@ -173,7 +173,6 @@ export default function PhotoCheck({
                   {src ? (
                     <>
                       <img src={src} alt="" key={src} className={fresh === `${s.id}:${src}` ? 'is-fresh' : undefined} />
-                      <span className="onb-slot__ok"><Check size={14} strokeWidth={2.6} /></span>
                       <span className="onb-slot__action"><EditSlash size={16} /></span>
                     </>
                   ) : (
