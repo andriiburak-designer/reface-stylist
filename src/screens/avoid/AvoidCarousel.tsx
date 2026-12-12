@@ -97,7 +97,7 @@ export default function AvoidCarousel({ index: start = 0 }: { index?: number }) 
 
   return (
     <Screen
-      className="avd"
+      className="avd avd--carousel"
       footer={<Button onClick={() => (isLast ? go(AFTER_AVOID) : slideTo(index + 1))}>{isLast ? 'Continue' : 'Next'}</Button>}
       overlay={
         <>
